@@ -518,8 +518,8 @@ export function renderAutomaticPublicationReport(result) {
     ? `\n<details>\n<summary>Retained timetable proof</summary>\n\n\`\`\`json\n${JSON.stringify(result.retainedTimetableProof, null, 2)}\n\`\`\`\n\n</details>\n`
     : '';
   const receipt =
-    result.decision === 'no-op' && result.preparation
-      ? `\n<details>\n<summary>No-op preparation receipt</summary>\n\n\`\`\`json\n${JSON.stringify({ preparation: result.preparation, ...(result.historicalChanges ? { historicalChanges: result.historicalChanges } : {}) }, null, 2)}\n\`\`\`\n\n</details>\n`
+    ['no-op', 'ready'].includes(result.decision) && result.preparation
+      ? `\n<details>\n<summary>${result.decision === 'no-op' ? 'No-op' : 'Ready'} preparation receipt</summary>\n\n\`\`\`json\n${JSON.stringify({ preparation: result.preparation, ...(result.historicalChanges ? { historicalChanges: result.historicalChanges } : {}) }, null, 2)}\n\`\`\`\n\n</details>\n`
       : '';
   return `## Automatic publication\n\nDecision: **${result.decision}**.\n\n${result.reasons.map((reason) => `- ${reason}`).join('\n')}\n${result.serviceDateRange ? `\nApproved service dates: ${result.serviceDateRange.startDate} through ${result.serviceDateRange.endDateExclusive} (exclusive). Zero unassigned supported trip/date pairs.\n` : ''}${proof}${receipt}`;
 }
