@@ -207,8 +207,11 @@ A stale base, changed head or baseline, unsupported proof, unexpected diff or me
 refusal leaves the review open and records the reason in the Actions summary.
 Prepare the capture again after resolving it; no delayed merge can outlive its
 proof. Held, disabled and failed results are never auto-merged. A ready merge
-selects the exact desired release and triggers the ordinary Pages publication;
-a no-op merge only archives evidence. Capture-only paths are outside the Pages
+selects the exact desired release, then explicitly dispatches the ordinary
+Pages publication because the capture workflow's token does not start a push
+workflow. A failed dispatch leaves the desired definition pending; rerun Pages
+for that exact definition before preparing another capture.
+A no-op merge only archives evidence. Capture-only paths are outside the Pages
 deployment trigger.
 
 ### Desired state and deployment

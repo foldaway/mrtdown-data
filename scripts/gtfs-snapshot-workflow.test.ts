@@ -508,6 +508,21 @@ test('updates an open exception PR with the current automatic hold while preserv
   expect(h.git('rev-parse', 'HEAD')).toBe(commit);
 });
 
+test('dispatches Pages only after a confirmed routine release merge', async () => {
+  const workflow = await readFile('.github/workflows/gtfs-capture.yml', 'utf8');
+  const readyMerge = workflow
+    .split('      - name: Merge verified routine timetable release\n')[1]
+    ?.split('      - name: Deploy merged routine release to Pages\n')[0];
+  const dispatch = workflow.split(
+    '      - name: Deploy merged routine release to Pages\n',
+  )[1];
+  expect(workflow).toContain('      actions: write\n');
+  expect(readyMerge).toContain('id: merge-ready');
+  expect(readyMerge).toContain('AUTO_MERGE_READY:');
+  expect(dispatch).toContain("if: steps.merge-ready.outputs.merged == 'true'");
+  expect(dispatch).toContain('gh workflow run pages-deploy.yml --ref');
+});
+
 test.each([
   'md',
   'json',

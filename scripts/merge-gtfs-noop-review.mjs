@@ -550,6 +550,8 @@ if (
   });
   const summary = `GTFS ${ready ? 'routine release' : 'no-op evidence'} ${result.merged ? 'merged' : 'left open'}: ${result.reason}`;
   console.log(summary);
+  if (ready && env.GITHUB_OUTPUT)
+    await appendFile(env.GITHUB_OUTPUT, `merged=${result.merged}\n`);
   if (env.GITHUB_STEP_SUMMARY)
     await appendFile(env.GITHUB_STEP_SUMMARY, `${summary}\n`);
 }

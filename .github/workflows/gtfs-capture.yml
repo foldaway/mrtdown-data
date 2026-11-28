@@ -196,6 +196,7 @@ jobs:
       pull-requests: write
       checks: read
       statuses: read
+      actions: write
     concurrency:
       group: gtfs-review-${{ needs.inspect.outputs.sha256 }}
       cancel-in-progress: false
@@ -454,6 +455,7 @@ jobs:
           SNAPSHOT_SHA256: ${{ needs.inspect.outputs.sha256 }}
         run: node "$RUNNER_TEMP/merge-gtfs-noop-review.mjs"
       - name: Merge verified routine timetable release
+        id: merge-ready
         if: >-
           ${{ vars.MRTDOWN_GTFS_READY_AUTOMERGE_ENABLED == 'true' &&
               needs.inspect.result == 'success' && needs.prepare.result == 'success' &&
@@ -470,3 +472,9 @@ jobs:
           SNAPSHOT_SHA256: ${{ needs.inspect.outputs.sha256 }}
           AUTO_MERGE_READY: 'true'
         run: node "$RUNNER_TEMP/merge-gtfs-noop-review.mjs"
+      - name: Deploy merged routine release to Pages
+        if: steps.merge-ready.outputs.merged == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # A merge with GITHUB_TOKEN does not start a push workflow.
+        run: gh workflow run pages-deploy.yml --ref "${{ github.event.repository.default_branch }}"
