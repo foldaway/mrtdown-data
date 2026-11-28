@@ -274,6 +274,17 @@ describe('automatic GTFS publication', () => {
     }
     const result = prepareAutomaticRelease(args);
     expect(result.decision).toBe('ready');
+    const report = renderAutomaticPublicationReport({
+      ...result,
+      preparation: {
+        captureSha256: args.capture.sha256,
+        baselineCaptureSha256: args.previousCapture.sha256,
+        baselineReleaseIndex: args.baselineIndex,
+      },
+    });
+    expect(report).toContain('Ready preparation receipt');
+    expect(report).toContain(args.capture.sha256);
+    expect(report).toContain(args.baselineIndex.manifestSha256);
     expect(result.inputs.holidayPolicy).toMatchObject({
       schemaVersion: 3,
       families: [
