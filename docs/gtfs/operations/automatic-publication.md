@@ -203,6 +203,15 @@ generated, evidence-only scope; a review request arriving in that interval may
 still miss the gate. Required GitHub review protections remain the server-enforced
 way to require approval at merge time.
 
+Keep ready auto-merge disabled until `main` has a server-enforced constraint
+that rejects a merge when its base has advanced beyond the prepared commit.
+The pre-merge refresh alone cannot enforce that condition: GitHub's PR merge
+request guards the head SHA, not the base SHA. As checked on 2026-11-28,
+`main` has no branch protection or ruleset, and the ready auto-merge variable
+is unset. The evidence-only acceptance above does not cover a ready release;
+decide whether a late manual review request needs a server-enforced gate or an
+explicit ready-release policy before enabling ready auto-merge.
+
 A stale base, changed head or baseline, unsupported proof, unexpected diff or merge
 refusal leaves the review open and records the reason in the Actions summary.
 Prepare the capture again after resolving it; no delayed merge can outlive its
