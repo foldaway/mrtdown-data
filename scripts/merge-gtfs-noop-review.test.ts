@@ -20,6 +20,7 @@ function fixture() {
     baseBranch: 'main',
     ref: 'refs/heads/main',
     eventName: 'workflow_dispatch',
+    botLogin: 'foldaway-gtfs-review-bot[bot]',
   };
   const index = {
     manifestSha256: 'd'.repeat(64),
@@ -92,7 +93,7 @@ function fixture() {
   const pr = {
     state: 'open',
     draft: false,
-    user: { login: 'github-actions[bot]' },
+    user: { login: context.botLogin },
     auto_merge: null,
     head: {
       sha: headSha,
@@ -347,7 +348,7 @@ describe('automatic merge of trusted no-op capture evidence', () => {
     expect(merges).toHaveLength(0);
   });
 
-  it('merges the exact verified head without requiring a nonexistent bot PR Validate check', async () => {
+  it('merges the exact verified head after PR Validate has passed', async () => {
     const { args, merges } = fixture();
     expect(await mergeNoopReview(args)).toMatchObject({ merged: true });
     expect(merges).toEqual([
@@ -362,6 +363,13 @@ describe('automatic merge of trusted no-op capture evidence', () => {
     expect(JSON.stringify(merges)).toContain(
       'Co-Authored-By: Codex <noreply@openai.com>',
     );
+  });
+
+  it('rejects a PR created by the shared Actions bot', async () => {
+    const { args, pr, merges } = fixture();
+    pr.user.login = 'github-actions[bot]';
+    expect(await mergeNoopReview(args)).toMatchObject({ merged: false });
+    expect(merges).toHaveLength(0);
   });
 
   it('rejects an earlier inspection receipt until refreshed from the trusted run', async () => {

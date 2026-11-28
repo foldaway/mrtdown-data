@@ -157,9 +157,10 @@ evidence and an unchanged preparation base before marking **No publication neede
 
 The trusted capture workflow can squash-merge its own checked routine release or
 no-op review after successful independent validation, inspection, preparation
-and review recording. The final
-step uses code copied from the run's trusted commit before checking out the capture
-branch, with the existing workflow token and no administrator override. It does
+and review recording. The review job uses a repository-scoped GitHub App to
+push and open the PR, so ordinary `Validate` runs without manual workflow approval.
+Its merge step uses code copied from the run's trusted commit before checking out
+the capture branch, with the workflow token and no administrator override. It does
 not queue a merge for later: GitHub must accept the exact checked head immediately.
 
 The merge gate requires:
@@ -187,13 +188,23 @@ The merge gate requires:
   receipt. Legacy full comparisons, edited findings, missing proof, failed archives
   and incomplete comparisons cannot qualify. See [snapshot records](../captures/README.md)
   for byte budgets and archive retention.
-- No pending or failed head checks/statuses, requested manual review or
-  changes-requested review. Required GitHub protections still apply.
+- A successful, non-skipped `Validate` check from GitHub Actions on the PR's
+  test merge commit when present, or its exact head otherwise, plus no pending
+  or failed head checks/statuses,
+  requested manual review or changes-requested review. Required GitHub
+  protections still apply.
 
-Bot-created PRs may lack a completed ordinary PR validation run. The successful
-trusted inspection's checks and exact evidence validation supply this gate's
-validation; a missing PR check does not bypass any required GitHub check. The
-workflow does not grant itself review approval or use a separate elevated token.
+Install the GTFS review App only on `mrtdown-data`, with repository Contents and
+Pull requests read/write access, and no ruleset bypass. The `gtfs-pr-creator`
+environment is limited to `main` and holds
+`GTFS_REVIEW_APP_CLIENT_ID` as a variable and `GTFS_REVIEW_APP_PRIVATE_KEY` as
+an environment secret. The review job mints a short-lived token just before
+pushing the branch and opening or updating its PR. The App's authenticated PR
+author must match the token's App slug; a legacy PR opened by
+`github-actions[bot]` remains a manual review. The job waits at most 15 minutes
+and never past the preparation's one-hour lifetime for `Validate`. A missing,
+failed or skipped check leaves the PR open. The App key is unavailable to PR
+validation jobs. The workflow does not grant itself review approval.
 
 After the network and Git checks, the gate refreshes reviews and PR state, then
 checks proof/capture age and the Singapore approval window again before requesting

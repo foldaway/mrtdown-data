@@ -191,6 +191,9 @@ jobs:
           needs.prepare.outputs.decision != 'unchanged' &&
           github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
     runs-on: ubuntu-latest
+    environment:
+      name: gtfs-pr-creator
+      deployment: false
     permissions:
       contents: write
       pull-requests: write
@@ -205,6 +208,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
@@ -228,12 +232,22 @@ jobs:
           git show "$GITHUB_SHA:scripts/archive-gtfs-capture-review.mjs" > "$RUNNER_TEMP/archive-gtfs-capture-review.mjs"
           node "$RUNNER_TEMP/archive-gtfs-capture-review.mjs" \
             "$RUNNER_TEMP/gtfs-review" "$RUNNER_TEMP/gtfs-capture-receipt" "$SNAPSHOT_SHA256"
-      - name: Preserve trusted no-op merge code
-        run: git show "$GITHUB_SHA:scripts/merge-gtfs-noop-review.mjs" > "$RUNNER_TEMP/merge-gtfs-noop-review.mjs"
+      - name: Preserve trusted merge and validation code
+        run: |
+          git show "$GITHUB_SHA:scripts/merge-gtfs-noop-review.mjs" > "$RUNNER_TEMP/merge-gtfs-noop-review.mjs"
+          git show "$GITHUB_SHA:scripts/wait-gtfs-pr-validate.mjs" > "$RUNNER_TEMP/wait-gtfs-pr-validate.mjs"
+      - name: Create GTFS review App token
+        id: review-app
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.GTFS_REVIEW_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GTFS_REVIEW_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
       - name: Open snapshot review
         id: review
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.review-app.outputs.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           SNAPSHOT_ORIGIN: ${{ vars.GTFS_SNAPSHOT_BASE_URL }}
           SNAPSHOT_SHA256: ${{ needs.inspect.outputs.sha256 }}
@@ -247,6 +261,8 @@ jobs:
           AUTOMATIC_RESULT: ${{ needs.prepare.result }}
           PREPARATION_DECISION: ${{ needs.prepare.result == 'success' && needs.prepare.outputs.decision || 'hold' }}
         run: |
+          # Checkout must not retain GITHUB_TOKEN credentials for branch pushes.
+          gh auth setup-git
           review_branch="gtfs-review/$SNAPSHOT_SHA256"
           review_ref="refs/heads/$review_branch"
           existing_pr=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
@@ -440,6 +456,23 @@ jobs:
             printf 'pr-url=%s\nhead-sha=%s\nbranch=%s\npublication-noop=%s\npublication-ready=%s\n' \
               "$review_pr" "$report_commit" "$review_branch" "$PUBLICATION_NOOP" "$publication_automerge" >> "$GITHUB_OUTPUT"
           fi
+      - name: Await PR Validate
+        if: >-
+          ${{ needs.inspect.result == 'success' && needs.prepare.result == 'success' &&
+              needs.inspect.outputs.independent-outcome == 'success' &&
+              needs.inspect.outputs.inspection-outcome == 'success' &&
+              (steps.review.outputs.publication-noop == 'true' ||
+               (vars.MRTDOWN_GTFS_READY_AUTOMERGE_ENABLED == 'true' &&
+                needs.prepare.outputs.decision == 'ready' &&
+                steps.review.outputs.publication-ready == 'true')) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_PR_URL: ${{ steps.review.outputs.pr-url }}
+          REVIEW_HEAD_SHA: ${{ steps.review.outputs.head-sha }}
+          REVIEW_BOT_LOGIN: ${{ steps.review-app.outputs.app-slug }}[bot]
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          AUTOMATIC_REPORT_JSON: ${{ runner.temp }}/gtfs-automatic/automatic-publication.json
+        run: node "$RUNNER_TEMP/wait-gtfs-pr-validate.mjs"
       - name: Merge verified no-op evidence
         if: >-
           ${{ needs.inspect.result == 'success' && needs.prepare.result == 'success' &&
@@ -452,6 +485,7 @@ jobs:
           REVIEW_PR_URL: ${{ steps.review.outputs.pr-url }}
           REVIEW_HEAD_SHA: ${{ steps.review.outputs.head-sha }}
           REVIEW_BRANCH: ${{ steps.review.outputs.branch }}
+          REVIEW_BOT_LOGIN: ${{ steps.review-app.outputs.app-slug }}[bot]
           SNAPSHOT_SHA256: ${{ needs.inspect.outputs.sha256 }}
         run: node "$RUNNER_TEMP/merge-gtfs-noop-review.mjs"
       - name: Merge verified routine timetable release
@@ -469,6 +503,7 @@ jobs:
           REVIEW_PR_URL: ${{ steps.review.outputs.pr-url }}
           REVIEW_HEAD_SHA: ${{ steps.review.outputs.head-sha }}
           REVIEW_BRANCH: ${{ steps.review.outputs.branch }}
+          REVIEW_BOT_LOGIN: ${{ steps.review-app.outputs.app-slug }}[bot]
           SNAPSHOT_SHA256: ${{ needs.inspect.outputs.sha256 }}
           AUTO_MERGE_READY: 'true'
         run: node "$RUNNER_TEMP/merge-gtfs-noop-review.mjs"

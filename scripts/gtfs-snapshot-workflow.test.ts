@@ -51,6 +51,10 @@ async function harness() {
     join(repo, 'scripts/merge-gtfs-noop-review.mjs'),
   );
   await copyFile(
+    resolve('scripts/wait-gtfs-pr-validate.mjs'),
+    join(repo, 'scripts/wait-gtfs-pr-validate.mjs'),
+  );
+  await copyFile(
     resolve('scripts/archive-gtfs-capture-review.mjs'),
     join(repo, 'scripts/archive-gtfs-capture-review.mjs'),
   );
@@ -78,6 +82,8 @@ elif [[ "$1" == pr && ( "$2" == create || "$2" == edit ) ]]; then
   for body in "$@"; do :; done
   cp "$body" "$RUNNER_TEMP/created-body.md"
   if [[ "$2" == create ]]; then echo https://github.com/example/repo/pull/1; fi
+elif [[ "$1" == auth && "$2" == setup-git ]]; then
+  exit 0
 else
   exit 1
 fi
@@ -117,6 +123,7 @@ fi
     AUTOMATIC_REPORT: join(runner, 'automatic-publication.md'),
     AUTOMATIC_RESULT: 'skipped',
     PREPARATION_DECISION: 'disabled',
+    REVIEW_BOT_LOGIN: 'foldaway-gtfs-review-bot[bot]',
   };
   const run = () =>
     execFileSync('bash', ['-e', '-o', 'pipefail', '-c', script], {
@@ -135,10 +142,12 @@ fi
       stdio: ['ignore', 'pipe', 'pipe'],
     });
   const preserveCommand = yaml
-    .split('      - name: Preserve trusted no-op merge code\n')[1]
-    .split('\n')[0]
-    .trim()
-    .replace(/^run: /, '');
+    .split('      - name: Preserve trusted merge and validation code\n')[1]
+    .split('        run: |\n')[1]
+    .split(/\n(?= {6}- name:)/)[0]
+    .split('\n')
+    .map((line) => line.replace(/^ {10}/, ''))
+    .join('\n');
   const preserve = (sha: string) =>
     execFileSync('bash', ['-e', '-c', preserveCommand], {
       cwd: repo,
@@ -420,7 +429,7 @@ globalThis.fetch = async (url, options = {}) => {
   else if (url.includes('/check-runs')) value = { total_count: 0, check_runs: [] };
   else if (url.includes('/status?')) value = { total_count: 0, statuses: [] };
   else if (url.includes('/reviews?')) value = [];
-  else value = { state: 'open', draft: false, user: { login: 'github-actions[bot]' }, changed_files: 2,
+  else value = { state: 'open', draft: false, user: { login: 'foldaway-gtfs-review-bot[bot]' }, changed_files: 2,
     head: { sha: ${JSON.stringify(head)}, ref: ${JSON.stringify(outputs.branch)}, repo: { full_name: 'example/repo' } },
     base: { ref: 'main', sha: ${JSON.stringify('0'.repeat(40))}, repo: { full_name: 'example/repo' } } };
   return new Response(JSON.stringify(value), { status: 200 });
@@ -479,8 +488,14 @@ globalThis.fetch = async (url, options = {}) => {
     "needs.inspect.outputs.independent-outcome == 'success'",
   );
   expect(workflow).toContain("steps.review.outputs.publication-noop == 'true'");
-  expect(workflow.indexOf('Preserve trusted no-op merge code')).toBeLessThan(
-    workflow.indexOf('Open snapshot review'),
+  expect(
+    workflow.indexOf('Preserve trusted merge and validation code'),
+  ).toBeLessThan(workflow.indexOf('Open snapshot review'));
+  expect(workflow).toContain('name: gtfs-pr-creator');
+  expect(workflow).toContain('uses: actions/create-github-app-token@v3');
+  expect(workflow).toContain('steps.review-app.outputs.token');
+  expect(workflow.indexOf('Await PR Validate')).toBeLessThan(
+    workflow.indexOf('Merge verified no-op evidence'),
   );
 });
 
