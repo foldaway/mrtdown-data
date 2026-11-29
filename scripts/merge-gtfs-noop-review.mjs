@@ -235,6 +235,7 @@ export async function mergeVerifiedCaptureReview({
         digest.test(context.captureSha256) &&
         commit.test(context.headSha) &&
         commit.test(context.workflowSha) &&
+        /^[a-z0-9][a-z0-9-]*\[bot\]$/.test(context.botLogin) &&
         Number.isSafeInteger(context.prNumber) &&
         context.prNumber > 0 &&
         context.ref === `refs/heads/${context.baseBranch}` &&
@@ -317,7 +318,7 @@ export async function mergeVerifiedCaptureReview({
       requireCheck(
         pr.state === 'open' &&
           !pr.draft &&
-          pr.user?.login === 'github-actions[bot]' &&
+          pr.user?.login === context.botLogin &&
           pr.head?.sha === context.headSha &&
           pr.head.ref === context.branch &&
           pr.head.repo?.full_name === context.repository &&
@@ -421,6 +422,7 @@ if (
     captureSha256: env.SNAPSHOT_SHA256,
     ref: env.GITHUB_REF,
     eventName: env.GITHUB_EVENT_NAME,
+    botLogin: env.REVIEW_BOT_LOGIN,
   };
   if (
     !commit.test(context.headSha) ||
