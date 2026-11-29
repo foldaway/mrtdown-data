@@ -11,12 +11,12 @@ import { waitForGtfsPrValidate } from './wait-gtfs-pr-validate.mjs';
 
 const sha = /^[a-f0-9]{40}$/;
 
-function requireReview(pr, context, headSha) {
+function requireReview(pr, context, headSha, allowStaleHead = false) {
   if (
     pr.state !== 'open' ||
     pr.draft ||
     pr.user?.login !== context.botLogin ||
-    pr.head?.sha !== headSha ||
+    (!allowStaleHead && pr.head?.sha !== headSha) ||
     pr.head.ref !== context.branch ||
     pr.head.repo?.full_name !== context.repository ||
     pr.base?.ref !== 'main' ||
@@ -27,6 +27,15 @@ function requireReview(pr, context, headSha) {
     throw new Error('Ingest PR has a manual review request.');
 }
 
+function requireNoBlockingReviews(reviews) {
+  if (
+    !Array.isArray(reviews) ||
+    reviews.length >= 100 ||
+    reviews.some((review) => review.state === 'CHANGES_REQUESTED')
+  )
+    throw new Error('Ingest PR requires manual review.');
+}
+
 /** Retry a moving base without repeating paid ingestion or trusting PR code. */
 export async function mergeIngestReview({
   context,
@@ -34,6 +43,7 @@ export async function mergeIngestReview({
   readReviews,
   readBase,
   readHead,
+  awaitInitialHead = async () => {},
   rebase,
   waitForValidate,
   merge,
@@ -50,6 +60,7 @@ export async function mergeIngestReview({
     throw new Error('Invalid ingest review context.');
 
   let { baseSha, headSha } = context;
+  await awaitInitialHead(headSha);
   for (let attempt = 0; attempt < 3; attempt++) {
     requireReview(await readPr(), context, headSha);
     if ((await readHead()) !== headSha)
@@ -74,13 +85,7 @@ export async function mergeIngestReview({
     requireReview(await readPr(), context, headSha);
     if ((await readHead()) !== headSha)
       throw new Error('Ingest review branch changed concurrently.');
-    const reviews = await readReviews();
-    if (
-      !Array.isArray(reviews) ||
-      reviews.length >= 100 ||
-      reviews.some((review) => review.state === 'CHANGES_REQUESTED')
-    )
-      throw new Error('Ingest PR requires manual review.');
+    requireNoBlockingReviews(await readReviews());
     liveBase = await readBase();
     if (liveBase !== baseSha) {
       headSha = await rebase(liveBase, headSha);
@@ -89,6 +94,13 @@ export async function mergeIngestReview({
     }
 
     requireReview(await readPr(), context, headSha);
+    requireNoBlockingReviews(await readReviews());
+    liveBase = await readBase();
+    if (liveBase !== baseSha) {
+      headSha = await rebase(liveBase, headSha);
+      baseSha = liveBase;
+      continue;
+    }
     const result = await merge(headSha);
     if (result.merged === true) return { headSha, baseSha };
     liveBase = await readBase();
@@ -165,6 +177,15 @@ if (
     readReviews: () => read(`${prPath}/reviews?per_page=100`),
     readBase: () => remoteSha('refs/heads/main'),
     readHead: () => remoteSha(`refs/heads/${context.branch}`),
+    awaitInitialHead: async (headSha) => {
+      for (let poll = 0; poll < 10; poll++) {
+        const pr = await read(prPath);
+        requireReview(pr, context, headSha, true);
+        if (pr.head.sha === headSha) return;
+        await sleepFor(2000);
+      }
+      throw new Error('Pushed ingest PR head did not become visible.');
+    },
     waitForValidate: (headSha) =>
       waitForGtfsPrValidate({
         repository: context.repository,

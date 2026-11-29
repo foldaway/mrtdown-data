@@ -44,10 +44,8 @@ function changedIssueFiles(base, head) {
 
 /** Replay only reviewed issue data from an existing automated PR onto current main. */
 export function replayExistingIssueChanges(base, head) {
-  if (!sha.test(base) || !sha.test(head))
-    throw new Error('Invalid ingest commit identity.');
+  verifyExistingIssueChanges(base, head);
   const mergeBase = git('merge-base', base, head);
-  changedIssueFiles(mergeBase, head);
   const patch = execFileSync(
     'git',
     ['diff', '--binary', '--no-renames', mergeBase, head, '--', 'data/issue/'],
@@ -61,6 +59,14 @@ export function replayExistingIssueChanges(base, head) {
     throw new Error(
       `Existing ingest PR could not be replayed: ${applied.stderr}`,
     );
+}
+
+/** Inspect a prior review without checking out or executing its code. */
+export function verifyExistingIssueChanges(base, head) {
+  if (!sha.test(base) || !sha.test(head))
+    throw new Error('Invalid ingest commit identity.');
+  const mergeBase = git('merge-base', base, head);
+  return changedIssueFiles(mergeBase, head);
 }
 
 /** The transport bundle must contain one data-only commit on the checked base. */
@@ -81,6 +87,7 @@ if (
 ) {
   const [mode, base, head] = process.argv.slice(2);
   if (mode === 'replay') replayExistingIssueChanges(base, head);
+  else if (mode === 'existing') verifyExistingIssueChanges(base, head);
   else if (mode === 'verify') verifyIngestCandidate(base, head);
-  else throw new Error('Expected replay or verify mode.');
+  else throw new Error('Expected replay, existing, or verify mode.');
 }

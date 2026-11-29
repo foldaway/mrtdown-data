@@ -47,10 +47,11 @@ coverage or defects. Candidate matches are not confirmed canonical errors.
 
 ## Outcomes & Retrospective
 
-Read-only corpus inspection and paid partial replay exist. The App-backed
-ingestion workflow opens checked PRs, waits for independent PR validation, and
-merges eligible issue data. Semantic eligibility, complete replay, shadow
-results, and direct-write publication acceptance remain unfinished.
+Read-only corpus inspection and paid partial replay exist. PR #518 implements
+App-backed PR creation, independent PR validation, and eligible issue-data
+merges; deterministic checks pass, but a controlled live App-token run and
+Pages publication check remain pending. Semantic eligibility, complete replay,
+shadow results, and direct-write publication acceptance remain unfinished.
 
 ## Context and Orientation
 

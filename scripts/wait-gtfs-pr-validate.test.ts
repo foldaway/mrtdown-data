@@ -111,6 +111,24 @@ describe('GTFS PR validation wait', () => {
     });
   });
 
+  it('keeps polling after the job passes while its parent run is finishing', async () => {
+    const { args, check, run } = fixture();
+    check.status = 'completed';
+    check.conclusion = 'success';
+    run.status = 'in_progress';
+    let polls = 0;
+    const originalApi = args.api;
+    args.api = async (path) => {
+      if (path.includes('/actions/runs/') && ++polls === 2)
+        run.status = 'completed';
+      return originalApi(path);
+    };
+    await expect(waitForGtfsPrValidate(args)).resolves.toEqual({
+      checkSha: args.headSha,
+    });
+    expect(polls).toBe(2);
+  });
+
   it('refuses a changed PR head or author', async () => {
     const { args, pr } = fixture();
     pr.head.sha = 'c'.repeat(40);

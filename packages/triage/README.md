@@ -34,12 +34,16 @@ time and queues up to 100 pending runs. It runs ingestion and
 code, then passes a checked issue-data commit to a separate job. That job uses
 the scoped ingest App to find its own open PR. If one exists, it replays only
 its issue data, combines the new changes, and validates the result before
-updating the PR. It waits for that exact PR's `Validate` job, rechecks the head
-and base, and merges successful reviews. If `main` advances, it replays the
-issue-data changes onto the new base and reruns deterministic checks without
-repeating paid ingestion. Concurrent branch edits or repeated conflicts leave
+updating the PR. A later run with no new data can resume an open App PR. It
+waits for that exact PR's `Validate` job, rechecks the head and base, and merges
+successful reviews. If `main` advances, it replays issue-data changes onto the
+new base and reruns deterministic checks without repeating paid ingestion.
+Concurrent branch edits or repeated conflicts leave
 the PR open for manual resolution. The App merge starts the usual Pages push
-workflow.
+workflow. GitHub must enforce an up-to-date required `Validate` check on
+`main` to close the race between the last base check and merge. A rule requiring
+PRs, with no App bypass, is also needed if a requested-changes review must block
+the merge atomically; the workflow checks for one before it calls GitHub.
 
 ## Historical Regression Corpus
 

@@ -71,6 +71,15 @@ test('rejects code changes and non-regular issue files', () => {
   expect(run('verify', git('rev-parse', 'HEAD')).status).not.toBe(0);
 });
 
+test('rejects executable issue data without unrelated path changes', () => {
+  const { dir, git, run } = repository();
+  const path = join(dir, 'data/issue/example/issue.json');
+  writeFileSync(path, '{"ok":true}\n', { mode: 0o755 });
+  git('update-index', '--chmod=+x', 'data/issue/example/issue.json');
+  git('commit', '-qm', 'executable candidate');
+  expect(run('verify', git('rev-parse', 'HEAD')).status).not.toBe(0);
+});
+
 test('replays only existing issue changes onto the current base', () => {
   const { dir, git } = repository();
   git('checkout', '-qb', 'automated-123');
@@ -83,6 +92,11 @@ test('replays only existing issue changes onto the current base', () => {
   git('add', '.');
   git('commit', '-qm', 'new main');
   const currentBase = git('rev-parse', 'HEAD');
+  expect(
+    spawnSync(process.execPath, [script, 'existing', currentBase, oldHead], {
+      cwd: dir,
+    }).status,
+  ).toBe(0);
   const applied = spawnSync(
     process.execPath,
     [script, 'replay', currentBase, oldHead],
@@ -147,6 +161,7 @@ test('does not replay a review branch containing code changes', () => {
   git('commit', '-qm', 'untrusted review');
   const oldHead = git('rev-parse', 'HEAD');
   git('checkout', '-q', 'main');
+  expect(run('existing', oldHead).status).not.toBe(0);
   expect(run('replay', oldHead).status).not.toBe(0);
   expect(git('status', '--porcelain')).toBe('');
 });

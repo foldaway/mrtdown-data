@@ -100,13 +100,25 @@ export async function waitForGtfsPrValidate({
           if (
             run.name !== 'Validate' ||
             run.event !== 'pull_request' ||
-            run.status !== 'completed' ||
-            run.conclusion !== 'success' ||
             ![headSha, pr.merge_commit_sha].includes(run.head_sha) ||
             !run.pull_requests?.some((item) => item.number === prNumber)
           )
             throw new Error('Validate run does not belong to this PR.');
-          return { checkSha };
+          if (run.status === 'completed') {
+            if (run.conclusion !== 'success')
+              throw new Error(`Validate run ended with ${run.conclusion}.`);
+            return { checkSha };
+          }
+          if (
+            ![
+              'queued',
+              'in_progress',
+              'pending',
+              'requested',
+              'waiting',
+            ].includes(run.status)
+          )
+            throw new Error('Validate run has an unexpected status.');
         }
       }
     }
