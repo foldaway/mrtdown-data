@@ -29,14 +29,14 @@ npm run ingest:webhook
 ## Automated ingestion
 
 The [ingest workflow](../../.github/workflows/ingest.yml) processes one event at a
-time and queues up to 100 pending runs. It rebases reused automated PR branches
-onto current `main` before ingestion and protects pushes with explicit leases.
-Existing PRs are validated even when ingestion adds no data. If main advances
-before merge, it retries up to three times, rebasing and rerunning
-[deterministic validation](../../scripts/validate-ingest.sh) without repeating paid
-ingestion. Conflicts and concurrent PR edits stop the run for manual resolution.
-The base check and GitHub merge are separate requests; strict up-to-date branch
-protection or a merge queue is needed to enforce the base atomically on GitHub.
+time and queues up to 100 pending runs. It runs ingestion and
+[deterministic validation](../../scripts/validate-ingest.sh) on trusted `main`
+code, then passes a checked issue-data commit to a separate job. That job uses
+the scoped ingest App to find its own open PR. If one exists, it replays only
+its issue data, combines the new changes, and validates the result before
+updating the PR. Concurrent branch edits and a moving base stop the run for a
+fresh attempt. PRs remain open for manual merge until the required PR
+`Validate` wait and merge gate are added.
 
 ## Historical Regression Corpus
 

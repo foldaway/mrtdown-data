@@ -16,53 +16,32 @@ concurrency:
   queue: max
 
 permissions:
-  actions: write
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   ingestWebhook:
     runs-on: "ubuntu-latest"
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      has-changes: ${{ steps.candidate.outputs.has-changes }}
+      base-sha: ${{ steps.candidate.outputs.base-sha }}
+      head-sha: ${{ steps.candidate.outputs.head-sha }}
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - name: Find and checkout latest updated branch
-        id: brancher
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          LATEST_BRANCH=$(gh pr list \
-            --repo "$GITHUB_REPOSITORY" \
-            --state open \
-            --base main \
-            --json headRefName,updatedAt \
-            --jq 'sort_by(.updatedAt) | reverse | .[] | select(.headRefName | startswith("automated-")) | .headRefName' \
-            | head -n 1)
-          if [[ -z "$LATEST_BRANCH" ]]; then
-            BRANCH_NAME="main"
-          else
-            BRANCH_NAME=$LATEST_BRANCH
-          fi
-          echo "Latest updated branch: $BRANCH_NAME"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config user.name "github-actions[bot]"
-          git fetch origin main
-          REMOTE_HEAD=""
-          if [[ "$BRANCH_NAME" = "main" ]]; then
-            git checkout -B main origin/main
-          else
-            git fetch origin "$BRANCH_NAME"
-            REMOTE_HEAD=$(git rev-parse "origin/$BRANCH_NAME")
-            git checkout -B "$BRANCH_NAME" "origin/$BRANCH_NAME"
-            git rebase origin/main
-          fi
-          echo "remote-head=$REMOTE_HEAD" >> "$GITHUB_OUTPUT"
-          echo "latest-branch=$BRANCH_NAME" >> $GITHUB_OUTPUT
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Check current main
+        run: |
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          git checkout -B main origin/main
       - run: npm ci
       - name: Build ingest payload
         id: ingest-payload
@@ -89,108 +68,155 @@ jobs:
       - run: npm run data:validate
       - name: Check for changes
         id: make-changes
-        env:
-          LATEST_BRANCH: ${{ steps.brancher.outputs.latest-branch }}
         run: |-
-          if [[ -n $(git status --porcelain) || "$LATEST_BRANCH" != "main" ]]; then
-            echo "Validate new data or the existing automated PR, including a rebase-only update"
+          if [[ -n $(git status --porcelain) ]]; then
+            echo "Validate new issue data"
             echo "has_changes=true" >> $GITHUB_OUTPUT
           else
             echo "Working directory is clean"
             echo "has_changes=false" >> $GITHUB_OUTPUT
           fi
-      - name: Validate automated changes before merging
+      - name: Validate automated changes before review
         if: steps.make-changes.outputs.has_changes == 'true'
         run: bash scripts/validate-ingest.sh
-      - name: Target branch
+      - name: Package checked issue candidate
         if: steps.make-changes.outputs.has_changes == 'true'
-        id: target-branch
+        id: candidate
         run: |-
-          if [[ "${{ steps.brancher.outputs.latest-branch }}" = "main" ]]; then
-            echo "branch-name=automated-${{ github.run_id }}" >> $GITHUB_OUTPUT
-          else
-            echo "branch-name=${{ steps.brancher.outputs.latest-branch }}" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Push changes
-        if: steps.make-changes.outputs.has_changes == 'true'
-        id: push-changes
-        env:
-          BRANCH_NAME: ${{ steps.target-branch.outputs.branch-name }}
-          LATEST_BRANCH: ${{ steps.brancher.outputs.latest-branch }}
-          REMOTE_HEAD: ${{ steps.brancher.outputs.remote-head }}
-        run: |-
-          if [[ "$LATEST_BRANCH" = "main" ]]; then
-            git checkout -b "$BRANCH_NAME"
-            REMOTE_HEAD=""
-          fi
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(data): automated changes"
-          fi
-          git push --force-with-lease="refs/heads/$BRANCH_NAME:$REMOTE_HEAD" origin "HEAD:refs/heads/$BRANCH_NAME"
-          echo "head-sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Create Pull Request
-        if: steps.make-changes.outputs.has_changes == 'true' && steps.brancher.outputs.latest-branch == 'main'
-        uses: actions/github-script@v9
+          base=$(git rev-parse origin/main)
+          git add -A -- data/issue/
+          git diff --cached --quiet && { echo 'Expected issue data changes'; exit 1; }
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'chore(data): automated changes'
+          test -z "$(git status --porcelain)"
+          head=$(git rev-parse HEAD)
+          node scripts/ingest-review-candidate.mjs verify "$base" "$head"
+          git bundle create "$RUNNER_TEMP/ingest-candidate.bundle" HEAD "^$base"
+          echo "has-changes=true" >> "$GITHUB_OUTPUT"
+          echo "base-sha=$base" >> "$GITHUB_OUTPUT"
+          echo "head-sha=$head" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: steps.candidate.outputs.has-changes == 'true'
         with:
-          script: |
-            const branchName = '${{ steps.target-branch.outputs.branch-name }}';
+          name: ingest-candidate-${{ github.run_id }}
+          path: ${{ runner.temp }}/ingest-candidate.bundle
+          if-no-files-found: error
 
-            const { data: pullRequest } = await github.rest.pulls.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: `chore(data): automated ingest`,
-              body: `
-              # Automated data
-
-              This PR was created by the ingest workflow after data validation and deterministic checks passed.
-              `,
-              head: branchName,
-              base: 'main'
-            });
-
-            console.log(`Pull Request created: ${pullRequest.html_url}`);
-
-      - name: Merge validated pull request
-        if: steps.make-changes.outputs.has_changes == 'true'
+  publishReview:
+    needs: ingestWebhook
+    if: needs.ingestWebhook.outputs.has-changes == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: ingest-pr-creator
+      deployment: false
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: ingest-candidate-${{ github.run_id }}
+          path: ${{ runner.temp }}/ingest-candidate
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Verify candidate and current base
         env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH_NAME: ${{ steps.target-branch.outputs.branch-name }}
-          HEAD_SHA: ${{ steps.push-changes.outputs.head-sha }}
+          BASE_SHA: ${{ needs.ingestWebhook.outputs.base-sha }}
+          HEAD_SHA: ${{ needs.ingestWebhook.outputs.head-sha }}
         run: |
-          for attempt in 1 2 3; do
-            git fetch origin main "$BRANCH_NAME"
-            if [[ $(git rev-parse "origin/$BRANCH_NAME") != "$HEAD_SHA" ]]; then
-              echo "Remote PR head changed; stopping to preserve concurrent edits."
-              exit 1
-            fi
-            BASE_SHA=$(git rev-parse origin/main)
-            git rebase origin/main
-            REBASED_HEAD=$(git rev-parse HEAD)
-            if [[ "$REBASED_HEAD" != "$HEAD_SHA" ]]; then
-              npm ci
-              bash scripts/validate-ingest.sh
-              test -z "$(git status --porcelain)"
-              git push --force-with-lease="refs/heads/$BRANCH_NAME:$HEAD_SHA" origin "HEAD:refs/heads/$BRANCH_NAME"
-              HEAD_SHA=$REBASED_HEAD
-            fi
-            if [[ $(git ls-remote origin refs/heads/main | cut -f1) != "$BASE_SHA" ]]; then
-              continue
-            fi
-            if gh pr merge "$BRANCH_NAME" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$HEAD_SHA"; then
-              exit 0
-            fi
-            # Retry only a moving base, not permissions or required-check failures.
-            if [[ $(git ls-remote origin refs/heads/main | cut -f1) = "$BASE_SHA" ]]; then
-              exit 1
-            fi
-          done
-          echo "Main kept advancing; stopping after 3 attempts."
-          exit 1
-      - name: Deploy merged data to Pages
-        if: steps.make-changes.outputs.has_changes == 'true'
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$BASE_SHA"
+          bundle="$RUNNER_TEMP/ingest-candidate/ingest-candidate.bundle"
+          git bundle verify "$bundle"
+          git fetch "$bundle" HEAD
+          test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA"
+          node scripts/ingest-review-candidate.mjs verify "$BASE_SHA" "$HEAD_SHA"
+      - name: Create ingest review App token
+        id: review-app
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.INGEST_REVIEW_APP_CLIENT_ID }}
+          private-key: ${{ secrets.INGEST_REVIEW_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Reuse only this App's open review
+        id: review-branch
         env:
-          GH_TOKEN: ${{ github.token }}
-        # Merges performed with GITHUB_TOKEN do not trigger push workflows.
-        run: gh workflow run pages-deploy.yml --ref main
+          GH_TOKEN: ${{ steps.review-app.outputs.token }}
+          BOT_LOGIN: ${{ steps.review-app.outputs.app-slug }}[bot]
+          BASE_SHA: ${{ needs.ingestWebhook.outputs.base-sha }}
+          HEAD_SHA: ${{ needs.ingestWebhook.outputs.head-sha }}
+        run: |
+          latest_pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open \
+            --base main --limit 100 --json number,author,headRefName,updatedAt |
+            jq -r --arg bot "$BOT_LOGIN" \
+              'map(select(.author.login == $bot and
+                (.headRefName | test("^automated-[0-9]+$")))) |
+               sort_by(.updatedAt) | last | .number // empty')
+          if [[ -n "$latest_pr" ]]; then
+            pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$latest_pr")
+            branch_name=$(jq -r .head.ref <<< "$pr")
+            remote_head=$(jq -r .head.sha <<< "$pr")
+            jq -e --arg bot "$BOT_LOGIN" --arg repo "$GITHUB_REPOSITORY" \
+              '.state == "open" and .user.login == $bot and
+               (.head.ref | test("^automated-[0-9]+$")) and
+               .head.repo.full_name == $repo and .base.ref == "main" and
+               .base.repo.full_name == $repo' <<< "$pr"
+            git fetch origin "$branch_name"
+            test "$(git rev-parse FETCH_HEAD)" = "$remote_head"
+            git diff --binary --no-renames "$BASE_SHA" "$HEAD_SHA" \
+              -- data/issue/ > "$RUNNER_TEMP/new-issue.patch"
+            node scripts/ingest-review-candidate.mjs replay "$BASE_SHA" "$remote_head"
+            git apply --3way --index "$RUNNER_TEMP/new-issue.patch"
+            npm ci
+            bash scripts/validate-ingest.sh
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'chore(data): automated changes'
+            test -z "$(git status --porcelain)"
+            head_sha=$(git rev-parse HEAD)
+            node scripts/ingest-review-candidate.mjs verify "$BASE_SHA" "$head_sha"
+          else
+            branch_name="automated-$GITHUB_RUN_ID"
+            remote_head=""
+            head_sha="$HEAD_SHA"
+            test -z "$(git ls-remote --refs origin "refs/heads/$branch_name")"
+          fi
+          echo "branch-name=$branch_name" >> "$GITHUB_OUTPUT"
+          echo "remote-head=$remote_head" >> "$GITHUB_OUTPUT"
+          echo "head-sha=$head_sha" >> "$GITHUB_OUTPUT"
+          echo "existing-pr=$latest_pr" >> "$GITHUB_OUTPUT"
+      - name: Push and open ingest review
+        env:
+          GH_TOKEN: ${{ steps.review-app.outputs.token }}
+          HEAD_SHA: ${{ steps.review-branch.outputs.head-sha }}
+          BRANCH_NAME: ${{ steps.review-branch.outputs.branch-name }}
+          REMOTE_HEAD: ${{ steps.review-branch.outputs.remote-head }}
+          EXISTING_PR: ${{ steps.review-branch.outputs.existing-pr }}
+          BASE_SHA: ${{ needs.ingestWebhook.outputs.base-sha }}
+        run: |
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$BASE_SHA"
+          gh auth setup-git
+          git push --force-with-lease="refs/heads/$BRANCH_NAME:$REMOTE_HEAD" \
+            origin "$HEAD_SHA:refs/heads/$BRANCH_NAME"
+          if [[ -n "$EXISTING_PR" ]]; then
+            echo "Updated ingest PR #$EXISTING_PR for normal PR validation."
+          else
+            cat > "$RUNNER_TEMP/ingest-pr-body.md" <<'BODY'
+          This PR contains issue data from the webhook ingest workflow. The
+          generated changes passed deterministic checks before the review branch
+          was pushed. Merge after the PR's ordinary Validate check succeeds.
+          BODY
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main \
+              --head "$BRANCH_NAME" --title 'chore(data): automated ingest' \
+              --body-file "$RUNNER_TEMP/ingest-pr-body.md"
+          fi
