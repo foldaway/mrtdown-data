@@ -34,9 +34,12 @@ time and queues up to 100 pending runs. It runs ingestion and
 code, then passes a checked issue-data commit to a separate job. That job uses
 the scoped ingest App to find its own open PR. If one exists, it replays only
 its issue data, combines the new changes, and validates the result before
-updating the PR. Concurrent branch edits and a moving base stop the run for a
-fresh attempt. PRs remain open for manual merge until the required PR
-`Validate` wait and merge gate are added.
+updating the PR. It waits for that exact PR's `Validate` job, rechecks the head
+and base, and merges successful reviews. If `main` advances, it replays the
+issue-data changes onto the new base and reruns deterministic checks without
+repeating paid ingestion. Concurrent branch edits or repeated conflicts leave
+the PR open for manual resolution. The App merge starts the usual Pages push
+workflow.
 
 ## Historical Regression Corpus
 

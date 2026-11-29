@@ -48,9 +48,9 @@ coverage or defects. Candidate matches are not confirmed canonical errors.
 ## Outcomes & Retrospective
 
 Read-only corpus inspection and paid partial replay exist. The App-backed
-ingestion stage opens checked PRs for manual merge while its PR validation gate
-is completed. Semantic eligibility, complete replay, shadow results, and
-direct-write publication acceptance remain unfinished.
+ingestion workflow opens checked PRs, waits for independent PR validation, and
+merges eligible issue data. Semantic eligibility, complete replay, shadow
+results, and direct-write publication acceptance remain unfinished.
 
 ## Context and Orientation
 

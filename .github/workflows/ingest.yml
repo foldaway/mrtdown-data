@@ -107,10 +107,13 @@ jobs:
     needs: ingestWebhook
     if: needs.ingestWebhook.outputs.has-changes == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 55
     environment:
       name: ingest-pr-creator
       deployment: false
     permissions:
+      actions: read
+      checks: read
       contents: read
       pull-requests: read
     steps:
@@ -176,6 +179,7 @@ jobs:
               -- data/issue/ > "$RUNNER_TEMP/new-issue.patch"
             node scripts/ingest-review-candidate.mjs replay "$BASE_SHA" "$remote_head"
             git apply --3way --index "$RUNNER_TEMP/new-issue.patch"
+            unset GH_TOKEN
             npm ci
             bash scripts/validate-ingest.sh
             git -c user.name='github-actions[bot]' \
@@ -195,6 +199,7 @@ jobs:
           echo "head-sha=$head_sha" >> "$GITHUB_OUTPUT"
           echo "existing-pr=$latest_pr" >> "$GITHUB_OUTPUT"
       - name: Push and open ingest review
+        id: pushed-review
         env:
           GH_TOKEN: ${{ steps.review-app.outputs.token }}
           HEAD_SHA: ${{ steps.review-branch.outputs.head-sha }}
@@ -210,13 +215,26 @@ jobs:
             origin "$HEAD_SHA:refs/heads/$BRANCH_NAME"
           if [[ -n "$EXISTING_PR" ]]; then
             echo "Updated ingest PR #$EXISTING_PR for normal PR validation."
+            pr_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/$EXISTING_PR"
           else
             cat > "$RUNNER_TEMP/ingest-pr-body.md" <<'BODY'
           This PR contains issue data from the webhook ingest workflow. The
           generated changes passed deterministic checks before the review branch
-          was pushed. Merge after the PR's ordinary Validate check succeeds.
+          was pushed. It merges automatically after the independent Validate job
+          passes and the review branch and main still match the checked commits.
           BODY
-            gh pr create --repo "$GITHUB_REPOSITORY" --base main \
+            pr_url=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main \
               --head "$BRANCH_NAME" --title 'chore(data): automated ingest' \
-              --body-file "$RUNNER_TEMP/ingest-pr-body.md"
+              --body-file "$RUNNER_TEMP/ingest-pr-body.md")
           fi
+          echo "pr-url=$pr_url" >> "$GITHUB_OUTPUT"
+      - name: Await PR Validate and merge checked issue data
+        env:
+          READ_TOKEN: ${{ github.token }}
+          INGEST_APP_TOKEN: ${{ steps.review-app.outputs.token }}
+          REVIEW_PR_URL: ${{ steps.pushed-review.outputs.pr-url }}
+          REVIEW_BRANCH: ${{ steps.review-branch.outputs.branch-name }}
+          REVIEW_HEAD_SHA: ${{ steps.review-branch.outputs.head-sha }}
+          REVIEW_BASE_SHA: ${{ needs.ingestWebhook.outputs.base-sha }}
+          REVIEW_BOT_LOGIN: ${{ steps.review-app.outputs.app-slug }}[bot]
+        run: node scripts/merge-ingest-review.mjs
