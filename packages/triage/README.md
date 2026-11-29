@@ -31,10 +31,13 @@ npm run ingest:webhook
 The [ingest workflow](../../.github/workflows/ingest.yml) processes one event at a
 time and queues up to 100 pending runs. It runs ingestion and
 [deterministic validation](../../scripts/validate-ingest.sh) on trusted `main`
-code, then passes a checked issue-data commit to a separate job. That job uses
-the scoped ingest App to find its own open PR. If one exists, it replays only
-its issue data, combines the new changes, and validates the result before
-updating the PR. A later run with no new data can resume an open App PR. It
+code, then passes a checked issue-data commit to a separate job. Set the repository variable
+`INGEST_REVIEW_APP_SLUG` to that App's slug (without `[bot]`), alongside the
+existing App client ID variable and private-key secret. Before paid ingestion,
+the workflow verifies and replays only an open App PR's issue data onto trusted
+`main`, so follow-up evidence can match pending issues. It validates the combined
+candidate before the separate job updates the same PR with the scoped App token.
+A later run with no new data can resume an open App PR. It
 waits for that exact PR's `Validate` job, rechecks the head and base, and merges
 successful reviews. If `main` advances, it replays issue-data changes onto the
 new base and reruns deterministic checks without repeating paid ingestion.

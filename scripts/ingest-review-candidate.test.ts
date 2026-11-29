@@ -80,7 +80,7 @@ test('rejects executable issue data without unrelated path changes', () => {
   expect(run('verify', git('rev-parse', 'HEAD')).status).not.toBe(0);
 });
 
-test('replays only existing issue changes onto the current base', () => {
+test('replays pending issue data onto trusted main before follow-up ingestion', () => {
   const { dir, git } = repository();
   git('checkout', '-qb', 'automated-123');
   writeFileSync(join(dir, 'data/issue/example/issue.json'), '{"old":true}\n');
@@ -110,6 +110,25 @@ test('replays only existing issue changes onto the current base', () => {
     'data/issue/example/issue.json',
   );
   expect(git('show', 'HEAD:README.md')).toBe('new trusted main');
+  // A follow-up ingest can now find and update the issue from the open PR.
+  expect(
+    execFileSync('git', ['show', ':data/issue/example/issue.json'], {
+      cwd: dir,
+      encoding: 'utf8',
+    }),
+  ).toBe('{"old":true}\n');
+  writeFileSync(
+    join(dir, 'data/issue/example/issue.json'),
+    '{"old":true,"followUp":true}\n',
+  );
+  git('add', '--', 'data/issue/');
+  git('commit', '-qm', 'combined candidate');
+  const combinedHead = git('rev-parse', 'HEAD');
+  expect(
+    spawnSync(process.execPath, [script, 'verify', currentBase, combinedHead], {
+      cwd: dir,
+    }).status,
+  ).toBe(0);
 });
 
 test('combines a prior review with a separate checked ingest commit', () => {

@@ -28,6 +28,8 @@ jobs:
       has-changes: ${{ steps.candidate.outputs.has-changes }}
       base-sha: ${{ steps.current-base.outputs.sha }}
       head-sha: ${{ steps.candidate.outputs.head-sha }}
+      pending-pr: ${{ steps.pending-review.outputs.pr-number }}
+      pending-head: ${{ steps.pending-review.outputs.head-sha }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -48,6 +50,34 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Replay pending App review before ingestion
+        id: pending-review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOT_SLUG: ${{ vars.INGEST_REVIEW_APP_SLUG }}
+          BASE_SHA: ${{ steps.current-base.outputs.sha }}
+        run: |
+          test -n "$BOT_SLUG"
+          latest_pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open \
+            --base main --app "$BOT_SLUG" --limit 100 \
+            --json number,headRefName,updatedAt |
+            jq -r 'map(select(.headRefName | test("^automated-[0-9]+$"))) |
+               sort_by(.updatedAt) | last | .number // empty')
+          if [[ -n "$latest_pr" ]]; then
+            pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$latest_pr")
+            branch_name=$(jq -r .head.ref <<< "$pr")
+            head_sha=$(jq -r .head.sha <<< "$pr")
+            jq -e --arg bot "$BOT_SLUG[bot]" --arg repo "$GITHUB_REPOSITORY" \
+              '.state == "open" and .draft == false and .user.login == $bot and
+               (.head.ref | test("^automated-[0-9]+$")) and
+               .head.repo.full_name == $repo and .base.ref == "main" and
+               .base.repo.full_name == $repo' <<< "$pr"
+            git fetch origin "$branch_name"
+            test "$(git rev-parse FETCH_HEAD)" = "$head_sha"
+            node scripts/ingest-review-candidate.mjs replay "$BASE_SHA" "$head_sha"
+            echo "pr-number=$latest_pr" >> "$GITHUB_OUTPUT"
+            echo "head-sha=$head_sha" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build ingest payload
         id: ingest-payload
         env:
@@ -168,15 +198,20 @@ jobs:
           GH_TOKEN: ${{ steps.review-app.outputs.token }}
           BOT_LOGIN: ${{ steps.review-app.outputs.app-slug }}[bot]
           BOT_SLUG: ${{ steps.review-app.outputs.app-slug }}
+          EXPECTED_SLUG: ${{ vars.INGEST_REVIEW_APP_SLUG }}
           BASE_SHA: ${{ needs.ingestWebhook.outputs.base-sha }}
           HEAD_SHA: ${{ needs.ingestWebhook.outputs.head-sha }}
           HAS_CHANGES: ${{ needs.ingestWebhook.outputs.has-changes }}
+          PENDING_PR: ${{ needs.ingestWebhook.outputs.pending-pr }}
+          PENDING_HEAD: ${{ needs.ingestWebhook.outputs.pending-head }}
         run: |
+          test "$BOT_SLUG" = "$EXPECTED_SLUG"
           latest_pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open \
             --base main --app "$BOT_SLUG" --limit 100 \
             --json number,headRefName,updatedAt |
             jq -r 'map(select(.headRefName | test("^automated-[0-9]+$"))) |
                sort_by(.updatedAt) | last | .number // empty')
+          test "$latest_pr" = "$PENDING_PR"
           if [[ -n "$latest_pr" ]]; then
             pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$latest_pr")
             branch_name=$(jq -r .head.ref <<< "$pr")
@@ -188,21 +223,10 @@ jobs:
                .base.repo.full_name == $repo' <<< "$pr"
             git fetch origin "$branch_name"
             test "$(git rev-parse FETCH_HEAD)" = "$remote_head"
+            test "$remote_head" = "$PENDING_HEAD"
             node scripts/ingest-review-candidate.mjs existing "$BASE_SHA" "$remote_head"
             if [[ "$HAS_CHANGES" == true ]]; then
-              git diff --binary --no-renames "$BASE_SHA" "$HEAD_SHA" \
-                -- data/issue/ > "$RUNNER_TEMP/new-issue.patch"
-              node scripts/ingest-review-candidate.mjs replay "$BASE_SHA" "$remote_head"
-              git apply --3way --index "$RUNNER_TEMP/new-issue.patch"
-              unset GH_TOKEN
-              npm ci
-              bash scripts/validate-ingest.sh
-              git -c user.name='github-actions[bot]' \
-                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-                commit -m 'chore(data): automated changes'
-              test -z "$(git status --porcelain)"
-              head_sha=$(git rev-parse HEAD)
-              node scripts/ingest-review-candidate.mjs verify "$BASE_SHA" "$head_sha"
+              head_sha="$HEAD_SHA"
             else
               head_sha="$remote_head"
             fi
