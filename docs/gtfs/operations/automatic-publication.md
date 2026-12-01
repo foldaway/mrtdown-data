@@ -72,8 +72,9 @@ population, path, headsign, calendar, canonical target and access are rechecked.
 Partial choices, changed evidence or ambiguous matches require a new review.
 
 Changed access, stale sources, exhausted source bounds, changed terms and
-uncertain mappings hold publication. Every successful acquisition enters a
-capture PR, including a repeat of the same ZIP. The crawler preserves the first
+uncertain mappings hold publication. After the crawler's per-acquisition
+observation dispatch is deployed, every successful acquisition enters a capture
+PR, including a repeat of the same ZIP. The crawler preserves the first
 hash-keyed receipt and publishes a separate immutable observation receipt with
 the actual retrieval time for each acquisition. A repeat of the **published** ZIP
 is a checked no-op only after source freshness, terms and the completed baseline
