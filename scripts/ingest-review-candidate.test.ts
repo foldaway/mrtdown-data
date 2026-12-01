@@ -172,6 +172,47 @@ test('combines a prior review with a separate checked ingest commit', () => {
   expect(git('ls-files', 'data/issue/example')).toContain('new.json');
 });
 
+test('recognizes an already published candidate across a newer main base', () => {
+  const { dir, git, base } = repository();
+  git('checkout', '-qb', 'automated-123');
+  writeFileSync(join(dir, 'data/issue/example/issue.json'), '{"new":true}\n');
+  git('add', '.');
+  git('commit', '-qm', 'published review');
+  const published = git('rev-parse', 'HEAD');
+  git('checkout', '-q', 'main');
+  writeFileSync(join(dir, 'README.md'), 'new trusted main\n');
+  git('add', '.');
+  git('commit', '-qm', 'advance main');
+  const currentBase = git('rev-parse', 'HEAD');
+  expect(
+    spawnSync(process.execPath, [script, 'replay', currentBase, published], {
+      cwd: dir,
+    }).status,
+  ).toBe(0);
+  git('commit', '-qm', 'recovered candidate');
+  const candidate = git('rev-parse', 'HEAD');
+  expect(
+    spawnSync(
+      process.execPath,
+      [script, 'equivalent', currentBase, candidate, published],
+      { cwd: dir },
+    ).status,
+  ).toBe(0);
+
+  git('checkout', '-q', 'automated-123');
+  writeFileSync(join(dir, 'data/issue/example/extra.json'), '{}\n');
+  git('add', '.');
+  git('commit', '-qm', 'unexpected issue change');
+  expect(
+    spawnSync(
+      process.execPath,
+      [script, 'equivalent', currentBase, candidate, git('rev-parse', 'HEAD')],
+      { cwd: dir },
+    ).status,
+  ).not.toBe(0);
+  expect(base).not.toBe(currentBase);
+});
+
 test('does not replay a review branch containing code changes', () => {
   const { dir, git, run } = repository();
   git('checkout', '-qb', 'automated-123');

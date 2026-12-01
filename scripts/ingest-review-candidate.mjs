@@ -80,14 +80,35 @@ export function verifyIngestCandidate(base, head) {
   return changedIssueFiles(base, head);
 }
 
+/** A retried publish may reuse only the issue bytes it already published. */
+export function verifyEquivalentIssueChanges(base, candidate, published) {
+  const candidateFiles = verifyIngestCandidate(base, candidate);
+  const publishedFiles = verifyExistingIssueChanges(base, published);
+  if (
+    candidateFiles.length !== publishedFiles.length ||
+    candidateFiles.some((file, index) => file !== publishedFiles[index]) ||
+    candidateFiles.some(
+      (file) =>
+        git('rev-parse', `${candidate}:${file}`) !==
+        git('rev-parse', `${published}:${file}`),
+    )
+  )
+    throw new Error(
+      'Published ingest PR does not match the checked candidate.',
+    );
+}
+
 if (
   process.argv[1] &&
   import.meta.url ===
     pathToFileURL(await realpath(resolve(process.argv[1]))).href
 ) {
-  const [mode, base, head] = process.argv.slice(2);
+  const [mode, base, head, published] = process.argv.slice(2);
   if (mode === 'replay') replayExistingIssueChanges(base, head);
   else if (mode === 'existing') verifyExistingIssueChanges(base, head);
   else if (mode === 'verify') verifyIngestCandidate(base, head);
-  else throw new Error('Expected replay, existing, or verify mode.');
+  else if (mode === 'equivalent')
+    verifyEquivalentIssueChanges(base, head, published);
+  else
+    throw new Error('Expected replay, existing, equivalent, or verify mode.');
 }

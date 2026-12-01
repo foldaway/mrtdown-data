@@ -39,8 +39,10 @@ the workflow verifies and replays only an open App PR's issue data onto trusted
 candidate before the separate job updates the same PR with the scoped App token.
 A later run with no new data can resume an open App PR. It
 waits for that exact PR's `Validate` job, rechecks the head and base, and merges
-successful reviews. If `main` advances, it replays issue-data changes onto the
-new base and reruns deterministic checks without repeating paid ingestion.
+successful reviews. If `main` advances before publication or validation, it
+replays issue-data changes onto the new base and reruns deterministic checks
+without repeating paid ingestion. A retry of the publishing job can reuse the
+same App PR only when its issue bytes match the checked candidate.
 Concurrent branch edits or repeated conflicts leave
 the PR open for manual resolution. The App merge starts the usual Pages push
 workflow. GitHub must enforce an up-to-date required `Validate` check on
