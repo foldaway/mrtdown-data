@@ -23,6 +23,14 @@ The first December release must preserve the completed November timetable.
   1–31 with 211,373 assigned trip/date pairs, zero gaps, and a verified candidate
   bundle. The rehearsal substituted a crawler log timestamp into an isolated
   copy of the receipt solely to exercise the code path; it is not release evidence.
+- [x] 2026-11-30: Merged the reviewed rolling policy in
+  [PR #522](https://github.com/foldaway/mrtdown-data/pull/522).
+- [x] 2026-12-01 (Singapore): Prepared an exact December candidate from the
+  original November 25 public receipt. Source, current terms, dated mappings,
+  complete bundle, desired definition and local Pages build verify. The
+  [release evidence](../../gtfs/reviews/december-2026-source-date-release.md)
+  and [PR #523](https://github.com/foldaway/mrtdown-data/pull/523) contain the
+  exact proposed release.
 - [ ] Make a fresh observation of unchanged source bytes usable without changing
   an immutable capture receipt or generating daily duplicate review PRs.
 - [ ] Publish and verify December service, then observe the next routine capture.
@@ -59,17 +67,21 @@ The first December release must preserve the completed November timetable.
 ## Outcomes & Retrospective
 
 The future dated revision correction merged in
-[PR #521](https://github.com/foldaway/mrtdown-data/pull/521). The rolling policy
-has only been rehearsed locally; no December publication has occurred.
+[PR #521](https://github.com/foldaway/mrtdown-data/pull/521), followed by the
+rolling policy in PR #522. The exact December candidate is in PR #523; no
+December publication has occurred yet. Pages publication and site import still
+need verification.
 
 ## Context and Orientation
 
-`releases/gtfs.json` is the desired publication definition. Its
-`applicabilityPolicy` and `associationPolicy` both end at December 1. The
-older preparer (`scripts/prepare-gtfs-automatic-release.mjs`), final merge gate
+`releases/gtfs.json` is the desired publication definition. The completed
+November definition on `main` ends at December 1; PR #523 proposes December 1
+through January 1 (exclusive). The preparer
+(`scripts/prepare-gtfs-automatic-release.mjs`), merge gate
 (`scripts/merge-gtfs-noop-review.mjs`) and Pages definition materializer
-(`scripts/gtfs-release-definition.mjs`) recheck that range. The v3 no-op
-proof ignores changes outside it; v4 checks source-declared served dates.
+(`scripts/gtfs-release-definition.mjs`) recheck the range in each exact
+definition. The v3 no-op proof ignored changes outside the predecessor's
+range; v4 checks source-declared served dates.
 Source verification, mapping and
 admission remain separate from Pages publication and site import; see
 `docs/gtfs/operations/automatic-publication.md`.
@@ -90,8 +102,9 @@ new capture of identical bytes cannot silently rewrite the old public receipt.
    served dates. Keep trip-count, timing, access, complete assignment, terms and
    source-lineage checks. A future-only change must not be discarded as a no-op.
 3. Add a fresh, durable observation for unchanged bytes in the crawler/receiver
-   handoff. Re-inspect the existing November 25 hash for December using the new
-   policy, with no forged retrieval time or duplicate daily PRs.
+   handoff for future routine rollovers. The December release uses the immutable
+   November 25 receipt and exact source, terms and mapping checks without
+   inventing a retrieval time or duplicate daily PRs.
 4. Merge reviewed code and the exact December definition through the strict
    `validate` rule. Verify Pages, site import, public receipt and retained
    current/previous identities before leaving routine auto-merge enabled.
@@ -114,10 +127,12 @@ with its implementation; do not mutate the public hash receipt.
   service semantics or held with a specific unresolved reason. Joo Koon and
   unusual journey decisions are reused only when their complete evidence and
   dated canonical targets still match.
-- Missing or stale observation, source ZIP mismatch, changed terms, ambiguous
-  mapping, unsupported date, failed `Validate` or incomplete site import holds
-  publication. A repeated daily observation of identical bytes creates no
-  duplicate review PR.
+- A missing or stale observation holds routine automatic preparation. The
+  December definition instead binds the original receipt and separately checks
+  the exact source, terms, mapping, validation and site import. A source ZIP
+  mismatch, changed terms, ambiguous mapping, unsupported date, failed
+  `Validate` or incomplete site import still holds publication. Repeated daily
+  observations of identical bytes must not create duplicate review PRs.
 - Public Pages and site receipts identify the exact December release and
   retained November predecessor after a successful rollout.
 
@@ -135,7 +150,9 @@ different capture. Do not replace or delete public capture receipts.
   and its [original ZIP](https://sources.mrtdown.org/blobs/schedule/b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c.zip).
 - Completed predecessor manifest SHA-256:
   `8de88834536757d97f8b2f484e4497cc3fd9af83120e40f3bde7bc0450c4bebc`.
-- Add exact rehearsal and rollout identities here as they are obtained.
+- [December release evidence](../../gtfs/reviews/december-2026-source-date-release.md)
+  and [PR #523](https://github.com/foldaway/mrtdown-data/pull/523). Verify the
+  Pages and site receipts before recording the rollout identities.
 
 ## Interfaces and Dependencies
 
