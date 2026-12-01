@@ -208,20 +208,18 @@ validation jobs. The workflow does not grant itself review approval.
 
 After the network and Git checks, the gate refreshes reviews and PR state, then
 checks proof/capture age and the Singapore approval window again before requesting
-the merge. GitHub can atomically guard the head SHA but cannot condition a merge on
-unchanged reviewer state. We accept the remaining request/merge interval for this
-generated, evidence-only scope; a review request arriving in that interval may
-still miss the gate. Required GitHub review protections remain the server-enforced
-way to require approval at merge time.
+the merge. A manual review request present at that final refresh blocks both a
+no-op and a checked routine release. GitHub can atomically guard the head SHA but
+cannot condition a merge on unchanged reviewer state. We accept the remaining
+request/merge interval for these generated proposals; a review request arriving
+in that interval may miss the gate. Requiring approval at merge time would make
+routine publication a manual process.
 
-Keep ready auto-merge disabled until `main` has a server-enforced constraint
-that rejects a merge when its base has advanced beyond the prepared commit.
-The pre-merge refresh alone cannot enforce that condition: GitHub's PR merge
-request guards the head SHA, not the base SHA. As checked on 2026-11-28,
-`main` has no branch protection or ruleset, and the ready auto-merge variable
-is unset. The evidence-only acceptance above does not cover a ready release;
-decide whether a late manual review request needs a server-enforced gate or an
-explicit ready-release policy before enabling ready auto-merge.
+The active `main` ruleset requires a pull request and a strict, up-to-date
+GitHub Actions `validate` check, with no bypass. This rejects a merge after the
+prepared base advances until validation runs against the new base. The gate also
+compares the fetched base with the exact prepared commit before requesting the
+merge. Keep this server-enforced rule active while ready auto-merge is enabled.
 
 A stale base, changed head or baseline, unsupported proof, unexpected diff or merge
 refusal leaves the review open and records the reason in the Actions summary.
@@ -323,10 +321,14 @@ different capture over unfinished publication. Inspect Actions artifacts and
 the exception PR for the reason. Missing reports never imply approval.
 
 Routine release auto-merge has a separate activation flag,
-`MRTDOWN_GTFS_READY_AUTOMERGE_ENABLED=true`. Keep it unset until Pages publishes
+`MRTDOWN_GTFS_READY_AUTOMERGE_ENABLED=true`. Enable it only while Pages publishes
 the public admission receipt, mrtdown-site reads that receipt on ordinary pulls,
-and an exact completed import has been verified. The flag affects only qualified
-`ready` proposals; no-op evidence keeps its existing merge gate.
+an exact completed import has been verified, and the strict `main` rule above
+remains active. The flag affects only qualified `ready` proposals; no-op evidence
+keeps its existing merge gate. Observe the first eligible successor through
+validation, merge, Pages publication, site import and retained-release completion.
+If any stage fails, disable the flag and repair that exact release before another
+capture is prepared.
 
 ## Activation
 
