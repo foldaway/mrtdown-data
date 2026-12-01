@@ -2,7 +2,8 @@
 
 The [capture workflow](../../../.github/workflows/gtfs-capture.yml) adds a small
 `<sha256>.json` receipt and `<sha256>.md` summary in each snapshot review PR.
-The receipt identifies the source ZIP, validation outcome, explicit comparison
+The receipt links the immutable public acquisition observation and identifies the
+source ZIP, validation outcome, explicit comparison
 baseline, table counts, workflow run and archived full reports. The summary opens
 with affected lines/dates, journey counts and notable time changes. The publication
 section retains the checked no-op proof or explains the publication hold.

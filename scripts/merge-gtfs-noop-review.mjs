@@ -99,6 +99,19 @@ export function validateNoopPreparation(report, context, now) {
         isDeepStrictEqual(proof.serviceDateRange, range),
       'Retained timetable proof differs from preparation.',
     );
+  } else if (report.identicalSource) {
+    requireCheck(
+      report.identicalSource.baselineCaptureSha256 ===
+        preparation.baselineCaptureSha256 &&
+        report.identicalSource.candidateCaptureSha256 ===
+          context.captureSha256 &&
+        context.captureSha256 === preparation.baselineCaptureSha256 &&
+        report.identicalSource.candidateRetrievedAt ===
+          preparation.captureRetrievedAt &&
+        Date.parse(report.identicalSource.baselineRetrievedAt) <
+          Date.parse(preparation.captureRetrievedAt),
+      'Identical-source proof differs from preparation.',
+    );
   } else {
     requireCheck(
       Array.isArray(report.historicalChanges?.serviceDates) &&

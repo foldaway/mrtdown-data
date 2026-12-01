@@ -66,6 +66,36 @@ describe('public schedule acquisition', () => {
       await rm(root, { recursive: true, force: true });
     }
   });
+  it('accepts a fresh immutable observation of the same ZIP', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'gtfs-observation-'));
+    try {
+      const observed = {
+        ...capture,
+        capture_id: 'later',
+        retrieved_at: '2026-10-13T00:00:00Z',
+      };
+      const observationKey = 'captures/schedule/observations/later.json';
+      const result = await acquirePublicGtfsCapture(
+        'https://snapshots.example.com',
+        observationKey,
+        join(root, 'inputs'),
+        fetcher(observed),
+      );
+      expect(JSON.parse(await readFile(result.handoff, 'utf8'))).toEqual(
+        observed,
+      );
+      await expect(
+        acquirePublicGtfsCapture(
+          'https://snapshots.example.com',
+          'captures/schedule/observations/other.json',
+          join(root, 'wrong'),
+          fetcher(observed),
+        ),
+      ).rejects.toThrow('object keys');
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
   it('rejects arbitrary URLs, traversal, mismatched identities and corrupt bytes before materialization', async () => {
     const mocked = fetcher();
     await expect(

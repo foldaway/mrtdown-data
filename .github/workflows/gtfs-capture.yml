@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       capture_key:
-        description: Content-addressed schedule capture key
+        description: Immutable schedule acquisition receipt key
         required: true
         type: string
 
@@ -82,6 +82,7 @@ jobs:
         if: ${{ !cancelled() && steps.acquire.outcome == 'success' }}
         env:
           GTFS_SNAPSHOT_BASE_URL: ${{ vars.GTFS_SNAPSHOT_BASE_URL }}
+          GTFS_CAPTURE_KEY: ${{ github.event.client_payload.capture_key || inputs.capture_key }}
           INDEPENDENT_OUTCOME: ${{ steps.validate.outcome }}
           INSPECTION_OUTCOME: ${{ steps.report.outcome }}
           REVIEW_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -168,7 +169,7 @@ jobs:
           if [[ -d "$RUNNER_TEMP/automatic-release" ]]; then
             node scripts/gtfs-release-definition.mjs create \
               "$RUNNER_TEMP/automatic-release" "$RUNNER_TEMP/automatic-report/release-definition.json" \
-              docs/gtfs/operations/automatic-publication-policy.json
+              docs/gtfs/operations/automatic-publication-policy.json "$GTFS_CAPTURE_KEY"
           elif [[ ! -f releases/gtfs.json && "$(jq -r .decision "$RUNNER_TEMP/automatic-report/automatic-publication.json")" == unchanged ]]; then
             # Pin the completed release without changing its source, approvals or output.
             node scripts/gtfs-release-definition.mjs create \
@@ -188,7 +189,6 @@ jobs:
     needs: [inspect, prepare]
     if: >-
       ${{ !cancelled() && needs.inspect.outputs.sha256 != '' &&
-          needs.prepare.outputs.decision != 'unchanged' &&
           github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
     runs-on: ubuntu-latest
     environment:
@@ -250,6 +250,7 @@ jobs:
           GH_TOKEN: ${{ steps.review-app.outputs.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           SNAPSHOT_ORIGIN: ${{ vars.GTFS_SNAPSHOT_BASE_URL }}
+          GTFS_CAPTURE_KEY: ${{ github.event.client_payload.capture_key || inputs.capture_key }}
           SNAPSHOT_SHA256: ${{ needs.inspect.outputs.sha256 }}
           RETRIEVED_AT: ${{ needs.inspect.outputs.retrieved-at }}
           INDEPENDENT_OUTCOME: ${{ needs.inspect.outputs.independent-outcome }}
@@ -303,7 +304,7 @@ jobs:
 
           - Retrieved at $RETRIEVED_AT
           - ZIP SHA-256 \`$SNAPSHOT_SHA256\`
-          - [Capture receipt]($origin/captures/schedule/$SNAPSHOT_SHA256.json) and [source ZIP]($origin/blobs/schedule/$SNAPSHOT_SHA256.zip)
+          - [Acquisition receipt]($origin/$GTFS_CAPTURE_KEY) and [source ZIP]($origin/blobs/schedule/$SNAPSHOT_SHA256.zip)
           - Independent validator result \`$INDEPENDENT_OUTCOME\`
           - MRTDown inspection result \`$INSPECTION_OUTCOME\`
           - [GitHub Actions run]($run_url)

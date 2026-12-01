@@ -207,7 +207,7 @@ export function renderReview(report) {
     '',
     `- Retrieved at ${cell(report.capture.retrieved_at)}`,
     `- ZIP SHA-256 \`${report.capture.sha256}\``,
-    `- [Capture receipt](${report.origin}/captures/schedule/${report.capture.sha256}.json) and [source ZIP](${report.origin}/${report.capture.archive_ref})`,
+    `- [Acquisition receipt](${report.origin}/${report.captureKey}) and [source ZIP](${report.origin}/${report.capture.archive_ref})`,
     `- Canonical repository commit \`${report.canonicalCommit}\` (context only; mappings have not been reassessed)`,
     `- Independent validator step: ${cell(report.validation.outcome)}; MRTDown inspection step: ${cell(report.inspectionOutcome)}`,
   ];
@@ -386,6 +386,15 @@ export async function buildSnapshotReview(options) {
   );
   if (capture.feed_kind !== 'schedule')
     throw new Error('Expected schedule capture');
+  const captureKey =
+    options.captureKey ?? `captures/schedule/${capture.sha256}.json`;
+  if (
+    ![
+      `captures/schedule/${capture.sha256}.json`,
+      `captures/schedule/observations/${capture.capture_id}.json`,
+    ].includes(captureKey)
+  )
+    throw new Error('Review acquisition key differs from the verified capture');
   const origin = new URL(options.origin);
   if (
     origin.protocol !== 'https:' ||
@@ -399,6 +408,7 @@ export async function buildSnapshotReview(options) {
   const report = {
     schemaVersion: 1,
     capture,
+    captureKey,
     origin: origin.origin,
     canonicalCommit: options.canonicalCommit,
     runUrl: options.runUrl ?? '',
@@ -501,6 +511,7 @@ if (
       encoding: 'utf8',
     }).trim(),
     runUrl: env.REVIEW_RUN_URL,
+    captureKey: env.GTFS_CAPTURE_KEY,
     artifactUrl: env.ARTIFACT_URL,
   });
 }

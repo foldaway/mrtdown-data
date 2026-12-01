@@ -20,8 +20,12 @@ export async function acquirePublicGtfsCapture(
   ) {
     throw new Error('GTFS snapshot base must be an HTTPS origin');
   }
-  if (!/^captures\/schedule\/[a-f0-9]{64}\.json$/.test(captureKey)) {
-    throw new Error('Expected a content-addressed schedule capture key');
+  if (
+    !/^captures\/schedule\/(?:[a-f0-9]{64}|observations\/[a-zA-Z0-9-]{1,128})\.json$/.test(
+      captureKey,
+    )
+  ) {
+    throw new Error('Expected a schedule capture key');
   }
   async function download(key: string, limit: number): Promise<Uint8Array> {
     const response = await fetcher(new URL(key, base), {
@@ -62,7 +66,10 @@ export async function acquirePublicGtfsCapture(
   );
   if (
     capture.feed_kind !== 'schedule' ||
-    captureKey !== `captures/schedule/${capture.sha256}.json` ||
+    ![
+      `captures/schedule/${capture.sha256}.json`,
+      `captures/schedule/observations/${capture.capture_id}.json`,
+    ].includes(captureKey) ||
     capture.archive_ref !== `blobs/schedule/${capture.sha256}.zip`
   ) {
     throw new Error('Public capture identity does not match its object keys');

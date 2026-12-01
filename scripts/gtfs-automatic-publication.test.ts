@@ -1038,10 +1038,19 @@ describe('automatic GTFS publication', () => {
     }
   });
 
-  it('does nothing for a duplicate ZIP', () => {
+  it('records a checked no-op for a fresh duplicate ZIP', () => {
     const args = fixture();
     args.capture.sha256 = args.previousCapture.sha256;
-    expect(prepareAutomaticRelease(args).decision).toBe('unchanged');
+    const result = prepareAutomaticRelease(args);
+    expect(result.decision).toBe('no-op');
+    expect(result.identicalSource).toEqual({
+      baselineCaptureSha256: args.previousCapture.sha256,
+      candidateCaptureSha256: args.previousCapture.sha256,
+      baselineRetrievedAt: args.previousCapture.retrieved_at,
+      candidateRetrievedAt: args.capture.retrieved_at,
+    });
+    args.capture.retrieved_at = '2026-01-01T00:00:00Z';
+    expect(prepareAutomaticRelease(args).decision).toBe('hold');
   });
 
   it('cannot use old approval evidence for changed topology, terms, applicability or unresolved mappings', () => {
