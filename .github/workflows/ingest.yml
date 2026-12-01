@@ -273,7 +273,14 @@ jobs:
             pr_url=""
             existing_head=$(git ls-remote --refs origin "refs/heads/$branch_name")
             if [[ -n "$existing_head" ]]; then
-              test "${existing_head%%$'\t'*}" = "$HEAD_SHA"
+              existing_head="${existing_head%%$'\t'*}"
+              git fetch origin "$branch_name"
+              test "$(git rev-parse FETCH_HEAD)" = "$existing_head"
+              node scripts/ingest-review-candidate.mjs equivalent \
+                "$BASE_SHA" "$HEAD_SHA" "$existing_head"
+              remote_head="$existing_head"
+              head_sha="$existing_head"
+              review_base=$(git merge-base "$BASE_SHA" "$existing_head")
               already_pushed=true
             else
               already_pushed=false
