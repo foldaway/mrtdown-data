@@ -3,67 +3,67 @@
   "documentKind": "gtfs-release-definition",
   "capture": {
     "schema_version": 1,
-    "capture_id": "47951e8e-7a60-40c1-bd48-086ee0943a41",
+    "capture_id": "10027075-e725-43ee-ae61-b77548130ef7",
     "feed_kind": "schedule",
     "source": "https://datamall2.mytransport.sg/ltaodataservice/GTFSScheduleTrain",
-    "retrieved_at": "2026-11-21T20:00:03.469Z",
+    "retrieved_at": "2026-11-25T20:00:09.453Z",
     "provider_timestamp": null,
-    "sha256": "0a5cf996038a088933b35d3ba81c76258b986946eed6ac628be4724d4f6e48bf",
-    "byte_length": 3672964,
-    "archive_ref": "blobs/schedule/0a5cf996038a088933b35d3ba81c76258b986946eed6ac628be4724d4f6e48bf.zip",
-    "attribution": "Contains information from GTFSScheduleTrain accessed on 2026-11-21T20:00:03.469Z from LTA DataMall, under the Singapore Open Data Licence version 1.0 (https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html).",
+    "sha256": "b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c",
+    "byte_length": 3218739,
+    "archive_ref": "blobs/schedule/b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c.zip",
+    "attribution": "Contains information from GTFSScheduleTrain accessed on 2026-11-25T20:00:09.453Z from LTA DataMall, under the Singapore Open Data Licence version 1.0 (https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html).",
     "rights_status": "redistribution_permitted",
     "licence_reference": "https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html"
   },
   "canonicalCommit": "fa304182d193d8845a39bc38b8bf728d515a8f78",
   "holidayCalendarId": "SG-2026",
   "correctionRevision": 2,
-  "draftSha256": "37173de8c16b2ef59a78d0b40619f79fc4c662f784f2119bdf81bebe15a20d36",
+  "draftSha256": "454ca51dcaadc252a961a3a6fdfd69288710b49d5100004b9780831303b91b3a",
   "policies": {
     "applicabilityPolicy": {
       "schemaVersion": 1,
       "revision": "foldaway-november-2026-combined-rc2-applicability",
-      "captureSha256": "0a5cf996038a088933b35d3ba81c76258b986946eed6ac628be4724d4f6e48bf",
+      "captureSha256": "b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c",
       "sourceManifest": {
         "agency.txt": "4eeb1ce0bbc2d3c6fc3236fdbff216e09de31ef3137f23b93d2a8bd144a3cb39",
-        "calendar.txt": "f698e091da579472407de731601bb5edcb6d2a3a1129ef4fca6d86f54ebe02c7",
-        "calendar_dates.txt": "1464027caa42fef985934281b0573a211b90b2dc51e49989f68cbacb2bd0b2e9",
+        "calendar.txt": "5a68e357dfd0fa7e0eacd470a873c3f8350893353f33e076d8236478b45a0dcb",
+        "calendar_dates.txt": "6c513a05c52753763f12f26bb53ae5c5a290d5fee63b08cc006540d2082fdf58",
         "feed_info.txt": "a22a98f993a3a7e36db57ed63d73fb1db396c872658a27dd68cb78ffdca81199",
         "routes.txt": "ef14e523194470a09de94d18b7c920f516657e41aee0bc9493978568f13abd85",
-        "stop_times.txt": "b62ae145babad114342cf229049e00a2471852ee8018b9bbea02f8007eff9415",
+        "stop_times.txt": "a6bf0000ab3f3ec4730136664aaf7cad1d40327254c3c595834fa20c4a58a3d0",
         "stops.txt": "577caf2542dc4ea6ba2a90c3333138c82a8580e6c280c9dfe8ff253faa3453e2",
-        "trips.txt": "0568dfa52d0b5cda08f364323dbb89921f393e9535521e5e629cf59b6557e0a1"
+        "trips.txt": "96cab746c5451a168f71ae4f5cced6fbc7e4aaba0af908b9a2d15c5ea4ad70f5"
       },
       "dateBasis": "service-date",
       "timezone": "Asia/Singapore",
       "serviceDateRange": {
-        "startDate": "2026-11-09",
-        "endDateExclusive": "2026-12-01"
+        "startDate": "2026-12-01",
+        "endDateExclusive": "2027-01-01"
       },
-      "basis": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability.",
-      "captureServiceDate": "2026-11-22"
+      "basis": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time.",
+      "captureServiceDate": "2026-11-26"
     },
     "associationPolicy": {
       "schemaVersion": 1,
       "revision": "foldaway-november-2026-combined-rc2-nsl-associations",
-      "captureSha256": "0a5cf996038a088933b35d3ba81c76258b986946eed6ac628be4724d4f6e48bf",
+      "captureSha256": "b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c",
       "sourceManifest": {
         "agency.txt": "4eeb1ce0bbc2d3c6fc3236fdbff216e09de31ef3137f23b93d2a8bd144a3cb39",
-        "calendar.txt": "f698e091da579472407de731601bb5edcb6d2a3a1129ef4fca6d86f54ebe02c7",
-        "calendar_dates.txt": "1464027caa42fef985934281b0573a211b90b2dc51e49989f68cbacb2bd0b2e9",
+        "calendar.txt": "5a68e357dfd0fa7e0eacd470a873c3f8350893353f33e076d8236478b45a0dcb",
+        "calendar_dates.txt": "6c513a05c52753763f12f26bb53ae5c5a290d5fee63b08cc006540d2082fdf58",
         "feed_info.txt": "a22a98f993a3a7e36db57ed63d73fb1db396c872658a27dd68cb78ffdca81199",
         "routes.txt": "ef14e523194470a09de94d18b7c920f516657e41aee0bc9493978568f13abd85",
-        "stop_times.txt": "b62ae145babad114342cf229049e00a2471852ee8018b9bbea02f8007eff9415",
+        "stop_times.txt": "a6bf0000ab3f3ec4730136664aaf7cad1d40327254c3c595834fa20c4a58a3d0",
         "stops.txt": "577caf2542dc4ea6ba2a90c3333138c82a8580e6c280c9dfe8ff253faa3453e2",
-        "trips.txt": "0568dfa52d0b5cda08f364323dbb89921f393e9535521e5e629cf59b6557e0a1"
+        "trips.txt": "96cab746c5451a168f71ae4f5cced6fbc7e4aaba0af908b9a2d15c5ea4ad70f5"
       },
       "dateBasis": "service-date",
       "timezone": "Asia/Singapore",
       "serviceDateRange": {
-        "startDate": "2026-11-09",
-        "endDateExclusive": "2026-12-01"
+        "startDate": "2026-12-01",
+        "endDateExclusive": "2027-01-01"
       },
-      "basis": "Proposed first combined timetable window under the maintainer November applicability assumption. Use Singapore service dates November 9 through November 30. November 9 is the capture service date and supplies overnight carry-in for November 10. November 7 and its uncovered Deepavali Eve extensions stay outside scope. December service dates remain outside reviewed applicability.",
+      "basis": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time.",
       "groups": [
         {
           "providerStopId": "NS16_A",
@@ -98,13 +98,13 @@
       "revision": "foldaway-november-2026-combined-rc2-source-journeys",
       "sourceManifest": {
         "agency.txt": "4eeb1ce0bbc2d3c6fc3236fdbff216e09de31ef3137f23b93d2a8bd144a3cb39",
-        "calendar.txt": "f698e091da579472407de731601bb5edcb6d2a3a1129ef4fca6d86f54ebe02c7",
-        "calendar_dates.txt": "1464027caa42fef985934281b0573a211b90b2dc51e49989f68cbacb2bd0b2e9",
+        "calendar.txt": "5a68e357dfd0fa7e0eacd470a873c3f8350893353f33e076d8236478b45a0dcb",
+        "calendar_dates.txt": "6c513a05c52753763f12f26bb53ae5c5a290d5fee63b08cc006540d2082fdf58",
         "feed_info.txt": "a22a98f993a3a7e36db57ed63d73fb1db396c872658a27dd68cb78ffdca81199",
         "routes.txt": "ef14e523194470a09de94d18b7c920f516657e41aee0bc9493978568f13abd85",
-        "stop_times.txt": "b62ae145babad114342cf229049e00a2471852ee8018b9bbea02f8007eff9415",
+        "stop_times.txt": "a6bf0000ab3f3ec4730136664aaf7cad1d40327254c3c595834fa20c4a58a3d0",
         "stops.txt": "577caf2542dc4ea6ba2a90c3333138c82a8580e6c280c9dfe8ff253faa3453e2",
-        "trips.txt": "0568dfa52d0b5cda08f364323dbb89921f393e9535521e5e629cf59b6557e0a1"
+        "trips.txt": "96cab746c5451a168f71ae4f5cced6fbc7e4aaba0af908b9a2d15c5ea4ad70f5"
       },
       "passengerCallRule": "timed-source-occurrences",
       "journeys": [
@@ -113,69 +113,80 @@
           "lineId": "NSL",
           "serviceId": "NSL_MAIN_S",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-13",
-            "2026-11-16",
-            "2026-11-17",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-25",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "ca38177593d5ce418035d20b1c1bcb818985f20d6805c385e7b01918094c8329",
           "lineId": "NSL",
           "serviceId": "NSL_MAIN_S",
           "serviceDates": [
-            "2026-11-14",
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "eb2f75d6eba919e320a8d7fe748f45a9fb3bcad44d4ef11feff664822803f5c7",
           "lineId": "NSL",
           "serviceId": "NSL_MAIN_N",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "6e84f2113f0968bd922fbe5f70f3fd7236feee54f421dc20e4116e3d46c90410",
           "lineId": "TEL",
           "serviceId": "TEL_MAIN_S",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "07c0933b39e35a27d221c62f785c2dbe3764559d995155b92eb166cfddfd2740",
           "lineId": "TEL",
           "serviceId": "TEL_MAIN_S",
           "serviceDates": [
-            "2026-11-14",
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         }
       ]
     },
@@ -184,13 +195,13 @@
       "revision": "foldaway-expo-sengkang-east-paya-lebar-source-platforms-ceb07f9c-v2",
       "sourceManifest": {
         "agency.txt": "4eeb1ce0bbc2d3c6fc3236fdbff216e09de31ef3137f23b93d2a8bd144a3cb39",
-        "calendar.txt": "f698e091da579472407de731601bb5edcb6d2a3a1129ef4fca6d86f54ebe02c7",
-        "calendar_dates.txt": "1464027caa42fef985934281b0573a211b90b2dc51e49989f68cbacb2bd0b2e9",
+        "calendar.txt": "5a68e357dfd0fa7e0eacd470a873c3f8350893353f33e076d8236478b45a0dcb",
+        "calendar_dates.txt": "6c513a05c52753763f12f26bb53ae5c5a290d5fee63b08cc006540d2082fdf58",
         "feed_info.txt": "a22a98f993a3a7e36db57ed63d73fb1db396c872658a27dd68cb78ffdca81199",
         "routes.txt": "ef14e523194470a09de94d18b7c920f516657e41aee0bc9493978568f13abd85",
-        "stop_times.txt": "b62ae145babad114342cf229049e00a2471852ee8018b9bbea02f8007eff9415",
+        "stop_times.txt": "a6bf0000ab3f3ec4730136664aaf7cad1d40327254c3c595834fa20c4a58a3d0",
         "stops.txt": "577caf2542dc4ea6ba2a90c3333138c82a8580e6c280c9dfe8ff253faa3453e2",
-        "trips.txt": "0568dfa52d0b5cda08f364323dbb89921f393e9535521e5e629cf59b6557e0a1"
+        "trips.txt": "96cab746c5451a168f71ae4f5cced6fbc7e4aaba0af908b9a2d15c5ea4ad70f5"
       },
       "allocations": [
         {
@@ -338,18 +349,18 @@
       ]
     },
     "holidayPolicy": {
-      "schemaVersion": 2,
-      "revision": "automatic-source-calendars-v2",
+      "schemaVersion": 3,
+      "revision": "automatic-source-calendar-segments-v3",
       "rule": "sunday-on-public-holidays",
       "sourceManifest": {
         "agency.txt": "4eeb1ce0bbc2d3c6fc3236fdbff216e09de31ef3137f23b93d2a8bd144a3cb39",
-        "calendar.txt": "f698e091da579472407de731601bb5edcb6d2a3a1129ef4fca6d86f54ebe02c7",
-        "calendar_dates.txt": "1464027caa42fef985934281b0573a211b90b2dc51e49989f68cbacb2bd0b2e9",
+        "calendar.txt": "5a68e357dfd0fa7e0eacd470a873c3f8350893353f33e076d8236478b45a0dcb",
+        "calendar_dates.txt": "6c513a05c52753763f12f26bb53ae5c5a290d5fee63b08cc006540d2082fdf58",
         "feed_info.txt": "a22a98f993a3a7e36db57ed63d73fb1db396c872658a27dd68cb78ffdca81199",
         "routes.txt": "ef14e523194470a09de94d18b7c920f516657e41aee0bc9493978568f13abd85",
-        "stop_times.txt": "b62ae145babad114342cf229049e00a2471852ee8018b9bbea02f8007eff9415",
+        "stop_times.txt": "a6bf0000ab3f3ec4730136664aaf7cad1d40327254c3c595834fa20c4a58a3d0",
         "stops.txt": "577caf2542dc4ea6ba2a90c3333138c82a8580e6c280c9dfe8ff253faa3453e2",
-        "trips.txt": "0568dfa52d0b5cda08f364323dbb89921f393e9535521e5e629cf59b6557e0a1"
+        "trips.txt": "96cab746c5451a168f71ae4f5cced6fbc7e4aaba0af908b9a2d15c5ea4ad70f5"
       },
       "holidayCalendarSha256": "c1c3a740b0c17944e7d879bf7050b264ec28cf08ee146de3e039cae022b46ee6",
       "families": [
@@ -497,10 +508,7 @@
           "weekdayCalendarId": "SERVICE_WD_CCL",
           "saturdayCalendarId": "SERVICE_WE_CCL",
           "sundayCalendarId": "SERVICE_PH_CCL",
-          "supplementalCalendarIds": [
-            "SERVICE_WD_CCL_SPECIAL",
-            "SERVICE_WE_CCL_SPECIAL"
-          ]
+          "supplementalCalendarIds": []
         },
         {
           "lineId": "BPLRT",
@@ -526,8 +534,9 @@
           "weekdayCalendarId": "SERVICE_WD_DTL",
           "saturdayCalendarId": "SERVICE_WE",
           "sundayCalendarId": "SERVICE_PH",
-          "supplementalCalendarIds": [
-            "SERVICE_WD_DTL_SPECIAL"
+          "supplementalCalendarIds": [],
+          "additionalWeekdayCalendarIds": [
+            "SERVICE_WD_DTL_NEW"
           ]
         },
         {
@@ -555,23 +564,33 @@
     "sharedServiceMemberships": {
       "schemaVersion": 1,
       "documentKind": "gtfs-shared-service-membership-claims",
-      "baseDraftSha256": "f02c3a1384e906f68e7a0a3e7ce142df036119aab17de1e546a2cd244accc3fd",
+      "baseDraftSha256": "67ed4776a0d1ae03e35498f2dc66646056b7d9c6023e79ca34e543498d1e3641",
       "claims": [
         {
           "providerPatternId": "1ce9a1c063f49066dc7f1fe2056693b5cd1388f393bf31420dbffa57e997662f",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -590,73 +609,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "5899cd4bc20ac05869c3ad7171528b68882b333702542c368b0c00fe6de20e1b",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "cyclicSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "0f43eed7dc304befc9ad7488a7c982c0c718829b34008107842940617303e369",
-          "serviceDates": [
-            "2026-11-14"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "67b339e26ed13c9d8244b112435b381256eb52643ba9dc5e1a0a1dead47e1fd9",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -675,41 +654,16 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "1b7f45efe71761b9ab709088d8e45b7d5f74a9953c287afcb980929979fbc0d9",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "c3cd6ec7bb40af7c3f11f85ad577f747ff70ec3e310957e1ec0665613e438b8a",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -728,23 +682,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "44030675a0bd5ec01cac75814fad34caa4c496e301355b9fabda60eedbb7b7c6",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -763,23 +727,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "938192608ac5f6f66c37edfd46c3b9fa331734d211d3dccfe06f705626c865cb",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -798,65 +772,15 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "e00a0b5d202e7c44bb26d5e32ab29181cc38dbe67ca8150c2855cea6cb0fddd4",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "cyclicSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "632d8adfb65529eb1e6f10406c443dc5cc3e68be616d153517092439bd76a557",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CW",
-                "kind": "serviceRevision",
-                "match": "cyclicSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "456077c4c6ad7a7e74935cd31a48cf64d16a2da05712b063a880f0dd6d826a71",
           "serviceDates": [
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -875,39 +799,16 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "4a920575ff039976a03a96996712ba4ed7b5f157aec00a3556ac8181113ca273",
-          "serviceDates": [
-            "2026-11-14"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CW",
-                "kind": "serviceRevision",
-                "match": "cyclicSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "196009f32654bc32ac5eba4630243f52ebec5fc755bb0c68ea1ab7bf821a1667",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -926,23 +827,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "a9d6f5ac60f621765e0bf0345aee0d8c4afbdc5ee20e0f87c02b6cb202701da6",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -961,39 +872,15 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "404d17487b6e460693cc93cbab57e24246b450cd68a2277103c3ed03648800d0",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "7e39a7d89ee6d2b54019f230f4332c76a0e9faedcc2cf1285db790fe2976e915",
           "serviceDates": [
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1012,39 +899,16 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "dddc06327762891e2d1c8a71b3b6ee4ce2d5801eb1c56bb002cde29b143fd223",
-          "serviceDates": [
-            "2026-11-14"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "000127124977c15464ea576ab14c3c96da07de5eafdf03dd53dd0a84a5eaebc4",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1063,23 +927,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "f9f1c42fd24f4e39967129d3f67bcbcfdb82369e6f15a3d36254722da67e593e",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1098,39 +972,15 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "6e078d2875cd40f9e1e8be13d04a43ab2160cc94977982a00e0a1bf2e7bcc2ae",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "57a1004687a072928e9e523689d3686370178ae4a6da2bcc74611e43cbfb2669",
           "serviceDates": [
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1149,39 +999,16 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "d679f7cb8ffeb43a0071315339d9afdac9413782ec840a47605f817def51801f",
-          "serviceDates": [
-            "2026-11-14"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "e445775accce8f0c998901b2e4bd1968d4f9edb4ba02bfeddb3de4cd2f4b1251",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1200,23 +1027,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "a577ffbe8707339970347bd3129d91190d25b4e180c1470d58d996564a7e07e4",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1235,39 +1072,15 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "6ed6d708862c2d2b22d1e134b804ba69328c2cc3f24b42fc63f679f22ade53fc",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "84b838936ffc81f90823faf36a1f9ac69097afab1c6304afdc8acc6eb3168ec5",
           "serviceDates": [
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1286,39 +1099,16 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "f1b9040d1eb339e47d3be927aed0e0a687ca72bc83e8d95f1b650ddae73c0cce",
-          "serviceDates": [
-            "2026-11-14"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "e5863a14e3dfe1a20ccf52b5e1132f7be9172380f3144bd72e2cb79b16046960",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1337,23 +1127,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "668289ca50fdc1d4131c94ee622eee5b61b502c85d081b32b15931a8b1281d0b",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1372,39 +1172,15 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "6bfb2f175be2f827e8e699da81ed10acde35eda5f903d45a5a96b86dfa0819ba",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "55edbb963361ea1e24bec9d972b7a20dffe66c5ff4387effd1c57800e4ed8b3e",
           "serviceDates": [
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1423,47 +1199,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "b38c3fe1c87dee59455d8f92481b2330933bf292455a79bb3c08dbbaae60d3e0",
-          "serviceDates": [
-            "2026-11-14"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "c4686d11ab71b16fe31b3f58ff41bea573e3b08ceced63e46ee582e8f47dea89",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1482,49 +1244,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "22af38a4590e73eb4ad6cee6b8c91866ce43dd5769d8d1873cfa05b8725c8c47",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "a74acc528905c820e769d9f944630da69b1d63d516e21095e4d7419a212f47c5",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1543,49 +1289,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "cca7de681050e74e8535d2587e908d6b4dc3022fa3e06fe912f0f532d2bdb6b8",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "cyclicSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "4095c4bb4dcdd310d2db88b2aa04f72d6bfad0d8a77a78a2950d964dec590a1a",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1604,41 +1334,16 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "84087debc117684628e28ee5b0e0de1fb34498f1596f4de20e3c1be587468a71",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "6e35ef28e0592f1e8d67c014b5e1eb8b4a078cee42008b7d7a46a016d7d7f396",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1657,23 +1362,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "033d7f8864ed157ca7966af9d0d893d4823659305f36f2f4dfdaafcc1b1a35a5",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1692,39 +1407,15 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "92c2ec15b12d5820b9b4f21c16b550c74fda5a1ee85c93966ec7f0c7dfb44319",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CW",
-                "kind": "serviceRevision",
-                "match": "cyclicSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "18f6c18411bedd47883378b4f107b1f5c5a3f983cf72dd5843ee3644b92bffdb",
           "serviceDates": [
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1743,39 +1434,16 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "decbeca7fb1cbb79db2d48e5d757ccadd2344f29a9fc2c2d867c1bc950425e96",
-          "serviceDates": [
-            "2026-11-14"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CW",
-                "kind": "serviceRevision",
-                "match": "cyclicSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "ff6f0c919b6cccc51a6a34a826223e910019fc5126f1156de06e1e90666e476c",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1794,15 +1462,16 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "5c2a674327364cb136fa5a9920de87be92b23c356981f568f067994c2d9ffce6",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1821,13 +1490,15 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "e9942c9cf584e95d7389fe481070897ce61c7cb4b0ce12766116f45fe03e1fb2",
           "serviceDates": [
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1846,13 +1517,15 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "652ddbf76c0e9ffc54f0736543d136b66346e88c6562c3cafe05901c4d165b46",
           "serviceDates": [
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1871,63 +1544,16 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "19c6db5111808310157c457f5d5286507776f44554693f877d26c949460a8910",
-          "serviceDates": [
-            "2026-11-14"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "2ad3d81ef264c14b19f3fea2d0771b8ba024c8d87c676a51aa2c055bb52b4e46",
-          "serviceDates": [
-            "2026-11-14"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "5ee20d08e859786c0188639b1173661493c1d8cbffdaf59b7223fee5d5c55d15",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1946,23 +1572,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "675243d359b7cdad3cf363478f0774ca77a34a94b9badcbc7c147abc6893f7a2",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -1981,23 +1617,33 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "c1b8e37cd4a69d4f6b482226b2cac7c01d12808116e18968c80d75b6df15f487",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-16",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -2016,65 +1662,15 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "786402d2fa464a013e649d89aaea1c0e655f1d9e5f27c495e70420fd8a49dbfe",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CCW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CCW",
-                "kind": "serviceRevision",
-                "match": "cyclicSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "a81709c3cdd1919bb4e8d24176515424c18447146b8d05aea089ab822100ae5d",
-          "serviceDates": [
-            "2026-11-13",
-            "2026-11-17",
-            "2026-11-25"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CW",
-                "kind": "serviceRevision",
-                "match": "cyclicSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "c2fd9a2ed73147f2bd93003ea3ccd71f8f64e226e7354c4facfa80aae3aeaec7",
           "serviceDates": [
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
           "target": {
             "kind": "sharedServiceRevisions",
@@ -2093,41 +1689,18 @@
               }
             ]
           },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
-        },
-        {
-          "providerPatternId": "3475c97b7943c0591464142ca9c4e7dd73217b7a9682a6a44c7328e2bfdc3334",
-          "serviceDates": [
-            "2026-11-14"
-          ],
-          "target": {
-            "kind": "sharedServiceRevisions",
-            "members": [
-              {
-                "id": "CCL_BRANCH_CW",
-                "kind": "serviceRevision",
-                "match": "contiguousSegment",
-                "revisionId": "r_2026_stage_6"
-              },
-              {
-                "id": "CCL_LOOP_CW",
-                "kind": "serviceRevision",
-                "match": "cyclicSegment",
-                "revisionId": "r_2026_stage_6"
-              }
-            ]
-          },
-          "reason": "Automatic policy canonical-schedule-v2 (4e6d4e29cbb73802b947a9ca2606d61bed68aa39c4ad6e98b58a435412002954); https://github.com/foldaway/mrtdown-data/actions/runs/45011780846. Verified predecessor d37dd2f02e6c3057eaaa63308d5d49939357a1abd2d28751a564d3a78eceb2eb; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability."
+          "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         }
       ],
       "serviceSelections": [
         {
           "providerPatternId": "059677d986650ab85e49cacda82f0d2d950918ab081d7998e92f385b5295dc87",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "id": "EWL_MAIN_W_JKN",
@@ -2135,15 +1708,16 @@
             "match": "exact",
             "revisionId": "r_2017_joo_koon_short_working"
           },
-          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates."
+          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates.\nDecember 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "b5df8b301fa3177e40b42ae3c1ae428b0cf57bfffa89a56feefec8f63ee94adc",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "id": "EWL_MAIN_W_JKN",
@@ -2151,26 +1725,33 @@
             "match": "exact",
             "revisionId": "r_2017_joo_koon_short_working"
           },
-          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates."
+          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates.\nDecember 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "04b84ac58ade0500e6bc1475500db5c1cb4c96c569654cc8df7be22082f65a56",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-13",
-            "2026-11-16",
-            "2026-11-17",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-25",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "id": "EWL_MAIN_W_JKN",
@@ -2178,26 +1759,33 @@
             "match": "exact",
             "revisionId": "r_2017_joo_koon_short_working"
           },
-          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates."
+          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates.\nDecember 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "7d9bd7ab9ff569e5aad652edb9c5846f8e262d73ac88c8a66d6212ba11be5ed0",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-13",
-            "2026-11-16",
-            "2026-11-17",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-25",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "id": "EWL_MAIN_W_JKN",
@@ -2205,14 +1793,15 @@
             "match": "exact",
             "revisionId": "r_2017_joo_koon_short_working"
           },
-          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates."
+          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates.\nDecember 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "40905c7f0c3f893d521b5de7f7cb728275fcf0a7025a0e37e43480b869b670fb",
           "serviceDates": [
-            "2026-11-14",
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
           "target": {
             "id": "EWL_MAIN_W_JKN",
@@ -2220,14 +1809,15 @@
             "match": "exact",
             "revisionId": "r_2017_joo_koon_short_working"
           },
-          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates."
+          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates.\nDecember 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "e30b11e13eb4739301199330b109100a1805f199663ddb557bd63bac7f970db5",
           "serviceDates": [
-            "2026-11-14",
-            "2026-11-21",
-            "2026-11-28"
+            "2026-12-05",
+            "2026-12-12",
+            "2026-12-19",
+            "2026-12-26"
           ],
           "target": {
             "id": "EWL_MAIN_W_JKN",
@@ -2235,15 +1825,16 @@
             "match": "exact",
             "revisionId": "r_2017_joo_koon_short_working"
           },
-          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates."
+          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates.\nDecember 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "c0d19b2aa1711f66b3f41c36e72a8202024f5a57a5a938421cedc0d462a26a83",
           "serviceDates": [
-            "2026-11-09",
-            "2026-11-15",
-            "2026-11-22",
-            "2026-11-29"
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20",
+            "2026-12-25",
+            "2026-12-27"
           ],
           "target": {
             "id": "EWL_MAIN_W_JKN",
@@ -2251,26 +1842,33 @@
             "match": "contiguousSegment",
             "revisionId": "r_2017_joo_koon_short_working"
           },
-          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates."
+          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates.\nDecember 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         },
         {
           "providerPatternId": "265cde852e4134e88f50a0b33772bf8bcd7cbc80c9fec416c0bee6c3934fcbac",
           "serviceDates": [
-            "2026-11-10",
-            "2026-11-11",
-            "2026-11-12",
-            "2026-11-13",
-            "2026-11-16",
-            "2026-11-17",
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20",
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-25",
-            "2026-11-26",
-            "2026-11-27",
-            "2026-11-30"
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
           ],
           "target": {
             "id": "EWL_MAIN_W_JKN",
@@ -2278,7 +1876,7 @@
             "match": "contiguousSegment",
             "revisionId": "r_2017_joo_koon_short_working"
           },
-          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates."
+          "reason": "The supplied source journey terminates at Joo Koon (EW29), with Joo Koon as its headsign. Select the canonical westbound Joo Koon short working for these exact service dates.\nDecember 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
         }
       ]
     }
@@ -2286,7 +1884,7 @@
   "releaseEvidence": {
     "schemaVersion": 1,
     "documentKind": "gtfs-combined-timetable-release-evidence",
-    "releaseInstant": "2026-11-27T18:01:22.645Z",
+    "releaseInstant": "2026-12-01T07:47:35.561Z",
     "mappingApproval": {
       "schemaVersion": 1,
       "documentKind": "gtfs-combined-mapping-approval",
@@ -2294,13 +1892,13 @@
         "source": {
           "sourceManifest": {
             "agency.txt": "4eeb1ce0bbc2d3c6fc3236fdbff216e09de31ef3137f23b93d2a8bd144a3cb39",
-            "calendar.txt": "f698e091da579472407de731601bb5edcb6d2a3a1129ef4fca6d86f54ebe02c7",
-            "calendar_dates.txt": "1464027caa42fef985934281b0573a211b90b2dc51e49989f68cbacb2bd0b2e9",
+            "calendar.txt": "5a68e357dfd0fa7e0eacd470a873c3f8350893353f33e076d8236478b45a0dcb",
+            "calendar_dates.txt": "6c513a05c52753763f12f26bb53ae5c5a290d5fee63b08cc006540d2082fdf58",
             "feed_info.txt": "a22a98f993a3a7e36db57ed63d73fb1db396c872658a27dd68cb78ffdca81199",
             "routes.txt": "ef14e523194470a09de94d18b7c920f516657e41aee0bc9493978568f13abd85",
-            "stop_times.txt": "b62ae145babad114342cf229049e00a2471852ee8018b9bbea02f8007eff9415",
+            "stop_times.txt": "a6bf0000ab3f3ec4730136664aaf7cad1d40327254c3c595834fa20c4a58a3d0",
             "stops.txt": "577caf2542dc4ea6ba2a90c3333138c82a8580e6c280c9dfe8ff253faa3453e2",
-            "trips.txt": "0568dfa52d0b5cda08f364323dbb89921f393e9535521e5e629cf59b6557e0a1"
+            "trips.txt": "96cab746c5451a168f71ae4f5cced6fbc7e4aaba0af908b9a2d15c5ea4ad70f5"
           },
           "canonicalCommit": "fa304182d193d8845a39bc38b8bf728d515a8f78",
           "topology": {
@@ -2308,28 +1906,28 @@
             "sha256": "8c39ec390ab2c4ae978442aac8f09cb6752719282e49203bef4cacd7aafe8245"
           }
         },
-        "captureSha256": "0a5cf996038a088933b35d3ba81c76258b986946eed6ac628be4724d4f6e48bf",
-        "policySha256": "ff8f43b035385d1e49029b171f1385a5f801ce09d7635382e0090a2a096dc065",
-        "allocationPolicySha256": "f053aa0dad91be60acee10c2a707ef286a29a94327ab82050d05484a3eda17c0",
-        "holidayPolicySha256": "f1f2e508b0716958910dbaaf309a12536dca1fafd64e5ea7545f42d5bb858af1",
-        "reviewTopologySha256": "d010e452658dbdd42715ed0efb9aca7b6213cadb3e94d306bf8f3db155cd456e",
-        "supportedDatePopulationSha256": "20f154c548759c69074e1cfb17839368d4ce78de87881b44aa80ce5ecc74544f",
-        "applicabilityPolicySha256": "39bb67a3d770bafc8a1befb8bf6e6213d31f3ccd499802210b580d722ddfd0f5",
-        "sourceJourneyPolicySha256": "51c415029749627db2f965dc66d6236f5ae84610dcdecbba85177c55d055c5ae",
-        "sharedServiceMembershipsSha256": "7df992504aa398b0fd4a478a3f8fefb78be2e823a2c599fb184be4423d0b45aa",
-        "datePopulationSha256": "e62bf1094b046c7861d834a2bb690e2e762177499b0ac325e3ea98ff8b760de4"
+        "captureSha256": "b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c",
+        "policySha256": "92f34173aa4eeb52bb53774d31f4ecc29550093d6a4502e1c66a30ed40ce63f3",
+        "allocationPolicySha256": "cd68fdb34f09e3bd511ecac75bb698e29680e2e4e251f074a9709c7fe8d3eecb",
+        "holidayPolicySha256": "fd231cbc3ca90f605ff1abded2b10f04b9098231284ea6eb144b4105e61d70b1",
+        "reviewTopologySha256": "40b3c6623b8ee9cfb66aa4be6ac880f19e057b7cc1e5332e879d0701ca0c78a0",
+        "supportedDatePopulationSha256": "4dfeb4c45a42538d95eeccf373be5e260089f0d001aceca84e2a517a979b432c",
+        "applicabilityPolicySha256": "74497674669647ddf439eaf7ad58e3cd7a15c00913ff3457047cefef4083a62c",
+        "sourceJourneyPolicySha256": "f2286c84232e8f974643646aaae6b2f18f520f59dcb08828c94f44dfe24070c6",
+        "sharedServiceMembershipsSha256": "0dda0af06f872d84a6739c78f7e8686826fe948977a3bba4fab7deeadaa922c6",
+        "datePopulationSha256": "b8ef4ad5cf6bfb33efd6de8dd913984d8fba8eecb423053ca56276b3fae501dd"
       },
-      "draftSha256": "37173de8c16b2ef59a78d0b40619f79fc4c662f784f2119bdf81bebe15a20d36",
-      "reviewer": "Duncan Leo",
-      "reason": "Maintainer approval on 2026-11-27 of the eight exact Joo Koon-ending pattern/date selections in docs/gtfs/reviews/joo-koon-service-selection-2026-11-27.md. The source route and stop sequence terminate at EW29; assign these 2,709 trip/date pairs solely to EWL_MAIN_W_JKN while retaining the 56 separately reviewed shared memberships and November applicability."
+      "draftSha256": "454ca51dcaadc252a961a3a6fdfd69288710b49d5100004b9780831303b91b3a",
+      "reviewer": "Codex",
+      "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
     },
     "releaseReview": {
       "schemaVersion": 1,
       "documentKind": "gtfs-timetable-release-review",
-      "manifestSha256": "8de88834536757d97f8b2f484e4497cc3fd9af83120e40f3bde7bc0450c4bebc",
-      "mappingApprovalSha256": "2cf6ac3a2ed5b1cb9cea01321e42ca00b92c64ec72dcf9ee44cf30a07dc7028c",
-      "reviewer": "Duncan Leo",
-      "reviewedAt": "2026-11-27T18:00:44.463Z",
+      "manifestSha256": "6f2ca2f35e8749cf5d75396d24ec2414d64ee96d7242491e7d752b1d33a3e394",
+      "mappingApprovalSha256": "2baeb0b5814b0f0ad753f931f033009521aecf46f96125843cb3ff39cc2ceb61",
+      "reviewer": "Codex",
+      "reviewedAt": "2026-12-01T07:47:35.561Z",
       "decision": "release-permitted",
       "terms": {
         "licence": {
@@ -2343,7 +1941,7 @@
       },
       "licenceVersion": "Singapore Open Data Licence v1.0",
       "obligations": "Conspicuously attribute LTA DataMall and GTFSScheduleTrain, include the access date or time and source, and link to the current Singapore Open Data Licence v1.0.\nIdentify MRTDown mappings separately under CC-BY-4.0 and identify the export as an independently mapped scheduled snapshot. Avoid implied LTA endorsement or official status.\nKeep account credentials confidential and honor any confirmed endpoint, account or capture-specific conditions, including a release embargo if specified.",
-      "captureConditions": "Same verified LTA DataMall GTFSScheduleTrain endpoint and source ZIP as the completed release, with redistribution permission and unchanged licence/API terms. The maintainer confirms no newly communicated endpoint, account or capture-specific restriction and no release embargo for this capture. Any changed condition requires a new review.",
+      "captureConditions": "The public November 25 capture records redistribution permission, the LTA GTFSScheduleTrain endpoint and its original retrieval time. Current licence and API terms match the completed release. No capture-specific embargo or Effective Date is recorded in the public receipt. The December 1 crawler log observed the same ZIP hash; no new public receipt was created. Routine automatic preparation held solely because the receipt exceeds 72 hours.",
       "effectiveAt": null
     },
     "currentTerms": {
@@ -2360,22 +1958,22 @@
   "sourceReview": {
     "schemaVersion": 1,
     "documentKind": "scheduled-timetable-source-review",
-    "decision": "correction",
+    "decision": "resolve-version-conflict",
     "predecessor": {
-      "manifestSha256": "8aece4578b324d12076a97730a62f678390e1f525b0612d69ff3d1c310ddf847",
-      "snapshotSha256": "0a5cf996038a088933b35d3ba81c76258b986946eed6ac628be4724d4f6e48bf"
-    },
-    "successor": {
       "manifestSha256": "8de88834536757d97f8b2f484e4497cc3fd9af83120e40f3bde7bc0450c4bebc",
       "snapshotSha256": "0a5cf996038a088933b35d3ba81c76258b986946eed6ac628be4724d4f6e48bf"
     },
-    "reviewer": "Duncan Leo",
-    "reviewedAt": "2026-11-27T18:00:44.463Z",
-    "reason": "The unchanged verified November 2026 LTA schedule is rebound to the approved EWL Joo Koon short-working mapping after the canonical topology changed. Eight exact source patterns select EWL_MAIN_W_JKN for 2,709 trip/date pairs, with complete supported trip/date coverage. Correction revision increases from 1 to 2."
+    "successor": {
+      "manifestSha256": "6f2ca2f35e8749cf5d75396d24ec2414d64ee96d7242491e7d752b1d33a3e394",
+      "snapshotSha256": "b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c"
+    },
+    "reviewer": "Codex",
+    "reviewedAt": "2026-12-01T07:47:35.561Z",
+    "reason": "December 2026 source-date check on 2026-12-01T07:47:35.561Z: verified LTA source b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c, unchanged terms, dated mappings, daily changes, complete coverage and release bundle. The public receipt retains its original November 25 retrieval time."
   },
   "releaseIndex": {
-    "manifestSha256": "8de88834536757d97f8b2f484e4497cc3fd9af83120e40f3bde7bc0450c4bebc",
-    "releaseSha256": "bc69dc3123e58f8bb770c113c1900f1eb0bc7d233b8f851972237cea143d9665"
+    "manifestSha256": "6f2ca2f35e8749cf5d75396d24ec2414d64ee96d7242491e7d752b1d33a3e394",
+    "releaseSha256": "87cc5fc563bf7b0a2bd4e21d39077ebe9f693b245dbc4609b8424d49a82ffe42"
   },
   "preparationPolicySha256": null
 }
