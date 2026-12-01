@@ -17,6 +17,7 @@ export async function waitForGtfsPrValidate({
   botLogin,
   checkedAt,
   api,
+  reviewLabel = 'GTFS',
   clock = Date.now,
   sleep = sleepFor,
 }) {
@@ -33,7 +34,7 @@ export async function waitForGtfsPrValidate({
     preparedAt > now ||
     now - preparedAt > 3600000
   )
-    throw new Error('Invalid or stale GTFS review context.');
+    throw new Error(`Invalid or stale ${reviewLabel} review context.`);
 
   const deadline = Math.min(preparedAt + 3600000, now + maxWaitMs);
   const prPath = `/repos/${repository}/pulls/${prNumber}`;
@@ -49,10 +50,10 @@ export async function waitForGtfsPrValidate({
       pr.base.repo?.full_name !== repository
     )
       throw new Error(
-        'GTFS review PR identity changed while awaiting Validate.',
+        `${reviewLabel} review PR identity changed while awaiting Validate.`,
       );
     if (pr.mergeable === false)
-      throw new Error('GTFS review PR cannot be merged.');
+      throw new Error(`${reviewLabel} review PR cannot be merged.`);
 
     if (pr.mergeable === true && sha.test(pr.merge_commit_sha)) {
       const checkFor = async (ref) => {
@@ -99,20 +100,32 @@ export async function waitForGtfsPrValidate({
           if (
             run.name !== 'Validate' ||
             run.event !== 'pull_request' ||
-            run.status !== 'completed' ||
-            run.conclusion !== 'success' ||
             ![headSha, pr.merge_commit_sha].includes(run.head_sha) ||
             !run.pull_requests?.some((item) => item.number === prNumber)
           )
             throw new Error('Validate run does not belong to this PR.');
-          return { checkSha };
+          if (run.status === 'completed') {
+            if (run.conclusion !== 'success')
+              throw new Error(`Validate run ended with ${run.conclusion}.`);
+            return { checkSha };
+          }
+          if (
+            ![
+              'queued',
+              'in_progress',
+              'pending',
+              'requested',
+              'waiting',
+            ].includes(run.status)
+          )
+            throw new Error('Validate run has an unexpected status.');
         }
       }
     }
     await sleep(Math.min(pollMs, deadline - clock()));
   }
   throw new Error(
-    'Validate did not pass before the GTFS preparation deadline.',
+    `Validate did not pass before the ${reviewLabel} preparation deadline.`,
   );
 }
 

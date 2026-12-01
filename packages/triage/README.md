@@ -29,14 +29,26 @@ npm run ingest:webhook
 ## Automated ingestion
 
 The [ingest workflow](../../.github/workflows/ingest.yml) processes one event at a
-time and queues up to 100 pending runs. It rebases reused automated PR branches
-onto current `main` before ingestion and protects pushes with explicit leases.
-Existing PRs are validated even when ingestion adds no data. If main advances
-before merge, it retries up to three times, rebasing and rerunning
-[deterministic validation](../../scripts/validate-ingest.sh) without repeating paid
-ingestion. Conflicts and concurrent PR edits stop the run for manual resolution.
-The base check and GitHub merge are separate requests; strict up-to-date branch
-protection or a merge queue is needed to enforce the base atomically on GitHub.
+time and queues up to 100 pending runs. It runs ingestion and
+[deterministic validation](../../scripts/validate-ingest.sh) on trusted `main`
+code, then passes a checked issue-data commit to a separate job. Set the repository variable
+`INGEST_REVIEW_APP_SLUG` to that App's slug (without `[bot]`), alongside the
+existing App client ID variable and private-key secret. Before paid ingestion,
+the workflow verifies and replays only an open App PR's issue data onto trusted
+`main`, so follow-up evidence can match pending issues. It validates the combined
+candidate before the separate job updates the same PR with the scoped App token.
+A later run with no new data can resume an open App PR. It
+waits for that exact PR's `Validate` job, rechecks the head and base, and merges
+successful reviews. If `main` advances before publication or validation, it
+replays issue-data changes onto the new base and reruns deterministic checks
+without repeating paid ingestion. A retry of the publishing job can reuse the
+same App PR only when its issue bytes match the checked candidate.
+Concurrent branch edits or repeated conflicts leave
+the PR open for manual resolution. The App merge starts the usual Pages push
+workflow. GitHub must enforce an up-to-date required `Validate` check on
+`main` to close the race between the last base check and merge. A rule requiring
+PRs, with no App bypass, is also needed if a requested-changes review must block
+the merge atomically; the workflow checks for one before it calls GitHub.
 
 ## Historical Regression Corpus
 

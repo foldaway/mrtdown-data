@@ -47,10 +47,11 @@ coverage or defects. Candidate matches are not confirmed canonical errors.
 
 ## Outcomes & Retrospective
 
-Read-only corpus inspection and paid partial replay exist. Automated PRs can
-merge after deterministic checks. Semantic eligibility, complete replay,
+Read-only corpus inspection and paid partial replay exist. PR #518 implements
+App-backed PR creation, independent PR validation, and eligible issue-data
+merges; deterministic checks pass, but a controlled live App-token run and
+Pages publication check remain pending. Semantic eligibility, complete replay,
 shadow results, and direct-write publication acceptance remain unfinished.
-This docs review changed no ingestion behavior or credentials.
 
 ## Context and Orientation
 
