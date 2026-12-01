@@ -394,8 +394,13 @@ export function buildScheduledPlatformAssociationReview(
           blockers.push(
             scope.candidates.length ? 'temporal-ambiguity' : 'temporal-gap',
           );
+        // A dated canonical revision can begin after retrieval when the source
+        // explicitly schedules service on that date. The dated path and operator
+        // checks below still have to match every occurrence.
         if (
+          captureDate &&
           captureRevisions &&
+          date <= captureDate &&
           targets.some(
             (member) =>
               member.revisionId === undefined ||

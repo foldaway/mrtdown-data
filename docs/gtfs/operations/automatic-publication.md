@@ -59,6 +59,8 @@ tests, then requires:
   service revisions, all physical platforms and boarding restrictions. The
   complete bundle verifier must find zero excluded or unassigned supported
   trip/date pairs.
+  A future dated canonical revision is checked on its service date even when
+  the source was captured before that revision began.
 
 An approved release with explicit single-service selections requires a new
 mapping review for a source successor. Automatic preparation holds it rather than
