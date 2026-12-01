@@ -3,6 +3,7 @@ import { compareStopSequences } from '../packages/fs/dist/gtfs/order.js';
 import {
   auditSchedule,
   gtfsTimeSeconds,
+  readScheduleFeedRange,
 } from '../packages/fs/dist/gtfs/schedule.js';
 import {
   resolveScheduledHolidayDates,
@@ -12,6 +13,7 @@ import {
 import { scheduledServiceCalendarFromGtfs } from '../packages/fs/dist/gtfs/scheduledServiceCalendar.js';
 import { validateSharedServiceSegment } from '../packages/fs/dist/gtfs/sharedServiceTarget.js';
 import {
+  activeServiceDates,
   createScheduledSourceJourneyMappingDraft,
   groupedScopedReviewDraftSha256,
   proposeScheduleReconciliation,
@@ -21,6 +23,108 @@ const inRange = (range, date) =>
   date >= range.startDate && date < range.endDateExclusive;
 const patternShape = ({ routeId, direction, stopIds }) =>
   JSON.stringify([routeId, direction, stopIds]);
+const dayAfter = (date) => {
+  const next = new Date(`${date}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return next.toISOString().slice(0, 10);
+};
+
+/** Keep already served dates while active; a completed range starts at today. */
+export function sourceServiceDateRange(
+  baselineRange,
+  tables,
+  today,
+  requireCheck,
+) {
+  const feed = readScheduleFeedRange(tables['feed_info.txt'] ?? []);
+  const activeDates = new Set(
+    [...new Set(tables['trips.txt'].map((trip) => trip.service_id))].flatMap(
+      (serviceId) => activeServiceDates(tables, serviceId),
+    ),
+  );
+  const lastActiveDate = [...activeDates]
+    .filter((date) => date >= feed.startDate && date <= feed.endDate)
+    .sort()
+    .at(-1);
+  requireCheck(lastActiveDate, 'The source has no declared service dates.');
+  const endDateExclusive = dayAfter(lastActiveDate);
+  const startDate =
+    today < baselineRange.endDateExclusive ? baselineRange.startDate : today;
+  requireCheck(
+    today >= feed.startDate &&
+      today < endDateExclusive &&
+      startDate < endDateExclusive &&
+      (today >= baselineRange.endDateExclusive ||
+        endDateExclusive >= baselineRange.endDateExclusive),
+    'The source does not cover the active service dates.',
+  );
+  for (let date = today; date < endDateExclusive; date = dayAfter(date))
+    requireCheck(
+      activeDates.has(date),
+      `The source has no scheduled trips on ${date}.`,
+    );
+  return { startDate, endDateExclusive };
+}
+
+/** Extend only choices that covered their entire original source pattern. */
+export function expandReviewedServiceDates(
+  inputs,
+  range,
+  provenance,
+  requireCheck,
+) {
+  const expanded = structuredClone(inputs);
+  const originalRange = inputs.applicabilityPolicy.serviceDateRange;
+  const resolved = resolveScheduledHolidayDates(
+    inputs.context,
+    inputs.holidayPolicy,
+    inputs.holidayCalendar,
+  );
+  const dates = new Map(
+    resolved.patterns.map((pattern) => [
+      pattern.providerPatternId,
+      pattern.serviceDates,
+    ]),
+  );
+  const extend = (rule) => {
+    const population = dates.get(rule.providerPatternId);
+    requireCheck(population, 'A reviewed source pattern is missing.');
+    const originalDates = population.filter((date) =>
+      inRange(originalRange, date),
+    );
+    requireCheck(
+      isDeepStrictEqual([...rule.serviceDates].sort(), originalDates),
+      'A partial dated choice requires a new mapping review.',
+    );
+    const serviceDates = population.filter((date) => inRange(range, date));
+    return serviceDates.length
+      ? [{ ...rule, serviceDates, reason: `${rule.reason}\n${provenance}` }]
+      : [];
+  };
+  expanded.sourceJourneyPolicy.journeys =
+    inputs.sourceJourneyPolicy.journeys.flatMap(extend);
+  requireCheck(
+    expanded.sourceJourneyPolicy.journeys.length > 0,
+    'No reviewed unusual journey applies to the source dates.',
+  );
+  if (expanded.sharedServiceMemberships?.serviceSelections)
+    expanded.sharedServiceMemberships.serviceSelections =
+      inputs.sharedServiceMemberships.serviceSelections.flatMap(extend);
+  expanded.applicabilityPolicy.serviceDateRange = range;
+  expanded.associationPolicy.serviceDateRange = range;
+  expanded.applicabilityPolicy.basis = provenance;
+  expanded.associationPolicy.basis = provenance;
+  return expanded;
+}
+
+function patternHeads(tables, pattern) {
+  const trips = new Map(
+    tables['trips.txt'].map((trip) => [trip.trip_id, trip]),
+  );
+  return [
+    ...new Set(pattern.tripIds.map((id) => trips.get(id)?.trip_headsign ?? '')),
+  ].sort();
+}
 
 /** Rebind explicit assumptions, never invent a new unusual journey or holiday rule. */
 export function planAutomaticMappings(
@@ -29,9 +133,11 @@ export function planAutomaticMappings(
   provenance,
   requireCheck,
   allowCalendarSegments = false,
+  allowServiceSelections = false,
 ) {
   requireCheck(
-    !baselineInputs.sharedServiceMemberships?.serviceSelections?.length,
+    allowServiceSelections ||
+      !baselineInputs.sharedServiceMemberships?.serviceSelections?.length,
     'Explicit single-service selections require a new mapping review.',
   );
   const oldPatterns = auditSchedule(baselineInputs.context.tables).patterns;
@@ -239,16 +345,98 @@ export function planAutomaticMappings(
       });
     }
   }
-  inputs.sharedServiceMemberships = claims.length
-    ? {
-        schemaVersion: 1,
-        documentKind: 'gtfs-shared-service-membership-claims',
-        baseDraftSha256: groupedScopedReviewDraftSha256(
-          grouped.mapping.mapping,
-        ),
-        claims,
+  const selections = [];
+  if (allowServiceSelections) {
+    for (const selected of baselineInputs.sharedServiceMemberships
+      ?.serviceSelections ?? []) {
+      const old = oldPatterns.find(
+        (pattern) => pattern.id === selected.providerPatternId,
+      );
+      requireCheck(
+        old,
+        'The reviewed service selection has no source pattern.',
+      );
+      const oldCalendar = scheduledServiceCalendarFromGtfs(
+        baselineInputs.context.tables,
+        old.calendarId,
+      ).weekly;
+      const successors = patterns.filter((pattern) => {
+        const calendar = scheduledServiceCalendarFromGtfs(
+          inputs.context.tables,
+          pattern.calendarId,
+        ).weekly;
+        return (
+          patternShape(pattern) === patternShape(old) &&
+          isDeepStrictEqual(calendar.weekdays, oldCalendar.weekdays) &&
+          calendar.startDate >= oldCalendar.startDate &&
+          calendar.endDate <= oldCalendar.endDate &&
+          (dates.get(pattern.id)?.length ?? 0) > 0
+        );
+      });
+      requireCheck(
+        successors.length > 0 &&
+          isDeepStrictEqual(
+            [
+              ...new Set(
+                successors.flatMap((pattern) => dates.get(pattern.id)),
+              ),
+            ].sort(),
+            [...selected.serviceDates].sort(),
+          ) &&
+          successors.every((pattern) =>
+            isDeepStrictEqual(
+              patternHeads(inputs.context.tables, pattern),
+              patternHeads(baselineInputs.context.tables, old),
+            ),
+          ),
+        'The reviewed service selection changed its path, headsign or dated coverage.',
+      );
+      for (const pattern of successors) {
+        const serviceDates = dates.get(pattern.id) ?? [];
+        selections.push({
+          ...selected,
+          providerPatternId: pattern.id,
+          serviceDates,
+          reason: `${selected.reason}\n${provenance}`,
+        });
       }
-    : undefined;
+    }
+  }
+  const selectedKeys = new Set();
+  for (const selection of selections)
+    for (const date of selection.serviceDates) {
+      const key = JSON.stringify([selection.providerPatternId, date]);
+      requireCheck(
+        !selectedKeys.has(key),
+        'Carried service selections overlap.',
+      );
+      selectedKeys.add(key);
+    }
+  const selectedDates = new Map(
+    selections.map((selection) => [
+      selection.providerPatternId,
+      new Set(selection.serviceDates),
+    ]),
+  );
+  const remainingClaims = claims.flatMap((claim) => {
+    const selected = selectedDates.get(claim.providerPatternId);
+    const serviceDates = selected
+      ? claim.serviceDates.filter((date) => !selected.has(date))
+      : claim.serviceDates;
+    return serviceDates.length ? [{ ...claim, serviceDates }] : [];
+  });
+  inputs.sharedServiceMemberships =
+    remainingClaims.length || selections.length
+      ? {
+          schemaVersion: 1,
+          documentKind: 'gtfs-shared-service-membership-claims',
+          baseDraftSha256: groupedScopedReviewDraftSha256(
+            grouped.mapping.mapping,
+          ),
+          claims: remainingClaims,
+          ...(selections.length ? { serviceSelections: selections } : {}),
+        }
+      : undefined;
 }
 
 function accessProfile(row) {
@@ -359,6 +547,54 @@ function dailySchedule(inputs, draft, mixedStops) {
   return days;
 }
 
+/** Preserve whole completed journeys, including their dated canonical targets. */
+function completedJourneys(inputs, draft, beforeDate) {
+  const trips = new Map(
+    inputs.context.tables['trips.txt'].map((trip) => [trip.trip_id, trip]),
+  );
+  const calls = new Map();
+  for (const row of inputs.context.tables['stop_times.txt']) {
+    const list = calls.get(row.trip_id) ?? [];
+    list.push(row);
+    calls.set(row.trip_id, list);
+  }
+  const stableFields = (record, omit) =>
+    Object.fromEntries(
+      Object.entries(record)
+        .filter(([field]) => !omit.includes(field))
+        .sort(([left], [right]) => left.localeCompare(right)),
+    );
+  const days = new Map();
+  for (const pattern of draft.associationReview.patterns) {
+    for (const date of pattern.supportedServiceDates) {
+      if (date >= beforeDate) continue;
+      const target = pattern.reviewCells.find((cell) =>
+        cell.serviceDates.includes(date),
+      )?.target;
+      if (!target)
+        throw new Error(`Missing completed journey target on ${date}`);
+      const key = JSON.stringify([pattern.lineId, date]);
+      const journeys = days.get(key) ?? [];
+      for (const id of pattern.tripIds) {
+        const trip = trips.get(id);
+        const rows = [...(calls.get(id) ?? [])].sort((left, right) =>
+          compareStopSequences(left.stop_sequence, right.stop_sequence),
+        );
+        journeys.push(
+          JSON.stringify([
+            target,
+            stableFields(trip, ['trip_id', 'service_id', 'block_id']),
+            rows.map((row) => stableFields(row, ['trip_id', 'stop_sequence'])),
+          ]),
+        );
+      }
+      days.set(key, journeys);
+    }
+  }
+  for (const journeys of days.values()) journeys.sort();
+  return days;
+}
+
 /** Maximum cardinality pairing of sorted calls; a counterpart is consumed once. */
 function matchedCallCount(left, right, limit) {
   let i = 0;
@@ -398,6 +634,7 @@ export function checkAutomaticDailyChanges(
   draft,
   policy,
   requireCheck,
+  protectBeforeDate,
 ) {
   const mixedStops = mixedAccessStops(
     baselineInputs.context.tables,
@@ -409,8 +646,23 @@ export function checkAutomaticDailyChanges(
     isDeepStrictEqual([...before.keys()].sort(), [...after.keys()].sort()),
     'A line gained or lost an entire supported service date.',
   );
+  if (protectBeforeDate)
+    requireCheck(
+      isDeepStrictEqual(
+        completedJourneys(baselineInputs, baselineDraft, protectBeforeDate),
+        completedJourneys(inputs, draft, protectBeforeDate),
+      ),
+      'A completed service date changes its full journey or canonical target.',
+    );
   for (const [key, old] of before) {
     const current = after.get(key);
+    if (protectBeforeDate && JSON.parse(key)[1] < protectBeforeDate) {
+      requireCheck(
+        isDeepStrictEqual(old, current),
+        `${key} changes a completed service date.`,
+      );
+      continue;
+    }
     requireCheck(
       Math.abs(current.count - old.count) / old.count <=
         policy.maximumTripCountChangeFraction,

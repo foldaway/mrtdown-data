@@ -52,8 +52,12 @@ tests, then requires:
   First/last times can therefore change when a small number of
   services are removed or added. Missing station coverage, larger changes and
   entire cancelled service dates require review.
-- Unchanged current licence/API terms; an approved baseline without an embargo;
-  and the existing service-date window, which must include today's Singapore date.
+- Unchanged current licence/API terms and an approved baseline without an embargo.
+  The served dates must include today's Singapore date, have scheduled trips
+  every day, and stay within the verified source feed's declared bounds. The
+  end is the last actual source service date, even if `feed_info.txt` extends
+  farther. When the existing range has ended,
+  the successor starts at today; an active range retains its already served dates.
 - Exact reconstruction of the approved baseline against current canonical
   topology and holidays. Candidate mappings independently verify operators,
   service revisions, all physical platforms and boarding restrictions. The
@@ -62,13 +66,14 @@ tests, then requires:
   A future dated canonical revision is checked on its service date even when
   the source was captured before that revision began.
 
-An approved release with explicit single-service selections requires a new
-mapping review for a source successor. Automatic preparation holds it rather than
-turning a selected short working into a shared service membership.
+Complete reviewed single-service selections and unusual journey choices can
+carry to matching source patterns and new service dates. Their full original date
+population, path, headsign, calendar, canonical target and access are rechecked.
+Partial choices, changed evidence or ambiguous matches require a new review.
 
-Changed access, stale sources, expired windows, changed terms and uncertain
-mappings require review. A duplicate source
-ZIP is a no-op. The policy does not extend November's approval into December.
+Changed access, stale sources, exhausted source bounds, changed terms and
+uncertain mappings require review. A duplicate source ZIP is a no-op; a new
+observation of the same bytes still needs genuine acquisition evidence.
 
 Holiday policies v1 and v2 retain their existing behavior for historical recipes.
 New automated recipes use v2 for single primary calendars and v3 when a day type
@@ -81,11 +86,11 @@ and Saturday segments suppress holiday service as before. Explicit exceptions on
 holidays and supplemental holiday service still require review.
 
 For example, splitting DTL weekdays into January 1–December 1 and December 2–31
-can qualify without changing November's approved window. The original source
-calendars remain literal, all mapping/count/timing checks still run, and no December
-trip/date pairs are approved or published by the November release. A future-only
-change is not treated as expired-service cleanup; the retained-timetable proof
-below can instead establish that publication is unnecessary.
+can qualify when the resulting dates fit the declared source bounds. The original
+source calendars remain literal. Both source versions are mapped across the new
+served dates, and count and timing checks cover December. Completed dates must
+retain exactly the published timetable. A future-only change is not discarded
+because it was outside an earlier release range.
 
 LTA's unchanged `feed_version` is handled deliberately: a qualified newer capture
 gets an exact `resolve-version-conflict` admission record binding the completed
@@ -96,7 +101,9 @@ New account/capture restrictions must disable automation until reviewed.
 ## Expired-service cleanup
 
 A capture can be a **no-op** when its only trip or calendar changes belong to
-fully expired service dates. The publisher keeps the completed source, approvals,
+fully expired service dates and its source-covered served range is already
+published. A source that extends served dates proceeds to successor checks even
+when its other changes are expired cleanup. The publisher keeps the completed source, approvals,
 release index and historical schedules unchanged; it creates no successor release
 or desired-definition proposal. This is distinct from an identical-ZIP result and
 cannot trigger the first-definition bootstrap.
@@ -116,12 +123,12 @@ A capture review with complete comparison evidence and an unchanged preparation
 base is marked **No publication needed**. Its desired definition is restored to
 main, and the PR can be closed as evidence-only. A stale base or missing comparison
 still holds the review. This does not waive the 10% or 30-minute guards: a capture
-that also changes current/future **approved** service follows the existing
-successor checks across the approved window, including historical dates.
+that also changes current/future service follows the successor checks across
+source-declared dates and must preserve completed dates exactly.
 
-## Retaining published history across out-of-window changes
+## Earlier fixed-range policy
 
-Policy `canonical-schedule-v3` also permits a no-op when expired differences are
+Earlier policy `canonical-schedule-v3` permits a no-op when expired differences are
 combined with changes outside the existing approval window. For example, a capture
 can remove November 14's special service and introduce a December 2 timetable
 without replacing either the published November history or its remaining service.
@@ -168,9 +175,9 @@ not queue a merge for later: GitHub must accept the exact checked head immediate
 The merge gate requires:
 
 - A same-run preparation receipt binding the exact capture, completed baseline,
-  approval range and either complete no-op proof or checked successor index.
+  served date range and either complete no-op proof or checked successor index.
   Preparation must be at most one hour
-  old, the source at most 72 hours old, and the approval window still active.
+  old, the source at most 72 hours old, and the served range still active.
   The receipt is retained in the capture Markdown alongside the proof.
 - The same default-branch commit and desired-definition identity as preparation,
   plus the same public release index immediately before the merge attempt.
@@ -209,7 +216,7 @@ failed or skipped check leaves the PR open. The App key is unavailable to PR
 validation jobs. The workflow does not grant itself review approval.
 
 After the network and Git checks, the gate refreshes reviews and PR state, then
-checks proof/capture age and the Singapore approval window again before requesting
+checks proof/capture age and the Singapore served dates again before requesting
 the merge. A manual review request present at that final refresh blocks both a
 no-op and a checked routine release. GitHub can atomically guard the head SHA but
 cannot condition a merge on unchanged reviewer state. We accept the remaining
@@ -260,7 +267,8 @@ definition from its checked-out `main` commit, downloads the exact source by has
 and rebuilds against the canonical data it ships. Source terms, mappings, topology,
 holidays and expected release hashes must verify before upload. A new automatic
 release must also follow the completed predecessor, retain its preparation policy,
-be within the capture-age limit, and have an active Singapore service-date window.
+be within the capture-age limit, and have active Singapore service dates within
+the verified source bounds.
 Ordinary redeployments of an already completed release do not reapply its original
 capture-age limit. Missing sources, invalid definitions and mismatched builds stop;
 they never select a different retained timetable. A manual Pages dispatch follows

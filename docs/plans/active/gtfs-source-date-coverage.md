@@ -18,8 +18,11 @@ The first December release must preserve the completed November timetable.
   exact source ZIPs over December 1–31. All 211,205 predecessor and 211,373
   successor trip/date pairs had checked mappings with zero unresolved or
   excluded pairs. This is local mapping evidence, not a published release.
-- [ ] Replace the fixed date gate with source-derived coverage and validate the
-  November-to-December transition against both source ZIPs.
+- [x] 2026-11-30: Replaced the fixed date gate with source-derived coverage. A
+  local full preparation rehearsal against the November 25 ZIP selected December
+  1–31 with 211,373 assigned trip/date pairs, zero gaps, and a verified candidate
+  bundle. The rehearsal substituted a crawler log timestamp into an isolated
+  copy of the receipt solely to exercise the code path; it is not release evidence.
 - [ ] Make a fresh observation of unchanged source bytes usable without changing
   an immutable capture receipt or generating daily duplicate review PRs.
 - [ ] Publish and verify December service, then observe the next routine capture.
@@ -34,9 +37,10 @@ The first December release must preserve the completed November timetable.
   immutable public receipt remains dated November 25. The 72-hour automatic
   freshness check and hash-keyed notification outbox prevent an automatic replay
   of that source now.
-- The automatic mapper currently holds when the baseline has explicit Joo Koon
-  single-service selections. Those dates and five unusual source-journey rules
-  must be checked across any expanded service population.
+- The prior automatic mapper held the baseline's explicit Joo Koon
+  single-service selections. The new mapper carries complete matching selections
+  and five unusual source-journey rules over the expanded service population,
+  with dated target and access checks.
 - A December-only rehearsal of the completed November source carried its five
   unusual journey rules and eight Joo Koon selections to matching source
   patterns. It still left 6,557 of 211,205 supported trip/date pairs unresolved;
@@ -54,16 +58,19 @@ The first December release must preserve the completed November timetable.
 
 ## Outcomes & Retrospective
 
-No publication or code rollout has occurred under this plan yet.
+The future dated revision correction merged in
+[PR #521](https://github.com/foldaway/mrtdown-data/pull/521). The rolling policy
+has only been rehearsed locally; no December publication has occurred.
 
 ## Context and Orientation
 
 `releases/gtfs.json` is the desired publication definition. Its
 `applicabilityPolicy` and `associationPolicy` both end at December 1. The
-preparer (`scripts/prepare-gtfs-automatic-release.mjs`), final merge gate
+older preparer (`scripts/prepare-gtfs-automatic-release.mjs`), final merge gate
 (`scripts/merge-gtfs-noop-review.mjs`) and Pages definition materializer
-(`scripts/gtfs-release-definition.mjs`) recheck that fixed range. The no-op
-proof also ignores changes outside it. Source verification, mapping and
+(`scripts/gtfs-release-definition.mjs`) recheck that range. The v3 no-op
+proof ignores changes outside it; v4 checks source-declared served dates.
+Source verification, mapping and
 admission remain separate from Pages publication and site import; see
 `docs/gtfs/operations/automatic-publication.md`.
 

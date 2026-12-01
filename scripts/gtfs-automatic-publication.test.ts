@@ -9,14 +9,16 @@ import { createScheduledSourceJourneyMappingDraft } from '../packages/fs/src/gtf
 import { assessAutomaticUpdate } from './gtfs-automatic-eligibility.mjs';
 import {
   checkAutomaticDailyChanges,
+  expandReviewedServiceDates,
   planAutomaticMappings,
+  sourceServiceDateRange,
 } from './gtfs-automatic-mapping.mjs';
 import {
   prepareAutomaticRelease,
   renderAutomaticPublicationReport,
 } from './prepare-gtfs-automatic-release.mjs';
 
-const extendedPolicy = JSON.parse(
+const rollingPolicy = JSON.parse(
   readFileSync(
     new URL(
       '../docs/gtfs/operations/automatic-publication-policy.json',
@@ -25,6 +27,10 @@ const extendedPolicy = JSON.parse(
     'utf8',
   ),
 );
+const extendedPolicy = {
+  ...rollingPolicy,
+  revision: 'canonical-schedule-v3',
+};
 const policy = {
   ...extendedPolicy,
   revision: 'timing-only-v1',
@@ -262,6 +268,93 @@ describe('automatic GTFS publication', () => {
     );
   });
 
+  it('carries a complete reviewed service selection to matching December dates', () => {
+    const args = fixture();
+    const claim = args.baselineInputs.sharedServiceMemberships.claims[0];
+    args.baselineInputs.sharedServiceMemberships.claims =
+      args.baselineInputs.sharedServiceMemberships.claims.slice(1);
+    args.baselineInputs.sharedServiceMemberships.serviceSelections = [
+      {
+        providerPatternId: claim.providerPatternId,
+        serviceDates: claim.serviceDates,
+        target: claim.target.members[0],
+        reason: 'Reviewed exact member',
+      },
+    ];
+    const range = {
+      startDate: '2026-12-01',
+      endDateExclusive: '2027-01-01',
+    };
+    const requireCheck = (condition: boolean, reason: string) => {
+      if (!condition) throw new Error(reason);
+    };
+    const expanded = expandReviewedServiceDates(
+      args.baselineInputs,
+      range,
+      'Verified December source dates',
+      requireCheck,
+    );
+    const candidate = structuredClone(expanded);
+    planAutomaticMappings(
+      expanded,
+      candidate,
+      'Verified December source dates',
+      requireCheck,
+      true,
+      true,
+    );
+    expect(candidate.sharedServiceMemberships.serviceSelections).toHaveLength(
+      1,
+    );
+    expect(
+      candidate.sharedServiceMemberships.serviceSelections[0].serviceDates,
+    ).toContain('2026-12-01');
+    expect(createScheduledCombinedReview(candidate).accounting).toMatchObject({
+      unresolvedTripDateCount: 0,
+      excludedTripDateCount: 0,
+    });
+  });
+
+  it('holds when a split segment loses its reviewed service-selection headsign', () => {
+    const args = fixture();
+    const claim = args.baselineInputs.sharedServiceMemberships.claims[0];
+    args.baselineInputs.sharedServiceMemberships.serviceSelections = [
+      {
+        providerPatternId: claim.providerPatternId,
+        serviceDates: claim.serviceDates,
+        target: claim.target.members[0],
+        reason: 'Reviewed exact member',
+      },
+    ];
+    splitWeekdayCalendar(args);
+    const changed = args.tables['trips.txt'].find(
+      (trip) => trip.trip_id === 'new-SHARED',
+    );
+    if (!changed) throw new Error('Missing split shared trip');
+    changed.trip_headsign = 'Changed headsign';
+    const requireCheck = (condition: boolean, reason: string) => {
+      if (!condition) throw new Error(reason);
+    };
+    const expanded = expandReviewedServiceDates(
+      args.baselineInputs,
+      { startDate: '2026-12-01', endDateExclusive: '2027-01-01' },
+      'Verified December source dates',
+      requireCheck,
+    );
+    const candidate = structuredClone(expanded);
+    candidate.context.tables = args.tables;
+    expect(() =>
+      planAutomaticMappings(
+        expanded,
+        candidate,
+        'Verified December source dates',
+        requireCheck,
+        true,
+        true,
+      ),
+    ).toThrow(/selection changed its path, headsign or dated coverage/);
+  });
+
   it('handles a future weekday split without approving or checking timings outside the existing window', () => {
     const args = fixture();
     args.policy = extendedPolicy;
@@ -313,6 +406,80 @@ describe('automatic GTFS publication', () => {
         policy: { ...extendedPolicy, revision: 'canonical-schedule-v2' },
       }),
     ).toThrow(/unique successor/);
+  });
+
+  it('serves source-declared December dates after the fixed November range ends', () => {
+    const args = fixture();
+    args.policy = rollingPolicy;
+    args.now = '2026-12-01T01:00:00Z';
+    args.capture.retrieved_at = '2026-12-01T00:00:00Z';
+    const result = prepareAutomaticRelease(args);
+    expect(result.decision).toBe('ready');
+    expect(result.serviceDateRange).toEqual({
+      startDate: '2026-12-01',
+      endDateExclusive: '2027-01-01',
+    });
+    expect(result.inputs.applicabilityPolicy.serviceDateRange).toEqual(
+      result.serviceDateRange,
+    );
+    expect(result.coverage.unassignedTripDateCount).toBe(0);
+  });
+
+  it('holds when the declared source ends before the current service date', () => {
+    const args = fixture();
+    args.tables['feed_info.txt'][0].feed_end_date = '20261130';
+    expect(() =>
+      sourceServiceDateRange(
+        args.baselineInputs.applicabilityPolicy.serviceDateRange,
+        args.tables,
+        '2026-12-01',
+        (condition: boolean, reason: string) => {
+          if (!condition) throw new Error(reason);
+        },
+      ),
+    ).toThrow(/source does not cover the active service dates/);
+  });
+
+  it('stops at the last day with actual trips when feed bounds extend farther', () => {
+    const args = fixture();
+    args.tables['feed_info.txt'][0].feed_end_date = '20270131';
+    expect(
+      sourceServiceDateRange(
+        args.baselineInputs.applicabilityPolicy.serviceDateRange,
+        args.tables,
+        '2026-12-01',
+        (condition: boolean, reason: string) => {
+          if (!condition) throw new Error(reason);
+        },
+      ),
+    ).toEqual({ startDate: '2026-12-01', endDateExclusive: '2027-01-01' });
+  });
+
+  it('preserves an already completed day when expanding an active range', () => {
+    const args = fixture();
+    args.policy = rollingPolicy;
+    args.now = '2026-11-10T01:00:00Z';
+    args.capture.retrieved_at = '2026-11-10T00:00:00Z';
+    expect(() => prepareAutomaticRelease(args)).toThrow(
+      /completed service date changes its full journey/,
+    );
+  });
+
+  it('checks future source timing instead of discarding it outside November', () => {
+    const args = fixture();
+    args.policy = rollingPolicy;
+    args.now = '2026-12-01T01:00:00Z';
+    args.capture.retrieved_at = '2026-12-01T00:00:00Z';
+    splitWeekdayCalendar(args);
+    for (const row of args.tables['stop_times.txt'].filter((row) =>
+      row.trip_id.startsWith('new-'),
+    )) {
+      row.arrival_time = row.arrival_time.replace(/^25:/, '27:');
+      row.departure_time = row.departure_time.replace(/^25:/, '27:');
+    }
+    expect(() => prepareAutomaticRelease(args)).toThrow(
+      /distinct timing counterparts/,
+    );
   });
 
   it('reconstructs a segmented predecessor for another checked successor', () => {
@@ -469,6 +636,92 @@ describe('automatic GTFS publication', () => {
     expect(args.baselineInputs).toEqual(baseline);
     args.currentTerms.licence.sha256 = 'f'.repeat(64);
     expect(() => prepareAutomaticRelease(args)).toThrow(/terms changed/);
+  });
+
+  it('extends source-covered dates instead of accepting cleanup as a no-op after expiry', () => {
+    const args = fixture();
+    args.policy = rollingPolicy;
+    args.now = '2026-12-01T01:00:00Z';
+    args.capture.retrieved_at = '2026-12-01T00:00:00Z';
+    args.tables = structuredClone(args.baselineInputs.context.tables);
+    args.tables['calendar_dates.txt'] = [
+      { service_id: 'WD', date: '20261106', exception_type: '2' },
+    ];
+    const result = prepareAutomaticRelease(args);
+    expect(result.decision).toBe('ready');
+    expect(result.serviceDateRange).toEqual({
+      startDate: '2026-12-01',
+      endDateExclusive: '2027-01-01',
+    });
+  });
+
+  it('holds a completed day when whole journeys change but station totals match', () => {
+    const date = '2026-11-09';
+    const trips = ['A', 'B'].map((trip_id) => ({
+      trip_id,
+      route_id: 'NEL',
+      service_id: 'WD',
+      direction_id: '0',
+    }));
+    const calls = (id: string, times: string[]) =>
+      ['S', 'T', 'U'].map((stop_id, index) => ({
+        trip_id: id,
+        stop_id,
+        stop_sequence: String(index + 1),
+        arrival_time: times[index],
+        departure_time: times[index],
+      }));
+    const before = {
+      context: {
+        tables: {
+          'trips.txt': trips,
+          'stop_times.txt': [
+            ...calls('A', ['10:00:00', '10:10:00', '10:30:00']),
+            ...calls('B', ['10:05:00', '10:20:00', '10:40:00']),
+          ],
+        },
+      },
+    };
+    const after = structuredClone(before);
+    after.context.tables['stop_times.txt'] = [
+      ...calls('A', ['10:00:00', '10:20:00', '10:30:00']),
+      ...calls('B', ['10:05:00', '10:10:00', '10:40:00']),
+    ];
+    const draft = {
+      associationReview: {
+        patterns: [
+          {
+            lineId: 'NEL',
+            tripIds: ['A', 'B'],
+            supportedServiceDates: [date],
+            reviewCells: [
+              {
+                serviceDates: [date],
+                target: {
+                  kind: 'serviceRevision',
+                  id: 'SVC',
+                  revisionId: 'R',
+                  match: 'exact',
+                },
+              },
+            ],
+          },
+        ],
+      },
+    };
+    expect(() =>
+      checkAutomaticDailyChanges(
+        before,
+        draft,
+        after,
+        draft,
+        rollingPolicy,
+        (condition: boolean, reason: string) => {
+          if (!condition) throw new Error(reason);
+        },
+        '2026-11-10',
+      ),
+    ).toThrow(/completed service date changes its full journey/);
   });
 
   it('still holds a future cancellation even when the same capture contains expired-only cleanup', () => {
