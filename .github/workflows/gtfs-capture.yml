@@ -170,7 +170,9 @@ jobs:
             node scripts/gtfs-release-definition.mjs create \
               "$RUNNER_TEMP/automatic-release" "$RUNNER_TEMP/automatic-report/release-definition.json" \
               docs/gtfs/operations/automatic-publication-policy.json "$GTFS_CAPTURE_KEY"
-          elif [[ ! -f releases/gtfs.json && "$(jq -r .decision "$RUNNER_TEMP/automatic-report/automatic-publication.json")" == unchanged ]]; then
+          elif [[ ! -f releases/gtfs.json ]] &&
+               jq -e '.decision == "no-op" and .identicalSource.baselineCaptureSha256 == .identicalSource.candidateCaptureSha256 and .identicalSource.baselineCaptureSha256 != null' \
+                 "$RUNNER_TEMP/automatic-report/automatic-publication.json" >/dev/null; then
             # Pin the completed release without changing its source, approvals or output.
             node scripts/gtfs-release-definition.mjs create \
               "$RUNNER_TEMP/combined-release" "$RUNNER_TEMP/automatic-report/release-definition.json"
