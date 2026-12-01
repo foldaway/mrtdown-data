@@ -72,11 +72,19 @@ async function harness() {
     `#!/bin/bash
 set -euo pipefail
 if [[ "$1" == api ]]; then
+  if [[ "$*" == *state=open* && "$*" != *head=* && -f "$RUNNER_TEMP/suffix-pr-url" ]]; then
+    cat "$RUNNER_TEMP/suffix-pr-url"
+    exit 0
+  fi
   if [[ -f "$RUNNER_TEMP/existing-pr" ]]; then
     if [[ "$*" == *state=open* && ! -f "$RUNNER_TEMP/pr-state" ]]; then exit 0; fi
     cat "$RUNNER_TEMP/existing-pr"
   fi
 elif [[ "$1" == pr && "$2" == view ]]; then
+  if [[ -f "$RUNNER_TEMP/suffix-pr-url" && "$3" == "$(cat "$RUNNER_TEMP/suffix-pr-url")" ]]; then
+    if [[ "$*" == *headRefName* ]]; then cat "$RUNNER_TEMP/suffix-branch"; else echo OPEN; fi
+    exit 0
+  fi
   if [[ -f "$RUNNER_TEMP/pr-state" ]]; then cat "$RUNNER_TEMP/pr-state"; else echo CLOSED; fi
 elif [[ "$1" == pr && ( "$2" == create || "$2" == edit ) ]]; then
   for body in "$@"; do :; done
@@ -276,6 +284,26 @@ test('refreshes compact receipts on retry and preserves closed PRs', async () =>
   expect(h.git('show', `origin/gtfs-review/${h.sha256}:${h.record}`)).toBe(
     refreshedRecord,
   );
+  const suffix = `gtfs-review/${h.sha256}-123-1`;
+  await writeFile(
+    join(h.runner, 'suffix-pr-url'),
+    'https://github.com/example/repo/pull/2\n',
+  );
+  await writeFile(join(h.runner, 'suffix-branch'), `${suffix}\n`);
+  await writeFile(
+    join(h.reviewDir, `${h.sha256}.md`),
+    '# Repeated acquisition on open PR\n',
+  );
+  h.run();
+  expect(h.git('show', `origin/${suffix}:${h.record}`)).toContain(
+    'Repeated acquisition',
+  );
+  expect(
+    h
+      .git('branch', '-r', '--list', `origin/gtfs-review/${h.sha256}-*`)
+      .trim()
+      .split('\n'),
+  ).toHaveLength(1);
 });
 
 test('the pinned helper remains available when the moving default branch removes it, and manual review continues', async () => {

@@ -271,12 +271,20 @@ jobs:
             --jq '.[0].html_url // empty')
           if [[ -n "$existing_pr" ]]; then
             if [[ "$(gh pr view "$existing_pr" --json state --jq .state)" != OPEN ]]; then
-              # Keep the closed review intact; a new run can propose the same source again.
-              review_branch="gtfs-review/$SNAPSHOT_SHA256-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-              review_ref="refs/heads/$review_branch"
+              # Reuse an open successor review for this hash before making another branch.
               existing_pr=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
-                -f state=open -f head="$GITHUB_REPOSITORY_OWNER:$review_branch" \
-                --jq '.[0].html_url // empty')
+                -f state=open -f per_page=100 \
+                --jq "first(.[] | select(.head.repo.full_name == \"$GITHUB_REPOSITORY\") | select(.head.ref | startswith(\"gtfs-review/$SNAPSHOT_SHA256-\")) | .html_url) // empty")
+              if [[ -n "$existing_pr" && "$(gh pr view "$existing_pr" --json state --jq .state)" == OPEN ]]; then
+                review_branch=$(gh pr view "$existing_pr" --json headRefName --jq .headRefName)
+                [[ "$review_branch" =~ ^gtfs-review/$SNAPSHOT_SHA256-[0-9]+-[0-9]+$ ]] || exit 1
+                review_ref="refs/heads/$review_branch"
+              else
+                # Keep the closed review intact; a new run can propose the same source again.
+                review_branch="gtfs-review/$SNAPSHOT_SHA256-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+                review_ref="refs/heads/$review_branch"
+                existing_pr=''
+              fi
             fi
           fi
 
