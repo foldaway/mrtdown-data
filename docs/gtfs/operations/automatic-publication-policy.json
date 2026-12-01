@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "canonical-schedule-v3",
+  "revision": "canonical-schedule-v4",
   "scope": "canonical-schedule",
   "maximumCaptureAgeHours": 72,
   "maximumTripCountChangeFraction": 0.1,

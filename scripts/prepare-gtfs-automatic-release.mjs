@@ -30,7 +30,9 @@ import {
 } from './gtfs-automatic-eligibility.mjs';
 import {
   checkAutomaticDailyChanges,
+  expandReviewedServiceDates,
   planAutomaticMappings,
+  sourceServiceDateRange,
 } from './gtfs-automatic-mapping.mjs';
 import { assessExpiredServiceCleanup } from './gtfs-expired-service-cleanup.mjs';
 import { assessRetainedTimetableNoop } from './gtfs-retained-timetable-noop.mjs';
@@ -98,12 +100,15 @@ export function prepareAutomaticRelease({
     isDeepStrictEqual(currentTerms, baselineEvidence.currentTerms),
     'The licence or API terms changed.',
   );
-  const range = baselineInputs.applicabilityPolicy.serviceDateRange;
+  const baselineRange = baselineInputs.applicabilityPolicy.serviceDateRange;
   const today = singaporeCaptureDate(now);
-  requireCheck(
-    today >= range.startDate && today < range.endDateExclusive,
-    'The approved service-date window has expired or has not started.',
-  );
+  const rolling = policy.revision === 'canonical-schedule-v4';
+  if (!rolling)
+    requireCheck(
+      today >= baselineRange.startDate &&
+        today < baselineRange.endDateExclusive,
+      'The approved service-date window has expired or has not started.',
+    );
   requireCheck(
     baselineEvidence.releaseReview.effectiveAt === null,
     'A release with a reviewed Effective Date needs a new review.',
@@ -141,6 +146,9 @@ export function prepareAutomaticRelease({
     baseline.bundle.files,
     baselineInputs.context.topology,
   );
+  const range = rolling
+    ? sourceServiceDateRange(baselineRange, tables, today, requireCheck)
+    : baselineRange;
 
   if (policy.scope === 'canonical-schedule') {
     const cleanup = assessExpiredServiceCleanup(
@@ -148,7 +156,7 @@ export function prepareAutomaticRelease({
       tables,
       now,
     );
-    if (cleanup)
+    if (cleanup && (!rolling || isDeepStrictEqual(range, baselineRange)))
       return {
         decision: 'no-op',
         reasons: [
@@ -170,6 +178,32 @@ export function prepareAutomaticRelease({
     captureRetrievedAt: capture.retrieved_at,
   };
   const provenance = `Automatic policy ${policy.revision} (${fingerprint(policy)}); ${runUrl}. Verified predecessor ${baselineIndex.manifestSha256}; source dates and canonical paths checked under this standing policy. Preserve reviewed access, terms and applicability.`;
+  let comparisonInputs = baselineInputs;
+  let comparisonDraft = baselineDraft;
+  if (rolling) {
+    progress('Reconstructing predecessor on source-declared service dates');
+    const expanded = expandReviewedServiceDates(
+      baselineInputs,
+      range,
+      provenance,
+      requireCheck,
+    );
+    comparisonInputs = structuredClone(expanded);
+    planAutomaticMappings(
+      expanded,
+      comparisonInputs,
+      provenance,
+      requireCheck,
+      true,
+      true,
+    );
+    comparisonDraft = createScheduledCombinedReview(comparisonInputs);
+    requireCheck(
+      comparisonDraft.accounting.unresolvedTripDateCount === 0 &&
+        comparisonDraft.accounting.excludedTripDateCount === 0,
+      'The predecessor source does not map completely on the served dates.',
+    );
+  }
   for (const name of policyNames) {
     if (!baselineInputs[name]) continue;
     inputs[name] = structuredClone(baselineInputs[name]);
@@ -183,15 +217,21 @@ export function prepareAutomaticRelease({
       capture.retrieved_at,
     );
   inputs.applicabilityPolicy.basis = provenance;
+  if (rolling) {
+    inputs.applicabilityPolicy.serviceDateRange = range;
+    inputs.associationPolicy.serviceDateRange = range;
+    inputs.associationPolicy.basis = provenance;
+  }
   if (policy.scope === 'canonical-schedule') {
     progress('Planning source calendars and canonical memberships');
     try {
       planAutomaticMappings(
-        baselineInputs,
+        rolling ? comparisonInputs : baselineInputs,
         inputs,
         provenance,
         requireCheck,
-        policy.revision === 'canonical-schedule-v3',
+        policy.revision !== 'canonical-schedule-v2',
+        rolling,
       );
     } catch (error) {
       throw new AutomaticPublicationHold(
@@ -241,12 +281,13 @@ export function prepareAutomaticRelease({
   if (policy.scope === 'canonical-schedule') {
     progress('Checking daily counts and station timing changes');
     checkAutomaticDailyChanges(
-      baselineInputs,
-      baselineDraft,
+      comparisonInputs,
+      comparisonDraft,
       inputs,
       draft,
       policy,
       requireCheck,
+      rolling ? today : undefined,
     );
   } else {
     requireCheck(
@@ -506,7 +547,7 @@ export async function prepareAutomaticReleaseFiles({
       captureRetrievedAt: candidate.capture.retrieved_at,
       baselineCaptureSha256: previous.capture.sha256,
       baselineReleaseIndex: baselineIndex,
-      serviceDateRange: baselineInputs.applicabilityPolicy.serviceDateRange,
+      serviceDateRange: result.serviceDateRange,
       checkedAt: now,
       runUrl,
     },
@@ -521,7 +562,7 @@ export function renderAutomaticPublicationReport(result) {
     ['no-op', 'ready'].includes(result.decision) && result.preparation
       ? `\n<details>\n<summary>${result.decision === 'no-op' ? 'No-op' : 'Ready'} preparation receipt</summary>\n\n\`\`\`json\n${JSON.stringify({ preparation: result.preparation, ...(result.historicalChanges ? { historicalChanges: result.historicalChanges } : {}) }, null, 2)}\n\`\`\`\n\n</details>\n`
       : '';
-  return `## Automatic publication\n\nDecision: **${result.decision}**.\n\n${result.reasons.map((reason) => `- ${reason}`).join('\n')}\n${result.serviceDateRange ? `\nApproved service dates: ${result.serviceDateRange.startDate} through ${result.serviceDateRange.endDateExclusive} (exclusive). Zero unassigned supported trip/date pairs.\n` : ''}${proof}${receipt}`;
+  return `## Automatic publication\n\nDecision: **${result.decision}**.\n\n${result.reasons.map((reason) => `- ${reason}`).join('\n')}\n${result.serviceDateRange ? `\nServed service dates: ${result.serviceDateRange.startDate} through ${result.serviceDateRange.endDateExclusive} (exclusive). Zero unassigned supported trip/date pairs.\n` : ''}${proof}${receipt}`;
 }
 
 if (

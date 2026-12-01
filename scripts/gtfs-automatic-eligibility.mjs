@@ -12,6 +12,7 @@ export const automaticPublicationPolicySchema = z
       'timing-only-v1',
       'canonical-schedule-v2',
       'canonical-schedule-v3',
+      'canonical-schedule-v4',
     ]),
     scope: z.enum(['timing-only', 'canonical-schedule']),
     maximumCaptureAgeHours: z.number().positive().max(72),

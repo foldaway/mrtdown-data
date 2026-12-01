@@ -27,24 +27,22 @@ export const ScheduledSharedServiceMembershipClaimsSchema = z
     schemaVersion: z.literal(1),
     documentKind: z.literal('gtfs-shared-service-membership-claims'),
     baseDraftSha256: z.string().regex(/^[a-f0-9]{64}$/),
-    claims: z
-      .array(
-        z
-          .object({
-            providerPatternId: z.string().min(1),
-            serviceDates: z
-              .array(z.iso.date())
-              .min(1)
-              .refine(
-                (dates) => new Set(dates).size === dates.length,
-                'Claim dates must be distinct',
-              ),
-            target: SharedServiceTargetSchema,
-            reason: z.string().trim().min(1),
-          })
-          .strict(),
-      )
-      .min(1),
+    claims: z.array(
+      z
+        .object({
+          providerPatternId: z.string().min(1),
+          serviceDates: z
+            .array(z.iso.date())
+            .min(1)
+            .refine(
+              (dates) => new Set(dates).size === dates.length,
+              'Claim dates must be distinct',
+            ),
+          target: SharedServiceTargetSchema,
+          reason: z.string().trim().min(1),
+        })
+        .strict(),
+    ),
     serviceSelections: z
       .array(
         z
@@ -65,7 +63,12 @@ export const ScheduledSharedServiceMembershipClaimsSchema = z
       .min(1)
       .optional(),
   })
-  .strict();
+  .strict()
+  .refine(
+    (record) =>
+      record.claims.length > 0 || Boolean(record.serviceSelections?.length),
+    'At least one shared membership or service selection is required',
+  );
 
 /** Internal: bind claim shape and dates; the owning review must validate service and platform semantics. */
 export function prepareSharedServiceMembershipClaims(
