@@ -1,0 +1,141 @@
+# Source-based GTFS service dates
+
+Maintain this living plan according to `docs/plans/README.md`.
+
+## Purpose
+
+Publish verified current and future LTA train service without a fixed,
+maintainer-chosen month cutoff. A release still states the exact service dates it
+contains, and every trip/date must pass the existing mapping and release checks.
+The first December release must preserve the completed November timetable.
+
+## Progress
+
+- [x] 2026-11-30: Confirmed the November 25 LTA capture has service through
+  December 31 and [review #508](https://github.com/foldaway/mrtdown-data/pull/508)
+  retained the November release because December was outside its approval range.
+- [x] 2026-11-30: Corrected future dated revision matching and rehearsed both
+  exact source ZIPs over December 1–31. All 211,205 predecessor and 211,373
+  successor trip/date pairs had checked mappings with zero unresolved or
+  excluded pairs. This is local mapping evidence, not a published release.
+- [ ] Replace the fixed date gate with source-derived coverage and validate the
+  November-to-December transition against both source ZIPs.
+- [ ] Make a fresh observation of unchanged source bytes usable without changing
+  an immutable capture receipt or generating daily duplicate review PRs.
+- [ ] Publish and verify December service, then observe the next routine capture.
+
+## Surprises & Discoveries
+
+- The currently published definition covers November 9–30 although its LTA
+  source declares service through December 31. The November 25 successor ZIP
+  changes December Downtown Line journeys; its exact hash is
+  `b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c`.
+- On December 1 at 05:50 UTC, the crawler fetched that same hash again, so its
+  immutable public receipt remains dated November 25. The 72-hour automatic
+  freshness check and hash-keyed notification outbox prevent an automatic replay
+  of that source now.
+- The automatic mapper currently holds when the baseline has explicit Joo Koon
+  single-service selections. Those dates and five unusual source-journey rules
+  must be checked across any expanded service population.
+- A December-only rehearsal of the completed November source carried its five
+  unusual journey rules and eight Joo Koon selections to matching source
+  patterns. It still left 6,557 of 211,205 supported trip/date pairs unresolved;
+  all sampled gaps reported `service-revision-inactive-at-capture`. The source
+  was downloaded before future dated canonical revisions began, although the
+  review checks each target on its actual service date. Applying that dated
+  check to future service eliminated all 6,557 gaps in the local rehearsal;
+  the November 25 source then reconstructed with zero gaps too.
+
+## Decision Log
+
+- 2026-11-30, maintainer: remove the arbitrary approved window after verifying
+  that the LTA feed already contains December service. Keep source-declared bounds
+  and evidence checks; a declaration is not itself proof of a canonical mapping.
+
+## Outcomes & Retrospective
+
+No publication or code rollout has occurred under this plan yet.
+
+## Context and Orientation
+
+`releases/gtfs.json` is the desired publication definition. Its
+`applicabilityPolicy` and `associationPolicy` both end at December 1. The
+preparer (`scripts/prepare-gtfs-automatic-release.mjs`), final merge gate
+(`scripts/merge-gtfs-noop-review.mjs`) and Pages definition materializer
+(`scripts/gtfs-release-definition.mjs`) recheck that fixed range. The no-op
+proof also ignores changes outside it. Source verification, mapping and
+admission remain separate from Pages publication and site import; see
+`docs/gtfs/operations/automatic-publication.md`.
+
+The public capture is immutable and hash-addressed. `mrtdown-data-crawler`
+fetches LTA daily, stores original bytes in Tigris and dispatches only a hash
+not previously sent. It must retain each acquisition's true timestamp. A
+new capture of identical bytes cannot silently rewrite the old public receipt.
+
+## Plan of Work
+
+1. Derive each candidate's served interval from its verified source dates and
+   current Singapore service date, while retaining a precise bound in the
+   artifact. Verify November's exact completed release before considering a
+   successor. Carry only evidence-equivalent reviewed mapping choices; hold
+   changed paths, access, operator or service revisions.
+2. Compare corresponding effective days on the old and new source over newly
+   served dates. Keep trip-count, timing, access, complete assignment, terms and
+   source-lineage checks. A future-only change must not be discarded as a no-op.
+3. Add a fresh, durable observation for unchanged bytes in the crawler/receiver
+   handoff. Re-inspect the existing November 25 hash for December using the new
+   policy, with no forged retrieval time or duplicate daily PRs.
+4. Merge reviewed code and the exact December definition through the strict
+   `validate` rule. Verify Pages, site import, public receipt and retained
+   current/previous identities before leaving routine auto-merge enabled.
+
+## Concrete Steps
+
+Work in isolated checkouts of `mrtdown-data` and, for the observation handoff,
+`mrtdown-data-crawler`. Build affected packages, run `npm run check` and
+deterministic tests before each commit. Use `npm run data:validate` for any
+canonical data change. Rehearse against the verified November 21 predecessor
+and November 25 successor captures. The exact handoff command is to be written
+with its implementation; do not mutate the public hash receipt.
+
+## Validation and Acceptance
+
+- The November 25 source proposes December service instead of a no-op solely
+  because December is beyond November's range. November's completed bytes and
+  dates remain available.
+- December 1, 2, 25 and 31 are either completely mapped with source-derived
+  service semantics or held with a specific unresolved reason. Joo Koon and
+  unusual journey decisions are reused only when their complete evidence and
+  dated canonical targets still match.
+- Missing or stale observation, source ZIP mismatch, changed terms, ambiguous
+  mapping, unsupported date, failed `Validate` or incomplete site import holds
+  publication. A repeated daily observation of identical bytes creates no
+  duplicate review PR.
+- Public Pages and site receipts identify the exact December release and
+  retained November predecessor after a successful rollout.
+
+## Idempotence and Recovery
+
+Keep `releases/gtfs.json` on the completed definition until the new bundle is
+verified. A failed proposal stays open for review; a failed publication retries
+the exact desired definition. Disable `MRTDOWN_GTFS_READY_AUTOMERGE_ENABLED`
+if a production check fails, then repair the exact release before preparing a
+different capture. Do not replace or delete public capture receipts.
+
+## Artifacts and Notes
+
+- [November 25 capture review](https://github.com/foldaway/mrtdown-data/pull/508)
+  and its [original ZIP](https://sources.mrtdown.org/blobs/schedule/b7b98314655137f0c499897d17a734abe42b76d15a47f5104db32778583fac4c.zip).
+- Completed predecessor manifest SHA-256:
+  `8de88834536757d97f8b2f484e4497cc3fd9af83120e40f3bde7bc0450c4bebc`.
+- Add exact rehearsal and rollout identities here as they are obtained.
+
+## Interfaces and Dependencies
+
+The release definition and combined timetable schemas keep an explicit
+`serviceDateRange`; only its authority changes from a fixed November approval
+to verified source/current-date coverage. The crawler's immutable capture and
+hash-keyed dispatch need a separately bound fresh observation. The consumer
+continues to require source admission and exact `combinedReleaseIndex`. The
+observation format and transition behavior are unresolved until exercised
+against the November/December sources.

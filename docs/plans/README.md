@@ -87,6 +87,7 @@ remaining outcome rather than repeating implementation status.
 
 | Plan | Remaining outcome |
 | --- | --- |
+| [Source-based GTFS service dates](active/gtfs-source-date-coverage.md) | Remove the fixed November cutoff and publish verified December service. |
 | [Git-defined GTFS adoption](active/gtfs-git-release-definition.md) | Review the first definition and verify exact Pages deployment, site import, retention, and ordinary redeployment. |
 | [GTFS realtime evidence](active/gtfs-static-realtime.md) | Prove alert ingestion and collect trip-update evidence before designing runtime behavior. |
 | [Direct-to-main ingestion](active/direct-main-ingestion.md) | Finish replay and guards, measure shadow readiness, and prove a staged cutover. |

@@ -242,7 +242,7 @@ describe('combined review on explicit service-date applicability', () => {
     }
   });
 
-  it('keeps weekend trips across month boundaries until the captured revision ends', () => {
+  it('uses the dated revision for future service in a captured schedule', () => {
     const { inputs } = fixture();
     const service = inputs.context.topology.services.find(
       ({ id }) => id === 'SVC',
@@ -289,11 +289,11 @@ describe('combined review on explicit service-date applicability', () => {
           '2026-12-05',
         ],
       }),
-      {
-        disposition: 'unresolved',
-        blockers: ['service-revision-inactive-at-capture'],
+      expect.objectContaining({
+        disposition: 'proposed',
+        target: expect.objectContaining({ id: 'SVC', revisionId: 'R-next' }),
         serviceDates: ['2026-12-12'],
-      },
+      }),
     ]);
     expect(saturday?.supportedServiceDates).toHaveLength(6);
     expect(() =>
@@ -310,7 +310,7 @@ describe('combined review on explicit service-date applicability', () => {
     ).toThrow(/verified receipt in Singapore time/);
   });
 
-  it('keeps an entire shared assignment unresolved when any member starts after capture', () => {
+  it('uses future dated revisions for every member of a shared assignment', () => {
     const { inputs, sharedServiceMemberships, sharedId } = fixture(true);
     const revision = inputs.context.topology.services.find(
       ({ id }) => id === 'SHARED_B',
@@ -345,14 +345,13 @@ describe('combined review on explicit service-date applicability', () => {
       )?.reviewCells,
     ).toEqual([
       expect.objectContaining({
-        disposition: 'unresolved',
-        blockers: ['service-revision-inactive-at-capture'],
+        disposition: 'proposed',
       }),
     ]);
     expect(review.accounting).toMatchObject({
       supportedTripDateCount: 70,
-      proposedTripDateCount: 50,
-      unresolvedTripDateCount: 20,
+      proposedTripDateCount: 70,
+      unresolvedTripDateCount: 0,
       excludedTripDateCount: 0,
     });
   });

@@ -176,10 +176,13 @@ See [combined assignments and approval](../reference/trip-assignment-validation.
 for the next stage. Artifact, import and serving support remain separate.
 
 For capture-scoped review, set `captureServiceDate` to the receipt's retrieval
-date in Singapore. The selected revision of every service in an assignment must
-be active on both the capture date and the trip's service date. Trips using a
-later revision remain explicit gaps. The policy's serving bounds, source
-calendars and dated operational exceptions are evaluated separately.
+date in Singapore. Every selected revision must be active on the trip's service
+date. For a trip on or before the capture date, it must also have been active
+at capture; otherwise the trip remains an explicit gap. For future service,
+the source may schedule a canonical revision that begins after retrieval. Its
+dated path, operator, platforms and access still have to match. The policy's
+serving bounds, source calendars and dated operational exceptions are evaluated
+separately.
 
 ### Reproduce the combined November review
 
