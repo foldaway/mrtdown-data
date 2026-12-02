@@ -146,6 +146,21 @@ export function prepareAutomaticRelease({
     baseline.bundle.files,
     baselineInputs.context.topology,
   );
+
+  if (capture.sha256 === previousCapture.sha256)
+    return {
+      decision: 'no-op',
+      reasons: [
+        'The acquired ZIP matches the completed source byte for byte; retain the published timetable and its approval unchanged.',
+      ],
+      retainedManifestSha256: baselineIndex.manifestSha256,
+      identicalSource: {
+        baselineCaptureSha256: previousCapture.sha256,
+        candidateCaptureSha256: capture.sha256,
+        baselineRetrievedAt: previousCapture.retrieved_at,
+        candidateRetrievedAt: capture.retrieved_at,
+      },
+    };
   const range = rolling
     ? sourceServiceDateRange(baselineRange, tables, today, requireCheck)
     : baselineRange;
@@ -560,7 +575,7 @@ export function renderAutomaticPublicationReport(result) {
     : '';
   const receipt =
     ['no-op', 'ready'].includes(result.decision) && result.preparation
-      ? `\n<details>\n<summary>${result.decision === 'no-op' ? 'No-op' : 'Ready'} preparation receipt</summary>\n\n\`\`\`json\n${JSON.stringify({ preparation: result.preparation, ...(result.historicalChanges ? { historicalChanges: result.historicalChanges } : {}) }, null, 2)}\n\`\`\`\n\n</details>\n`
+      ? `\n<details>\n<summary>${result.decision === 'no-op' ? 'No-op' : 'Ready'} preparation receipt</summary>\n\n\`\`\`json\n${JSON.stringify({ preparation: result.preparation, ...(result.historicalChanges ? { historicalChanges: result.historicalChanges } : {}), ...(result.identicalSource ? { identicalSource: result.identicalSource } : {}) }, null, 2)}\n\`\`\`\n\n</details>\n`
       : '';
   return `## Automatic publication\n\nDecision: **${result.decision}**.\n\n${result.reasons.map((reason) => `- ${reason}`).join('\n')}\n${result.serviceDateRange ? `\nServed service dates: ${result.serviceDateRange.startDate} through ${result.serviceDateRange.endDateExclusive} (exclusive). Zero unassigned supported trip/date pairs.\n` : ''}${proof}${receipt}`;
 }

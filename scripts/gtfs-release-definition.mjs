@@ -45,6 +45,7 @@ export const releaseDefinitionSchema = z
     schemaVersion: z.literal(1),
     documentKind: z.literal('gtfs-release-definition'),
     capture: GtfsCaptureSchema,
+    captureKey: z.string().optional(),
     canonicalCommit: z.string().regex(/^[a-f0-9]{40}$/),
     holidayCalendarId: z.string().min(1),
     correctionRevision: z.number().int().nonnegative(),
@@ -79,6 +80,11 @@ export function validateReleaseDefinition(value) {
   GtfsTimetableTermsSchema.parse(evidence.currentTerms);
   if (
     capture.feed_kind !== 'schedule' ||
+    (definition.captureKey &&
+      ![
+        `captures/schedule/${capture.sha256}.json`,
+        `captures/schedule/observations/${capture.capture_id}.json`,
+      ].includes(definition.captureKey)) ||
     capture.rights_status !== 'redistribution_permitted' ||
     evidence.documentKind !== 'gtfs-combined-timetable-release-evidence' ||
     hashBytes(Buffer.from(JSON.stringify(evidence))) !==
@@ -116,7 +122,11 @@ export function assertBootstrapAllowed(repo, path = releaseDefinitionPath) {
   }
 }
 
-export async function createReleaseDefinition(inputDir, policyPath = null) {
+export async function createReleaseDefinition(
+  inputDir,
+  policyPath = null,
+  captureKey = null,
+) {
   const config = combinedPagesConfigSchema.parse(
     await json(join(inputDir, 'combined-pages.json')),
   );
@@ -146,6 +156,7 @@ export async function createReleaseDefinition(inputDir, policyPath = null) {
     schemaVersion: 1,
     documentKind: 'gtfs-release-definition',
     capture,
+    ...(captureKey ? { captureKey } : {}),
     canonicalCommit: config.canonicalCommit,
     holidayCalendarId: config.holidayCalendarId,
     correctionRevision: config.correctionRevision,
@@ -207,7 +218,8 @@ export async function materializeReleaseDefinition(
   try {
     const acquired = await acquire(
       origin,
-      `captures/schedule/${definition.capture.sha256}.json`,
+      definition.captureKey ??
+        `captures/schedule/${definition.capture.sha256}.json`,
       join(outputDir, 'acquired'),
     );
     const bytes = await readFile(acquired.file);
@@ -216,6 +228,13 @@ export async function materializeReleaseDefinition(
       bytes.length !== definition.capture.byte_length
     )
       throw new Error('GTFS source differs from the reviewed hash or size');
+    if (
+      definition.captureKey &&
+      !isDeepStrictEqual(await json(acquired.handoff), definition.capture)
+    )
+      throw new Error(
+        'GTFS acquisition receipt differs from the reviewed capture',
+      );
     const config = {
       schemaVersion: 1,
       canonicalCommit: definition.canonicalCommit,
@@ -267,9 +286,13 @@ if (
   import.meta.url ===
     pathToFileURL(await realpath(resolve(process.argv[1]))).href
 ) {
-  const [mode, input, output, policyPath] = process.argv.slice(2);
+  const [mode, input, output, policyPath, captureKey] = process.argv.slice(2);
   if (mode === 'create') {
-    const definition = await createReleaseDefinition(input, policyPath);
+    const definition = await createReleaseDefinition(
+      input,
+      policyPath,
+      captureKey,
+    );
     await writeFile(output, encode(definition));
   } else if (mode === 'assert-current') {
     const desired = await readReleaseDefinition(input);

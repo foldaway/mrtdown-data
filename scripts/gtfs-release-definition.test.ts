@@ -130,6 +130,48 @@ test('a committed definition recreates exact approved inputs and builds the same
   expect(JSON.stringify(desired)).not.toContain('artifactId');
 });
 
+test('a fresh observation remains the provenance used to materialize its reviewed release', async () => {
+  const h = await fixture();
+  const key = `captures/schedule/observations/${h.definition.capture.capture_id}.json`;
+  const definition = { ...h.definition, captureKey: key };
+  const acquire = vi.fn(
+    async (_origin: string, received: string, output: string) => {
+      expect(received).toBe(key);
+      await mkdir(output);
+      const file = join(output, 'schedule.zip');
+      const handoff = join(output, 'capture.json');
+      await cp(h.options.gtfsFile, file);
+      await writeFile(handoff, JSON.stringify(definition.capture));
+      return { file, handoff };
+    },
+  );
+  await materializeReleaseDefinition(
+    definition,
+    join(h.root, 'observed'),
+    'https://captures.example.com',
+    acquire,
+  );
+  expect(acquire).toHaveBeenCalledTimes(1);
+  await expect(
+    materializeReleaseDefinition(
+      definition,
+      join(h.root, 'mismatched'),
+      'https://captures.example.com',
+      async (origin, key, output) => {
+        const result = await acquire(origin, key, output);
+        await writeFile(
+          result.handoff,
+          JSON.stringify({
+            ...definition.capture,
+            retrieved_at: '2026-01-01T00:00:00Z',
+          }),
+        );
+        return result;
+      },
+    ),
+  ).rejects.toThrow('acquisition receipt differs');
+});
+
 test('corrupt or missing external source fails cleanly and never substitutes another release', async () => {
   const h = await fixture();
   const input = join(h.root, 'inputs');

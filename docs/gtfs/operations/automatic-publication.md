@@ -72,8 +72,16 @@ population, path, headsign, calendar, canonical target and access are rechecked.
 Partial choices, changed evidence or ambiguous matches require a new review.
 
 Changed access, stale sources, exhausted source bounds, changed terms and
-uncertain mappings require review. A duplicate source ZIP is a no-op; a new
-observation of the same bytes still needs genuine acquisition evidence.
+uncertain mappings hold publication. After the crawler's per-acquisition
+observation dispatch is deployed, every successful acquisition enters a capture
+PR, including a repeat of the same ZIP. The crawler preserves the first
+hash-keyed receipt and publishes a separate immutable observation receipt with
+the actual retrieval time for each acquisition. A repeat of the **published** ZIP
+is a checked no-op only after source freshness, terms and the completed baseline
+verify. A repeat of a previously observed but **unpublished** ZIP remains a
+candidate against the published predecessor; its observation receipt supplies
+the fresh acquisition time without changing the original receipt. An open PR for
+the same ZIP is updated rather than duplicated.
 
 Holiday policies v1 and v2 retain their existing behavior for historical recipes.
 New automated recipes use v2 for single primary calendars and v3 when a day type
@@ -244,7 +252,7 @@ deployment trigger.
 ### Desired state and deployment
 
 `main` describes the timetable intended for publication. The text definition
-contains the original capture receipt and source ZIP hash, mapping and service-date
+contains the checked acquisition receipt key and exact source ZIP hash, mapping and service-date
 policies, approval evidence, source admission review and expected release index.
 It contains no source ZIP or generated timetable rows. It lives outside `data/`
 and is not copied into the public export. The schema and materializer are in

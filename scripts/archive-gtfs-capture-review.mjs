@@ -44,6 +44,8 @@ export function compactReview(report, markdown, reports) {
     schemaVersion: 2,
     documentKind: 'gtfs-capture-review-receipt',
     capture: report.capture,
+    captureKey:
+      report.captureKey ?? `captures/schedule/${report.capture.sha256}.json`,
     origin: report.origin,
     canonicalCommit: report.canonicalCommit,
     runUrl: report.runUrl,
@@ -87,7 +89,7 @@ export function compactReview(report, markdown, reports) {
     '',
     `- Retrieved at ${cell(receipt.capture.retrieved_at)}`,
     `- ZIP SHA-256 \`${receipt.capture.sha256}\``,
-    `- [Capture receipt](${receipt.origin}/captures/schedule/${receipt.capture.sha256}.json) and [source ZIP](${receipt.origin}/blobs/schedule/${receipt.capture.sha256}.zip)`,
+    `- [Acquisition receipt](${receipt.origin}/${receipt.captureKey}) and [source ZIP](${receipt.origin}/blobs/schedule/${receipt.capture.sha256}.zip)`,
     `- Canonical repository commit \`${receipt.canonicalCommit}\` (context only; mappings have not been reassessed)`,
     `- [Inspection run](${receipt.runUrl})`,
     `- Independent validator: ${cell(receipt.validation.outcome)}; MRTDown inspection: ${cell(receipt.inspectionOutcome)}; structural errors: ${receipt.current?.structuralErrorCount ?? 'unavailable'}`,

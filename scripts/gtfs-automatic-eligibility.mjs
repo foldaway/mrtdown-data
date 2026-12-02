@@ -102,8 +102,6 @@ export function assessAutomaticUpdate({
   const hold = (reason) => reasons.push(reason);
   const audit = auditSchedule(candidate);
   if (audit.structuralErrors.length) hold('The source has structural errors.');
-  if (capture.sha256 === previousCapture.sha256)
-    return { decision: 'unchanged', reasons: [] };
   const retrieved = Date.parse(capture.retrieved_at);
   if (
     !Number.isFinite(retrieved) ||
@@ -128,6 +126,11 @@ export function assessAutomaticUpdate({
     capture.provider_timestamp !== previousCapture.provider_timestamp
   )
     hold('Capture rights, kind or provider timestamp needs review.');
+  if (capture.sha256 === previousCapture.sha256)
+    return {
+      decision: reasons.length ? 'hold' : 'eligible',
+      reasons: [...new Set(reasons)],
+    };
   const names = [
     ...new Set([...Object.keys(baseline), ...Object.keys(candidate)]),
   ].sort();

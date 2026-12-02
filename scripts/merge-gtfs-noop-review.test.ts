@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   mergeNoopReview,
   mergeVerifiedCaptureReview,
+  validateNoopPreparation,
 } from './merge-gtfs-noop-review.mjs';
 
 function fixture() {
@@ -363,6 +364,25 @@ describe('automatic merge of trusted no-op capture evidence', () => {
     expect(JSON.stringify(merges)).toContain(
       'Co-Authored-By: Codex <noreply@openai.com>',
     );
+  });
+
+  it('accepts a fresh identical-source no-op and rejects mismatched provenance', () => {
+    const { args } = fixture();
+    args.report.historicalChanges = undefined;
+    args.report.preparation.baselineCaptureSha256 = args.context.captureSha256;
+    args.report.identicalSource = {
+      baselineCaptureSha256: args.context.captureSha256,
+      candidateCaptureSha256: args.context.captureSha256,
+      baselineRetrievedAt: '2026-11-24T20:00:00Z',
+      candidateRetrievedAt: args.report.preparation.captureRetrievedAt,
+    };
+    expect(
+      validateNoopPreparation(args.report, args.context, args.clock()),
+    ).toBe(args.report.preparation);
+    args.report.identicalSource.candidateRetrievedAt = '2026-11-26T00:00:00Z';
+    expect(() =>
+      validateNoopPreparation(args.report, args.context, args.clock()),
+    ).toThrow('Identical-source proof');
   });
 
   it('rejects a PR created by the shared Actions bot', async () => {
