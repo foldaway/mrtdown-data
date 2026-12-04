@@ -134,6 +134,7 @@ test('keeps multilingual advice within the capture summary byte budget', () => {
     captureSha256: 'a'.repeat(64),
     baselineSha256: 'b'.repeat(64),
     canonicalCommit: 'c'.repeat(40),
+    runUrl: 'https://github.com/foldaway/mrtdown-data/actions/runs/123',
     addedRouteIds: Array.from({ length: 16 }, (_, index) => `ROUTE_${index}`),
     omittedPatternCount: 0,
     proposals: Array.from({ length: 16 }, (_, index) => ({
@@ -152,5 +153,6 @@ test('keeps multilingual advice within the capture summary byte budget', () => {
   const markdown = renderGtfsMappingAdvice(report);
   expect(Buffer.byteLength(markdown)).toBeLessThanOrEqual(4 * 1024);
   expect(markdown).toContain('Additional advice omitted');
+  expect(markdown).toContain('[gtfs-automatic preparation artifact]');
   expect(report.proposals).toHaveLength(16);
 });

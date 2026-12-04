@@ -78,6 +78,7 @@ export async function buildGtfsMappingAdvice({
   candidate,
   dataDir,
   canonicalCommit,
+  runUrl = '',
   proposer = proposeGtfsService,
 }) {
   const before = readSchedule(baseline.bytes).tables;
@@ -225,6 +226,7 @@ export async function buildGtfsMappingAdvice({
     captureSha256: candidate.capture.sha256,
     baselineSha256: baseline.capture.sha256,
     canonicalCommit,
+    runUrl,
     addedRouteIds: addedRoutes.map((route) => route.route_id),
     omittedPatternCount: Math.max(0, entries.length - maxPatterns),
     proposals: rows,
@@ -234,10 +236,16 @@ export async function buildGtfsMappingAdvice({
 }
 
 export function renderGtfsMappingAdvice(report) {
+  const artifact =
+    /^https:\/\/github\.com\/foldaway\/mrtdown-data\/actions\/runs\/\d+$/.test(
+      report.runUrl ?? '',
+    )
+      ? `[gtfs-automatic preparation artifact](${report.runUrl})`
+      : 'gtfs-automatic preparation artifact';
   const lines = [
     '## Model-assisted service mapping review',
     '',
-    `Advisory proposals for added source routes in capture \`${report.captureSha256}\`, compared with \`${report.baselineSha256}\` and canonical commit \`${report.canonicalCommit}\`. These proposals do not approve a mapping or publication.`,
+    `Advisory proposals for added source routes in capture \`${report.captureSha256}\`, compared with \`${report.baselineSha256}\` and canonical commit \`${report.canonicalCommit}\`. Full inputs and outputs are in the ${artifact}. These proposals do not approve a mapping or publication.`,
     'Each proposal uses the first active source date shown; other dates still need review against their dated canonical revisions.',
     '',
   ];
@@ -282,8 +290,7 @@ export function renderGtfsMappingAdvice(report) {
   }
   const complete = `${lines.join('\n')}\n`;
   if (Buffer.byteLength(complete) <= markdownByteBudget) return complete;
-  const suffix =
-    '\nAdditional advice omitted from this summary to fit the capture report. Full inputs and proposals are in the gtfs-automatic preparation artifact for this workflow run.\n';
+  const suffix = `\nAdditional advice omitted from this summary to fit the capture report. See the ${artifact} for every input and proposal.\n`;
   const kept = [];
   for (const line of lines) {
     if (
@@ -301,6 +308,7 @@ if (
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
   const [baselineDir, candidateDir, dataDir, reportDir] = process.argv.slice(2);
+  const env = process.env;
   if (!reportDir)
     throw new Error(
       'Usage: gtfs-mapping-advice.mjs <baseline-dir> <candidate-dir> <data-dir> <report-dir>',
@@ -320,6 +328,7 @@ if (
     canonicalCommit: execFileSync('git', ['rev-parse', 'HEAD'], {
       encoding: 'utf8',
     }).trim(),
+    runUrl: env.REVIEW_RUN_URL,
   });
   await writeFile(
     join(reportDir, 'mapping-advice.json'),

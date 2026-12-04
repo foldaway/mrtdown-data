@@ -184,6 +184,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GTFS_INPUT_DIR: ${{ runner.temp }}/gtfs-candidate
+          REVIEW_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if ! node scripts/gtfs-mapping-advice.mjs \
             "$RUNNER_TEMP/combined-release" "$GTFS_INPUT_DIR" data \
