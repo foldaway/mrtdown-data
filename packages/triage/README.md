@@ -120,8 +120,23 @@ Use `fixtures/ingest/crowd-report.json` as the lightweight manual fixture for
 
 ## Paid Eval
 
-`test:eval` is reserved for model-dependent triage evaluation. It must not run
+`test:eval` is reserved for model-dependent evaluation. It must not run
 implicitly through `npm test`, `npm run test:packages`, or CI harness commands.
+
+The GTFS service-mapping eval is an explicit, scoped run:
+
+```sh
+npm --workspace @mrtdown/triage run test:eval -- \
+  src/llm/functions/proposeGtfsService/eval.test.ts
+```
+
+It loads the repository `.env` and uses the generated Hong Kong MTR fixtures.
+Synthetic GTFS cases compare a through Island Line service with a hypothetical
+Shau Kei Wan destination service, test a misleading provider route suffix, and
+require abstention on an unsupported Tseung Kwan O branch and a conflicting
+Tsuen Wan Line headsign. The held LTA capture informs the failure modes but is
+not scored as ground truth. These proposals do not create services, mapping
+approvals or releases.
 
 Required environment variables:
 
@@ -130,6 +145,7 @@ Required environment variables:
 Model dependency:
 
 - `extractClaimsFromNewEvidence` uses `gpt-6-luna`.
+- `proposeGtfsService` uses `gpt-6-luna`.
 - `triageNewEvidence` uses `gpt-6-luna`.
 - title/slug generation uses `gpt-6-luna`.
 - translation uses `gpt-6-luna`.
