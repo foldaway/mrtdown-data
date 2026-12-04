@@ -1,0 +1,127 @@
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { strToU8, zipSync } from 'fflate';
+import { afterEach, expect, test } from 'vitest';
+import { buildGtfsMappingAdvice } from './gtfs-mapping-advice.mjs';
+
+const directories: string[] = [];
+afterEach(async () => {
+  await Promise.all(
+    directories
+      .splice(0)
+      .map((dir) => rm(dir, { recursive: true, force: true })),
+  );
+});
+
+function archive(routes: string[], trips: string[]) {
+  const files = {
+    'agency.txt':
+      'agency_id,agency_name,agency_url,agency_timezone\nMTR,MTR,https://example.com,Asia/Hong_Kong\n',
+    'routes.txt': `route_id,agency_id,route_type,route_long_name\n${routes.map((id) => `${id},MTR,1,Island Line`).join('\n')}\n`,
+    'stops.txt': `stop_id,stop_code,stop_name\n${['ISL5', 'ISL6', 'ISL7'].flatMap((code) => ['A', 'B'].map((platform) => `${code}_${platform},${code},${code}`)).join('\n')}\n`,
+    'trips.txt': `route_id,service_id,trip_id,trip_headsign,direction_id\n${trips.map((id) => `NEW,CAL,${id},Shau Kei Wan,1`).join('\n')}\n`,
+    'stop_times.txt': `trip_id,arrival_time,departure_time,stop_id,stop_sequence\n${trips.flatMap((id) => ['ISL5', 'ISL6', 'ISL7'].map((code, index) => `${id},06:${String(index).padStart(2, '0')}:00,06:${String(index).padStart(2, '0')}:00,${code}_${id.slice(-1)},${index + 1}`)).join('\n')}\n`,
+    'calendar.txt':
+      'service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\nCAL,1,1,1,1,1,1,1,20261203,20261203\n',
+  };
+  return zipSync(
+    Object.fromEntries(
+      Object.entries(files).map(([name, content]) => [name, strToU8(content)]),
+    ),
+    { mtime: new Date('2000-01-01T00:00:00Z') },
+  );
+}
+
+test('proposes once for added MTR route geometry shared by two platforms', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'gtfs-mapping-advice-'));
+  directories.push(root);
+  for (const kind of ['line', 'station', 'service'])
+    await mkdir(join(root, kind));
+  await writeFile(
+    join(root, 'line', 'ISL.json'),
+    JSON.stringify({ id: 'ISL', name: { 'en-SG': 'Island Line' } }),
+  );
+  for (const code of ['ISL5', 'ISL6', 'ISL7', 'ISL8'])
+    await writeFile(
+      join(root, 'station', `${code}.json`),
+      JSON.stringify({
+        name: { 'en-SG': code },
+        stationCodes: [{ code }],
+      }),
+    );
+  await writeFile(
+    join(root, 'service', 'ISL_MAIN_E.json'),
+    JSON.stringify({
+      id: 'ISL_MAIN_E',
+      lineId: 'ISL',
+      name: { 'en-SG': 'Eastbound' },
+      revisions: [
+        {
+          id: 'former_terminal',
+          startAt: '2010-01-01',
+          endAt: '2020-01-01',
+          path: {
+            stations: ['ISL5', 'ISL6', 'ISL7'].map((displayCode) => ({
+              displayCode,
+            })),
+          },
+        },
+        {
+          id: 'current',
+          startAt: '2020-01-01',
+          endAt: null,
+          path: {
+            stations: ['ISL5', 'ISL6', 'ISL7', 'ISL8'].map((displayCode) => ({
+              displayCode,
+            })),
+          },
+        },
+      ],
+    }),
+  );
+  const inputs: unknown[] = [];
+  const result = await buildGtfsMappingAdvice({
+    baseline: {
+      bytes: archive(['OLD'], []),
+      capture: { sha256: 'before' },
+    },
+    candidate: {
+      bytes: archive(['OLD', 'NEW'], ['TRIP_A', 'TRIP_B']),
+      capture: { sha256: 'after' },
+    },
+    dataDir: root,
+    canonicalCommit: 'canonical',
+    proposer: async (input: unknown) => {
+      inputs.push(input);
+      return {
+        model: 'test',
+        proposal: {
+          kind: 'new',
+          destinationCode: 'ISL7',
+          proposedName: 'Shau Kei Wan',
+          reason: 'Test',
+        },
+      };
+    },
+  });
+  expect(result.addedRouteIds).toEqual(['NEW']);
+  expect(result.proposals).toHaveLength(1);
+  expect(inputs).toMatchObject([
+    {
+      lineId: 'ISL',
+      serviceDate: '2026-12-03',
+      sourceStopCodes: ['ISL5', 'ISL6', 'ISL7'],
+      candidates: [
+        {
+          serviceId: 'ISL_MAIN_E',
+          destinationCode: 'ISL7',
+          endDateExclusive: '2020-01-01',
+        },
+        { serviceId: 'ISL_MAIN_E', destinationCode: 'ISL8' },
+      ],
+    },
+  ]);
+  expect(result.mappingApproved).toBe(false);
+  expect(result.publicationApproved).toBe(false);
+});
