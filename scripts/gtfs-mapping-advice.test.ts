@@ -3,7 +3,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { strToU8, zipSync } from 'fflate';
 import { afterEach, expect, test } from 'vitest';
-import { buildGtfsMappingAdvice } from './gtfs-mapping-advice.mjs';
+import {
+  buildGtfsMappingAdvice,
+  renderGtfsMappingAdvice,
+} from './gtfs-mapping-advice.mjs';
 
 const directories: string[] = [];
 afterEach(async () => {
@@ -124,4 +127,30 @@ test('proposes once for added MTR route geometry shared by two platforms', async
   ]);
   expect(result.mappingApproved).toBe(false);
   expect(result.publicationApproved).toBe(false);
+});
+
+test('keeps multilingual advice within the capture summary byte budget', () => {
+  const report = {
+    captureSha256: 'a'.repeat(64),
+    baselineSha256: 'b'.repeat(64),
+    canonicalCommit: 'c'.repeat(40),
+    addedRouteIds: Array.from({ length: 16 }, (_, index) => `ROUTE_${index}`),
+    omittedPatternCount: 0,
+    proposals: Array.from({ length: 16 }, (_, index) => ({
+      providerRouteId: `ROUTE_${index}`,
+      serviceDates: ['2026-12-03'],
+      sourceStopCodes: Array.from({ length: 40 }, (_, stop) => `ISL${stop}`),
+      lineId: 'ISL',
+      proposal: {
+        kind: 'new',
+        destinationCode: 'ISL40',
+        proposedName: '香港'.repeat(150),
+        reason: '香港'.repeat(150),
+      },
+    })),
+  };
+  const markdown = renderGtfsMappingAdvice(report);
+  expect(Buffer.byteLength(markdown)).toBeLessThanOrEqual(4 * 1024);
+  expect(markdown).toContain('Additional advice omitted');
+  expect(report.proposals).toHaveLength(16);
 });

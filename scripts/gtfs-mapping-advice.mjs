@@ -13,6 +13,7 @@ import {
 import { proposeGtfsService } from '../packages/triage/dist/llm/functions/proposeGtfsService/index.js';
 
 const maxPatterns = 16;
+const markdownByteBudget = 4 * 1024;
 const text = (value) =>
   String(value ?? '')
     .slice(0, 300)
@@ -279,7 +280,20 @@ export function renderGtfsMappingAdvice(report) {
         );
     }
   }
-  return `${lines.join('\n')}\n`;
+  const complete = `${lines.join('\n')}\n`;
+  if (Buffer.byteLength(complete) <= markdownByteBudget) return complete;
+  const suffix =
+    '\nAdditional advice omitted from this summary to fit the capture report. Full inputs and proposals are in the gtfs-automatic preparation artifact for this workflow run.\n';
+  const kept = [];
+  for (const line of lines) {
+    if (
+      Buffer.byteLength(`${[...kept, line].join('\n')}${suffix}`) >
+      markdownByteBudget
+    )
+      break;
+    kept.push(line);
+  }
+  return `${kept.join('\n')}${suffix}`;
 }
 
 if (
