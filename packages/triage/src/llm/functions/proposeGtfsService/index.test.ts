@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   type GtfsServiceMappingInput,
+  gtfsServiceMappingInputSchema,
   validateGtfsServiceProposal,
 } from './index.js';
 
@@ -75,5 +76,73 @@ describe('GTFS service proposal guard', () => {
         reason: 'Short working',
       }),
     ).toThrow(/already represents/);
+  });
+
+  it('keeps destination identity separate from path support', () => {
+    const source = {
+      ...input,
+      sourceStopCodes: ['TWL16', 'TWL15', 'TWL14', 'TWL9'],
+      candidates: [
+        {
+          ...input.candidates[0],
+          destinationCode: 'TWL1',
+          destinationName: 'Tsuen Wan',
+          stopCodes: [
+            'TWL16',
+            'TWL15',
+            'TWL14',
+            'TWL9',
+            'TWL7',
+            'TWL5',
+            'TWL3',
+            'TWL1',
+          ],
+        },
+      ],
+    };
+    expect(() =>
+      validateGtfsServiceProposal(source, {
+        kind: 'existing',
+        serviceId: 'TWL_MAIN_N',
+        revisionId: 'current',
+        reason: 'Path contains the short working',
+      }),
+    ).toThrow(/destination conflicts/);
+    expect(
+      validateGtfsServiceProposal(
+        { ...source, tripHeadsign: 'Northbound' },
+        {
+          kind: 'existing',
+          serviceId: 'TWL_MAIN_N',
+          revisionId: 'current',
+          reason: 'Generic direction headsign',
+        },
+      ).kind,
+    ).toBe('existing');
+    const withOtherDestinationPath = {
+      ...source,
+      candidates: [
+        ...source.candidates,
+        {
+          ...input.candidates[0],
+          serviceId: 'TWL_SSP_N_SYNTHETIC',
+          stopCodes: ['TWL14', 'TWL9'],
+        },
+      ],
+    };
+    expect(() =>
+      validateGtfsServiceProposal(withOtherDestinationPath, {
+        kind: 'new',
+        destinationCode: 'TWL9',
+        proposedName: 'Northbound to Sham Shui Po',
+        reason: 'Through path exists',
+      }),
+    ).toThrow(/does not support this dated path/);
+    expect(() =>
+      gtfsServiceMappingInputSchema.parse({
+        ...source,
+        candidates: [{ ...source.candidates[0], destinationCode: 'TWL9' }],
+      }),
+    ).toThrow(/Candidate destination disagrees/);
   });
 });

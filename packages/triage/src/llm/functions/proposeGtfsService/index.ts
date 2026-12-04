@@ -4,17 +4,24 @@ import { getOpenAiClient, runOpenAIRequestWithRetry } from '../../client.js';
 import { toOpenAiJsonSchema } from '../../common/jsonSchema.js';
 import { gtfsServiceMappingPrompt } from './prompt.js';
 
-const candidateSchema = z.object({
-  serviceId: z.string().min(1),
-  lineId: z.string().min(1),
-  revisionId: z.string().min(1),
-  name: z.string().min(1),
-  destinationCode: z.string().min(1),
-  destinationName: z.string().min(1),
-  startDate: z.string().min(1),
-  endDateExclusive: z.string().nullable(),
-  stopCodes: z.array(z.string().min(1)).min(2),
-});
+const candidateSchema = z
+  .object({
+    serviceId: z.string().min(1),
+    lineId: z.string().min(1),
+    revisionId: z.string().min(1),
+    name: z.string().min(1),
+    destinationCode: z.string().min(1),
+    destinationName: z.string().min(1),
+    startDate: z.string().min(1),
+    endDateExclusive: z.string().nullable(),
+    stopCodes: z.array(z.string().min(1)).min(2),
+  })
+  .refine(
+    (candidate) => candidate.stopCodes.at(-1) === candidate.destinationCode,
+    {
+      message: 'Candidate destination disagrees with its path',
+    },
+  );
 
 export const gtfsServiceMappingInputSchema = z.object({
   lineId: z.string().min(1),
@@ -66,24 +73,36 @@ export function validateGtfsServiceProposal(
   if (proposal.kind === 'new') {
     if (proposal.destinationCode !== input.sourceStopCodes.at(-1))
       throw new Error('Proposed destination is not the final source stop');
-    const matchingPaths = input.candidates.filter(
+    const datedCandidates = input.candidates.filter(
       (candidate) =>
         candidate.lineId === input.lineId &&
         input.serviceDate >= candidate.startDate &&
         (candidate.endDateExclusive === null ||
-          input.serviceDate < candidate.endDateExclusive) &&
-        containsOrderedSegment(candidate.stopCodes, input.sourceStopCodes),
+          input.serviceDate < candidate.endDateExclusive),
+    );
+    const matchingPaths = datedCandidates.filter((candidate) =>
+      containsOrderedSegment(candidate.stopCodes, input.sourceStopCodes),
     );
     if (!matchingPaths.length)
       throw new Error('New destination lacks a dated canonical path');
-    if (
-      matchingPaths.some(
-        (candidate) => candidate.stopCodes.at(-1) === proposal.destinationCode,
+    const destinationCandidates = input.candidates.filter(
+      (candidate) =>
+        candidate.lineId === input.lineId &&
+        candidate.destinationCode === proposal.destinationCode,
+    );
+    if (destinationCandidates.length) {
+      if (
+        destinationCandidates.some((candidate) =>
+          matchingPaths.includes(candidate),
+        )
       )
-    )
+        throw new Error(
+          'An existing service already represents this destination',
+        );
       throw new Error(
-        'An existing service already represents this destination',
+        'An existing destination service does not support this dated path; review required',
       );
+    }
     return proposal;
   }
   const candidate = input.candidates.find(
@@ -103,6 +122,15 @@ export function validateGtfsServiceProposal(
     throw new Error('Proposed service revision is inactive on the source date');
   if (!containsOrderedSegment(candidate.stopCodes, input.sourceStopCodes))
     throw new Error('Source stops are not an ordered segment of the service');
+  if (
+    input.destinationName.trim() &&
+    input.tripHeadsign.trim().toLocaleLowerCase() ===
+      input.destinationName.trim().toLocaleLowerCase() &&
+    candidate.destinationCode !== input.sourceStopCodes.at(-1)
+  )
+    throw new Error(
+      'Existing service destination conflicts with the explicit source headsign',
+    );
   return proposal;
 }
 
