@@ -30,3 +30,11 @@ A qualifying review also changes `releases/gtfs.json`; merging that definition
 selects the reviewed timetable for the standard Pages deployment. An evidence-only
 record leaves the desired release and comparison baseline unchanged. See the
 [capture handoff](../operations/public-handoff.md) for the review procedure.
+
+When automatic preparation holds a capture with added source routes, the workflow
+also proposes dated existing or new service targets using the GTFS mapping eval's
+model and deterministic guards. The bounded advice appears in the capture review
+summary, with its full inputs and outputs in the preparation artifact. A failed
+model call becomes an explicit review item. Proposals never satisfy the mapping
+approval or publication gate; reviewers still assess every affected date,
+platform, headsign, and source metadata change.

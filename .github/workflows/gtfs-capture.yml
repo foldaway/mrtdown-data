@@ -179,6 +179,19 @@ jobs:
             echo 'decision=ready' >> "$GITHUB_OUTPUT"
             printf '\nBootstrap: this PR records the already completed release as the desired Git state.\n' >> "$RUNNER_TEMP/automatic-report/automatic-publication.md"
           fi
+      - name: Propose added-route service mappings for held capture
+        if: steps.candidate.outputs.decision == 'hold'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GTFS_INPUT_DIR: ${{ runner.temp }}/gtfs-candidate
+          REVIEW_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if ! node scripts/gtfs-mapping-advice.mjs \
+            "$RUNNER_TEMP/combined-release" "$GTFS_INPUT_DIR" data \
+            "$RUNNER_TEMP/automatic-report"; then
+            printf '## Model-assisted service mapping review\n\nAdvisory proposals were unavailable in this preparation run. Inspect the run logs; publication remains held.\n' \
+              > "$RUNNER_TEMP/automatic-report/mapping-advice.md"
+          fi
       - name: Save preparation report and reviewable definition
         if: always()
         uses: actions/upload-artifact@v7
@@ -261,6 +274,7 @@ jobs:
           REVIEW_DIR: ${{ runner.temp }}/gtfs-capture-receipt
           ARCHIVE_OUTCOME: ${{ steps.archive.outcome }}
           AUTOMATIC_REPORT: ${{ runner.temp }}/gtfs-automatic/automatic-publication.md
+          MAPPING_ADVICE: ${{ runner.temp }}/gtfs-automatic/mapping-advice.md
           AUTOMATIC_RESULT: ${{ needs.prepare.result }}
           PREPARATION_DECISION: ${{ needs.prepare.result == 'success' && needs.prepare.outputs.decision || 'hold' }}
         run: |
@@ -417,8 +431,13 @@ jobs:
           let report = await readFile(path, 'utf8');
           report = report.split('\n## Publication approval\n')[0];
           report = report.split('\n## Automatic publication\n')[0];
+          report = report.split('\n## Model-assisted service mapping review\n')[0];
           try { report += '\n' + await readFile(process.env.AUTOMATIC_REPORT, 'utf8'); }
           catch (error) { if (error.code !== 'ENOENT') throw error; }
+          if (process.env.MAPPING_ADVICE) {
+            try { report += '\n' + await readFile(process.env.MAPPING_ADVICE, 'utf8'); }
+            catch (error) { if (error.code !== 'ENOENT') throw error; }
+          }
           report += process.env.PUBLICATION_READY === 'true'
             ? '\n## Publication approval\n\nThis PR updates releases/gtfs.json. Merging makes this the desired timetable; the standard Pages workflow builds and publishes its exact reviewed release alongside the other data.\n'
             : process.env.PUBLICATION_NOOP === 'true'
