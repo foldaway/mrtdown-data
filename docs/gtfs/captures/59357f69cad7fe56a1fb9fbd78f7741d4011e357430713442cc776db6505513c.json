@@ -18,8 +18,8 @@
   "captureKey": "captures/schedule/observations/92eb04c9-112d-468b-97d7-a1f5ca4bbee5.json",
   "origin": "https://sources.mrtdown.org",
   "canonicalCommit": "baeccfa022ffe3838121394dc69a2f8efe3d05b6",
-  "runUrl": "https://github.com/foldaway/mrtdown-data/actions/runs/48148646945",
-  "artifactUrl": "https://github.com/foldaway/mrtdown-data/actions/runs/48148646945/artifacts/16209071666",
+  "runUrl": "https://github.com/foldaway/mrtdown-data/actions/runs/48148647153",
+  "artifactUrl": "https://github.com/foldaway/mrtdown-data/actions/runs/48148647153/artifacts/16210236999",
   "inspectionOutcome": "success",
   "validation": {
     "outcome": "success",
@@ -112,13 +112,13 @@
   },
   "reports": {
     "json": {
-      "url": "https://github.com/foldaway/mrtdown-data/releases/download/gtfs-capture-reports-2026-12/8681a484c9ed9baddc73abc734ddf7cd6047c7129fffc66c922851283af536f9.json",
-      "sha256": "8681a484c9ed9baddc73abc734ddf7cd6047c7129fffc66c922851283af536f9",
+      "url": "https://github.com/foldaway/mrtdown-data/releases/download/gtfs-capture-reports-2026-12/f2e4be74b50e422fcb942fdbc55e9726c388b84d26fc6e132f74060b8d1d9723.json",
+      "sha256": "f2e4be74b50e422fcb942fdbc55e9726c388b84d26fc6e132f74060b8d1d9723",
       "byteLength": 807320
     },
     "markdown": {
-      "url": "https://github.com/foldaway/mrtdown-data/releases/download/gtfs-capture-reports-2026-12/95c022125790650d724ce4c89810c20b278ed5d82bf4bca6564f5f5b42c4f409.md",
-      "sha256": "95c022125790650d724ce4c89810c20b278ed5d82bf4bca6564f5f5b42c4f409",
+      "url": "https://github.com/foldaway/mrtdown-data/releases/download/gtfs-capture-reports-2026-12/96a84a560e61f03106fcff48d1b8dfee5db03a4c23310346710c18f35b4fc642.md",
+      "sha256": "96a84a560e61f03106fcff48d1b8dfee5db03a4c23310346710c18f35b4fc642",
       "byteLength": 26055
     }
   }
