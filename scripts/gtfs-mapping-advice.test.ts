@@ -17,11 +17,11 @@ afterEach(async () => {
   );
 });
 
-function archive(routes: string[], trips: string[]) {
+function archive(routes: string[], trips: string[], lineName = 'Island Line') {
   const files = {
     'agency.txt':
       'agency_id,agency_name,agency_url,agency_timezone\nMTR,MTR,https://example.com,Asia/Hong_Kong\n',
-    'routes.txt': `route_id,agency_id,route_type,route_long_name\n${routes.map((id) => `${id},MTR,1,Island Line`).join('\n')}\n`,
+    'routes.txt': `route_id,agency_id,route_type,route_long_name\n${routes.map((id) => `${id},MTR,1,${lineName}`).join('\n')}\n`,
     'stops.txt': `stop_id,stop_code,stop_name\n${['ISL5', 'ISL6', 'ISL7'].flatMap((code) => ['A', 'B'].map((platform) => `${code}_${platform},${code},${code}`)).join('\n')}\n`,
     'trips.txt': `route_id,service_id,trip_id,trip_headsign,direction_id\n${trips.map((id) => `NEW,CAL,${id},Shau Kei Wan,1`).join('\n')}\n`,
     'stop_times.txt': `trip_id,arrival_time,departure_time,stop_id,stop_sequence\n${trips.flatMap((id) => ['ISL5', 'ISL6', 'ISL7'].map((code, index) => `${id},06:${String(index).padStart(2, '0')}:00,06:${String(index).padStart(2, '0')}:00,${code}_${id.slice(-1)},${index + 1}`)).join('\n')}\n`,
@@ -36,7 +36,14 @@ function archive(routes: string[], trips: string[]) {
   );
 }
 
-test('proposes once for added MTR route geometry shared by two platforms', async () => {
+test.each([
+  ['Island-Line', false],
+  ['Island Line', false],
+  ['Island–Line', false],
+  ['Island-Line', true],
+  ['', true],
+  ['- –', true],
+])('handles %s route geometry (collision: %s)', async (sourceName, collision) => {
   const root = await mkdtemp(join(tmpdir(), 'gtfs-mapping-advice-'));
   directories.push(root);
   for (const kind of ['line', 'station', 'service'])
@@ -45,6 +52,14 @@ test('proposes once for added MTR route geometry shared by two platforms', async
     join(root, 'line', 'ISL.json'),
     JSON.stringify({ id: 'ISL', name: { 'en-SG': 'Island Line' } }),
   );
+  if (collision)
+    await writeFile(
+      join(root, 'line', 'OTHER.json'),
+      JSON.stringify({
+        id: 'OTHER',
+        name: { 'en-SG': sourceName === 'Island-Line' ? 'Island–Line' : '-' },
+      }),
+    );
   for (const code of ['ISL5', 'ISL6', 'ISL7', 'ISL8'])
     await writeFile(
       join(root, 'station', `${code}.json`),
@@ -90,7 +105,7 @@ test('proposes once for added MTR route geometry shared by two platforms', async
       capture: { sha256: 'before' },
     },
     candidate: {
-      bytes: archive(['OLD', 'NEW'], ['TRIP_A', 'TRIP_B']),
+      bytes: archive(['OLD', 'NEW'], ['TRIP_A', 'TRIP_B'], sourceName),
       capture: { sha256: 'after' },
     },
     dataDir: root,
@@ -110,6 +125,11 @@ test('proposes once for added MTR route geometry shared by two platforms', async
   });
   expect(result.addedRouteIds).toEqual(['NEW']);
   expect(result.proposals).toHaveLength(1);
+  if (collision) {
+    expect(inputs).toEqual([]);
+    expect(result.proposals[0].proposal.kind).toBe('review');
+    return;
+  }
   expect(inputs).toMatchObject([
     {
       lineId: 'ISL',
