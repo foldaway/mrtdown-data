@@ -551,6 +551,12 @@ async function validateServiceReferences(
   }
 
   const lineIds = await loadEntityIds(dataDir, records, 'line');
+  const lineById = new Map(
+    (await loadEntityRecords(dataDir, records, 'line')).map((line) => [
+      line.value.id,
+      line.value,
+    ]),
+  );
   const stationRecords = await loadEntityRecords(dataDir, records, 'station');
   const stationById = new Map(
     stationRecords.map((station) => [station.value.id, station]),
@@ -562,6 +568,19 @@ async function validateServiceReferences(
       errors.push(
         `${service.path}: lineId ${service.value.lineId} does not exist in line/`,
       );
+    }
+
+    if (service.value.groupId !== undefined) {
+      const line = lineById.get(service.value.lineId);
+      if (
+        !line?.serviceGroups?.some(
+          (group) => group.id === service.value.groupId,
+        )
+      ) {
+        errors.push(
+          `${service.path}: groupId ${service.value.groupId} does not reference a service group on line ${service.value.lineId}`,
+        );
+      }
     }
 
     for (const [revisionIndex, revision] of service.value.revisions.entries()) {

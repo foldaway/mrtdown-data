@@ -36,5 +36,16 @@
     "EWL_MAIN_W_JKN",
     "EWL_CG_E",
     "EWL_CG_W"
+  ],
+  "serviceGroups": [
+    {
+      "id": "EWL_MAIN_WESTBOUND",
+      "name": {
+        "en-SG": "Main Branch (Westbound)",
+        "zh-Hans": "主干线（往西方向）",
+        "ms": "Cawangan Utama (Arah Barat)",
+        "ta": "முதன்மை கிளை (மேற்கு திசை)"
+      }
+    }
   ]
 }

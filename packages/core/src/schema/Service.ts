@@ -75,6 +75,7 @@ export const ServiceSchema = z.object({
   id: z.string(),
   name: TranslationsSchema,
   lineId: z.string(),
+  groupId: z.string().min(1).optional(),
   revisions: z.array(ServiceRevisionSchema),
 });
 export type Service = z.infer<typeof ServiceSchema>;
