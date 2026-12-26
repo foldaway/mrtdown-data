@@ -1,5 +1,14 @@
 # @mrtdown/cli
 
+## 2.0.0-alpha.53
+
+### Patch Changes
+
+- Updated dependencies [4e5306d]
+  - @mrtdown/core@2.0.0-alpha.43
+  - @mrtdown/fs@2.0.0-alpha.50
+  - @mrtdown/triage@2.0.0-alpha.57
+
 ## 2.0.0-alpha.52
 
 ### Patch Changes
