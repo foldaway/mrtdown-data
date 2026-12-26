@@ -20,6 +20,10 @@ const text = (value) =>
     .replace(/[&<>|`[\]\\*_]/g, (character) => `&#${character.charCodeAt(0)};`)
     .replace(/[\r\n\t]/g, ' ');
 const json = async (file) => JSON.parse(await readFile(file, 'utf8'));
+const lineNameKey = (name) =>
+  String(name ?? '')
+    .replace(/[-\u2010-\u2015\s]/g, '')
+    .toLowerCase();
 
 async function canonicalEntities(dataDir, kind) {
   const directory = join(dataDir, kind);
@@ -144,7 +148,8 @@ export async function buildGtfsMappingAdvice({
   for (const entry of entries.slice(0, maxPatterns)) {
     const route = addedRoutes.find((item) => item.route_id === entry.routeId);
     const lineMatches = lines.filter(
-      (line) => line.name['en-SG'] === route?.route_long_name,
+      (line) =>
+        lineNameKey(line.name['en-SG']) === lineNameKey(route?.route_long_name),
     );
     const dates = [...entry.dates].sort();
     const base = {
