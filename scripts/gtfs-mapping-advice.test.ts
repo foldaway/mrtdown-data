@@ -41,6 +41,8 @@ test.each([
   ['Island Line', false],
   ['Island–Line', false],
   ['Island-Line', true],
+  ['', true],
+  ['- –', true],
 ])('handles %s route geometry (collision: %s)', async (sourceName, collision) => {
   const root = await mkdtemp(join(tmpdir(), 'gtfs-mapping-advice-'));
   directories.push(root);
@@ -53,7 +55,10 @@ test.each([
   if (collision)
     await writeFile(
       join(root, 'line', 'OTHER.json'),
-      JSON.stringify({ id: 'OTHER', name: { 'en-SG': 'Island–Line' } }),
+      JSON.stringify({
+        id: 'OTHER',
+        name: { 'en-SG': sourceName === 'Island-Line' ? 'Island–Line' : '-' },
+      }),
     );
   for (const code of ['ISL5', 'ISL6', 'ISL7', 'ISL8'])
     await writeFile(

@@ -147,9 +147,9 @@ export async function buildGtfsMappingAdvice({
   const rows = [];
   for (const entry of entries.slice(0, maxPatterns)) {
     const route = addedRoutes.find((item) => item.route_id === entry.routeId);
+    const routeName = lineNameKey(route?.route_long_name);
     const lineMatches = lines.filter(
-      (line) =>
-        lineNameKey(line.name['en-SG']) === lineNameKey(route?.route_long_name),
+      (line) => routeName && lineNameKey(line.name['en-SG']) === routeName,
     );
     const dates = [...entry.dates].sort();
     const base = {
