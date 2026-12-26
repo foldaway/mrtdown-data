@@ -1,5 +1,18 @@
 # @mrtdown/fs
 
+## 2.0.0-alpha.50
+
+### Minor Changes
+
+- 4e5306d: Add optional line-scoped service groups for consumers that display related
+  services together, with validation that group references belong to the service's
+  line.
+
+### Patch Changes
+
+- Updated dependencies [4e5306d]
+  - @mrtdown/core@2.0.0-alpha.43
+
 ## 2.0.0-alpha.49
 
 ### Minor Changes
