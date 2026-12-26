@@ -56,6 +56,12 @@ export const LineTrainCarCountsSchema = z
   );
 export type LineTrainCarCounts = z.infer<typeof LineTrainCarCountsSchema>;
 
+export const LineServiceGroupSchema = z.object({
+  id: z.string().min(1),
+  name: TranslationsSchema,
+});
+export type LineServiceGroup = z.infer<typeof LineServiceGroupSchema>;
+
 export const LineSchema = z
   .object({
     id: z.string(),
@@ -66,10 +72,22 @@ export const LineSchema = z
     platformDoorCount: LinePlatformDoorCountSchema,
     trainCarCounts: LineTrainCarCountsSchema,
     serviceIds: z.array(z.string()),
+    serviceGroups: z.array(LineServiceGroupSchema).optional(),
     operators: z.array(LineOperatorSchema),
     operatingHours: LineOperatingHoursSchema.optional(),
   })
   .superRefine((line, context) => {
+    const groupIds = new Set<string>();
+    line.serviceGroups?.forEach((group, index) => {
+      if (groupIds.has(group.id)) {
+        context.addIssue({
+          code: 'custom',
+          message: `serviceGroups contains duplicate id ${group.id}`,
+          path: ['serviceGroups', index, 'id'],
+        });
+      }
+      groupIds.add(group.id);
+    });
     const isLrt = line.type === 'lrt';
     const hasPlatformDoors = line.platformDoorCount != null;
 

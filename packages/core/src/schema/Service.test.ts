@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { ServiceRevisionSchema } from './Service.js';
+import { ServiceRevisionSchema, ServiceSchema } from './Service.js';
+
+describe('ServiceSchema grouping metadata', () => {
+  it('accepts optional groupId while preserving ungrouped records', () => {
+    const service = {
+      id: 'S',
+      lineId: 'L',
+      name: { 'en-SG': 'Service', 'zh-Hans': null, ms: null, ta: null },
+      revisions: [],
+    };
+    expect(ServiceSchema.safeParse(service).success).toBe(true);
+    expect(
+      ServiceSchema.safeParse({ ...service, groupId: 'WEST' }).success,
+    ).toBe(true);
+  });
+});
 
 describe('ServiceRevisionSchema', () => {
   it('requires real civil dates for revision boundaries while allowing an open end', () => {

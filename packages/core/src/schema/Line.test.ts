@@ -25,6 +25,22 @@ describe('LineSchema', () => {
     expect(() => LineSchema.parse(minimalLine())).not.toThrow();
   });
 
+  it('accepts optional service groups and rejects duplicate group IDs', () => {
+    const group = {
+      id: 'WEST',
+      name: { 'en-SG': 'Westbound', 'zh-Hans': null, ms: null, ta: null },
+    };
+    expect(
+      LineSchema.safeParse({ ...minimalLine(), serviceGroups: [group] })
+        .success,
+    ).toBe(true);
+    expect(
+      LineSchema.safeParse({ ...minimalLine(), serviceGroups: [group, group] })
+        .success,
+    ).toBe(false);
+    expect(LineSchema.safeParse(minimalLine()).success).toBe(true);
+  });
+
   it('requires MRT lines to provide a positive platform door count', () => {
     for (const platformDoorCount of [null, 0, 12.5]) {
       expect(

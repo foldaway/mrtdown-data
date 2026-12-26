@@ -176,3 +176,9 @@ station, and platform services belonging to that line and serving the station
 in a revision active on `lastUpdated`. Inference bases must exist, belong to the
 same line and label, predate or match the inferred review date, be directly
 observed, and support every inferred service assignment.
+
+Lines may define optional `serviceGroups` with stable IDs and translated names.
+A service may set `groupId` only when that ID is defined on its own line.
+Groups are presentation metadata: services keep their own IDs, names, paths,
+and operating data. Ungrouped records remain valid, and group membership does
+not establish a shared next station; consumers derive that from active paths.
