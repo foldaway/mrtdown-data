@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "documentKind": "gtfs-capture-review-receipt",
+  "capture": {
+    "schema_version": 1,
+    "capture_id": "3705b6b1-a4d3-4fc0-a2ab-8d6511b4221b",
+    "feed_kind": "schedule",
+    "source": "https://datamall2.mytransport.sg/ltaodataservice/GTFSScheduleTrain",
+    "retrieved_at": "2026-12-17T20:00:11.242Z",
+    "provider_timestamp": null,
+    "sha256": "4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0",
+    "byte_length": 4478973,
+    "archive_ref": "blobs/schedule/4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0.zip",
+    "attribution": "Contains information from GTFSScheduleTrain accessed on 2026-12-17T20:00:11.242Z from LTA DataMall, under the Singapore Open Data Licence version 1.0 (https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html).",
+    "rights_status": "redistribution_permitted",
+    "licence_reference": "https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html"
+  },
+  "captureKey": "captures/schedule/observations/3705b6b1-a4d3-4fc0-a2ab-8d6511b4221b.json",
+  "origin": "https://sources.mrtdown.org",
+  "canonicalCommit": "9e67bf33349812691f78cb282c0b6950d2b0b49c",
+  "runUrl": "https://github.com/foldaway/mrtdown-data/actions/runs/51920314807",
+  "artifactUrl": "https://github.com/foldaway/mrtdown-data/actions/runs/51920314807/artifacts/17901606072",
+  "inspectionOutcome": "success",
+  "validation": {
+    "outcome": "success",
+    "status": "available",
+    "totals": {
+      "WARNING": 144,
+      "INFO": 15
+    },
+    "systemErrorCount": 0
+  },
+  "current": {
+    "structuralErrorCount": 0,
+    "coverage": {
+      "status": "available",
+      "count": 730
+    }
+  },
+  "baseline": {
+    "captureKey": "captures/schedule/ceb07f9c91de86559212eb48c1feac6455452900fad49cf009414a66c2f17efe.json"
+  },
+  "comparison": {
+    "status": "available",
+    "reason": "",
+    "tables": [
+      {
+        "name": "agency.txt",
+        "beforeCount": 3,
+        "afterCount": 3,
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      {
+        "name": "calendar.txt",
+        "beforeCount": 6,
+        "afterCount": 23,
+        "added": 17,
+        "removed": 0,
+        "changed": 6
+      },
+      {
+        "name": "calendar_dates.txt",
+        "beforeCount": 0,
+        "afterCount": 4,
+        "added": 4,
+        "removed": 0,
+        "changed": 0
+      },
+      {
+        "name": "feed_info.txt",
+        "beforeCount": 1,
+        "afterCount": 1,
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      {
+        "name": "routes.txt",
+        "beforeCount": 111,
+        "afterCount": 128,
+        "added": 17,
+        "removed": 0,
+        "changed": 0
+      },
+      {
+        "name": "stop_times.txt",
+        "beforeCount": 349581,
+        "afterCount": 509710,
+        "added": 201479,
+        "removed": 41350,
+        "changed": 9921
+      },
+      {
+        "name": "stops.txt",
+        "beforeCount": 1211,
+        "afterCount": 1233,
+        "added": 22,
+        "removed": 0,
+        "changed": 0
+      },
+      {
+        "name": "trips.txt",
+        "beforeCount": 19140,
+        "afterCount": 25248,
+        "added": 8080,
+        "removed": 1972,
+        "changed": 4180
+      }
+    ]
+  },
+  "reports": {
+    "json": {
+      "url": "https://github.com/foldaway/mrtdown-data/releases/download/gtfs-capture-reports-2026-12/95b1f9a0511b93587bc612f28c4b8def28ed9a37cc4a133d4b43609142b9b452.json",
+      "sha256": "95b1f9a0511b93587bc612f28c4b8def28ed9a37cc4a133d4b43609142b9b452",
+      "byteLength": 2423756
+    },
+    "markdown": {
+      "url": "https://github.com/foldaway/mrtdown-data/releases/download/gtfs-capture-reports-2026-12/00500d10f9743dd564b4d52269a025d69bf6d45925020d682e2617759c69875b.md",
+      "sha256": "00500d10f9743dd564b4d52269a025d69bf6d45925020d682e2617759c69875b",
+      "byteLength": 36032
+    }
+  }
+}
